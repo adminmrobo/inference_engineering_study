@@ -51,7 +51,10 @@ weeks_html = ''
 for w in WEEKS:
     weeks_html += ('<div class="wk" id="w%d"><div class="wkh"><span class="hexno sm">%d<small>주차</small></span><h3>%s</h3></div><div class="grid2">%s</div></div>'
                    % (w['no'], w['no'], w['title'], ''.join(item_card(it) for it in w['items'])))
-spec_html = ''.join('<div class="card bk plan"><span class="lvtag">%s</span> <span class="lvtag">준비 중</span><h4>%s</h4><span class="muted">폴더 예정: <code>%s/</code></span></div>' % (s['label'], s['title'], s['folder']) for s in SPECIALS)
+spec_html = ''.join(('<div class="card bk g"><span class="lvtag g">%s</span> <span class="lvtag">완성</span><h4>%s</h4><p class="muted" style="margin:0 0 6px;font-size:14px">%s</p><a href="%s/">부록 열기 →</a></div>' % (s['label'], s['title'], s.get('desc', ''), s['folder']))
+                    if s['status'] == 'done' else
+                    ('<div class="card bk plan"><span class="lvtag">%s</span> <span class="lvtag">준비 중</span><h4>%s</h4><span class="muted">폴더 예정: <code>%s/</code></span></div>' % (s['label'], s['title'], s['folder']))
+                    for s in SPECIALS)
 
 chap_html = ''.join('<details class="math"><summary><b>%d장 %s</b> · %s</summary><ul>%s</ul></details>' % (n, ko, en, ''.join('<li>%s</li>' % s for s in secs)) for n, en, ko, secs in CHAPTERS)
 
@@ -93,7 +96,7 @@ body = factory.index_section(ROOT) + '''
 <li><code>index.html</code> — 이 목차 (스터디 북 표지)</li>
 <li><code>week_{주차}_textbook_{장·범위}/</code> — 교재 해설 (예: <code>week_01_textbook_ch00/</code>)</li>
 <li><code>week_{주차}_article_{번호}/</code> — 논문 해설</li>
-<li><code>special_{번호}/</code> — 부록·특별편</li>
+<li><code>appendix/a{번호}_{주제}/</code> — 부록·특별편</li>
 <li><code>tools/lab_build/</code> — 페이지를 만드는 공용 틀 (연구실 해설 스킬 v1.14 낮의 연구실 규격)</li></ul></div>
 </div></section>
 '''

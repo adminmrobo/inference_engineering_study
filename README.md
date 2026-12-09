@@ -125,13 +125,13 @@ python3 cards.py ../.. --shots <three@0.170.0 패키지 폴더>   # 썸네일 ·
 | 9주차 | 논문 · 논문 1 | Orca (예정) | `week_09_article_01/` (예정) | 준비 중 |
 | 10주차 | 교재 · 7장 후반 | 운영 ② 멀티 클라우드·배포·클라이언트 | `week_10_textbook_ch07_p3_to_end/` (예정) | 준비 중 |
 | 10주차 | 논문 · 논문 1 | AgentDojo (예정) | `week_10_article_01/` (예정) | 준비 중 |
-| 부록 | 부록 A | 특별편 1 (주제 준비 중) | `special_01/` (예정) | 준비 중 |
+| 부록 | 부록 A | [CPU와 GPU는 실제로 어떻게 일할까](https://adminmrobo.github.io/inference_engineering_study/appendix/a01_cpu_gpu_process/) | `appendix/a01_cpu_gpu_process/` | 완성 |
 | 부록 | 부록 B | 특별편 2 (주제 준비 중) | `special_02/` (예정) | 준비 중 |
 | 부록 | 부록 C | 특별편 3 (선택, 주제 준비 중) | `special_03/` (예정) | 준비 중 |
 
 ## 규칙
 
-- 폴더 이름 = 옛 저장소 이름에서 `inference_engineering_study_`를 뺀 것: `week_{주차}_textbook_{장·범위}`, `week_{주차}_article_{번호}`, 부록은 `special_{번호}`.
+- 폴더 이름 = 옛 저장소 이름에서 `inference_engineering_study_`를 뺀 것: `week_{주차}_textbook_{장·범위}`, `week_{주차}_article_{번호}`, 부록은 `appendix/a{번호}_{주제}` (예정 자리는 `special_{번호}`).
 - 한 주에 장이 바뀌면 장마다 따로 만든다(예: 3장, 5장, 7장). 큰 장은 범위로 나눈다(`_p1_p2`, `_p3_to_end`).
 - 3주차 교재편(`week_03_textbook_ch02_p3_to_end/`)은 먼저 완성된 원본을 옮긴 뒤, 확장판에서 본문 문장까지 쉬운 말로 다시 썼다(바꾼 문장 목록은 `tools/lab_build/ext/w03t_repl.py`). "캐릭터 춤춰" GPU 시뮬레이터는 구성은 그대로 두고 해석 · 설명만 쉽게 고친 쉬운 해설판(v14)을 이 폴더(`gpu_dance_simulator.html`)에 두고, 해설 페이지의 링크도 여기로 바꿨다. 고치는 도구는 `tools/lab_build/sim_extend.py`(원본: 슬라이드 저장소의 v13).
 - 나머지 페이지는 연구실 해설 스킬(ai-lab-explainer v1.12, 캐릭터 팩 1.4) 규격으로 식구 전원이 나오도록 다시 적용했다.

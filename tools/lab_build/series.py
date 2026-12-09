@@ -17,7 +17,7 @@ CHAPTERS = [
 ]
 
 # status: done(연구실 스킬 재제작 완료) · kept(원본 그대로) · plan(예정) · wip(재제작 중)
-# 폴더 이름 규칙: week_{NN}_textbook_{장·범위} / week_{NN}_article_{NN} / special_{NN}
+# 폴더 이름 규칙: week_{NN}_textbook_{장·범위} / week_{NN}_article_{NN} / 부록은 appendix/a{NN}_{주제} (예정 자리는 special_{NN})
 WEEKS = [
     {'no': 1, 'title': '추론의 개념과 성능 평가', 'items': [
         {'kind': 'textbook', 'folder': 'week_01_textbook_preface', 'label': '서문', 'title': '추론은 이제 모두의 일', 'range': 'Preface', 'status': 'done', 'old': 'week_01_textbook_preface'},
@@ -53,7 +53,8 @@ WEEKS = [
         {'kind': 'article', 'folder': 'week_10_article_01', 'label': '논문 1', 'title': 'AgentDojo (예정)', 'range': 'Debenedetti et al. (2024) AgentDojo', 'status': 'plan'}]},
 ]
 SPECIALS = [
-    {'folder': 'special_01', 'label': '부록 A', 'title': '특별편 1 (주제 준비 중)', 'status': 'plan'},
+    {'folder': 'appendix/a01_cpu_gpu_process', 'label': '부록 A', 'title': 'CPU와 GPU는 실제로 어떻게 일할까', 'status': 'done',
+     'desc': '똑똑한 일꾼 몇 명(CPU)과 단순한 일꾼 수천 명(GPU) — 그림 경주 · 처리 과정 · 옮기는 비용 · 행렬곱을 움직이는 계기판으로'},
     {'folder': 'special_02', 'label': '부록 B', 'title': '특별편 2 (주제 준비 중)', 'status': 'plan'},
     {'folder': 'special_03', 'label': '부록 C', 'title': '특별편 3 (선택, 주제 준비 중)', 'status': 'plan'},
 ]

@@ -124,8 +124,8 @@ FLOORS = [
             ('shield', '보안 시험장', '논문 — AgentDojo (예정).', 'week_10_article_01', None)]},
     {'week': 0, 'fl': 'RF', 'name': '옥상 연구 전망대', 'chap': 'ap',
      'process': '공장 밖을 내다본다 — 부록 · 특별편',
-     'desc': '본편 10층을 다 오른 뒤 공장 밖을 내다보는 특별편 2~3편 자리입니다. 주제는 준비 중입니다.',
-     'st': [('dome', '전망대', '부록 A — 특별편 1 (주제 준비 중).', 'special_01', None),
+     'desc': '본편 10층을 다 오른 뒤 공장 밖을 내다보는 특별편 자리입니다. 부록 A는 CPU와 GPU가 일하는 방식을 움직이는 계기판으로 봅니다.',
+     'st': [('dome', '전망대', '부록 A — CPU와 GPU는 실제로 어떻게 일할까. 일꾼 수 · 일의 종류 · 옮기는 비용을 계기판으로.', 'appendix/a01_cpu_gpu_process', 'race1'),
             ('antenna', '안테나', '부록 B — 특별편 2 (주제 준비 중).', 'special_02', None),
             ('board', '특별편 게시판', '부록 C — 특별편 3 (선택, 준비 중).', 'special_03', None)]},
 ]
@@ -147,7 +147,8 @@ def pages_by_folder(root):
             out[it['folder']] = {'folder': it['folder'], 'kind': it['kind'], 'label': it['label'], 'title': it['title'],
                                  'range': it['range'], 'week': w['no'], 'st': _status(root, it['folder'], it['status'])}
     for s in SPECIALS:
-        out[s['folder']] = {'folder': s['folder'], 'kind': 'special', 'label': s['label'], 'title': s['title'], 'range': '', 'week': 0, 'st': 'plan'}
+        out[s['folder']] = {'folder': s['folder'], 'kind': 'special', 'label': s['label'], 'title': s['title'], 'range': '', 'week': 0,
+                            'st': 'done' if s['status'] == 'done' and os.path.exists(os.path.join(root, s['folder'], 'index.html')) else 'plan'}
     return out
 
 
