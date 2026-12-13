@@ -89,6 +89,21 @@
     "path": "week_07_textbook_ch05_02/index.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "week_09_article_01/index.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "week_09_textbook_ch07/index.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "week_09_article_01/slide/index.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -98,7 +113,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 17
+   "ko": 20
   },
   "readme_langs": [
    "ko"
@@ -476,7 +491,55 @@
    "prompt_en": "Website top cover illustration, wide 16:9, drawn directly at 1600px or wider.\nArt style: high-resolution 16-bit RPG style pixel art with small, dense pixels (faces, hands and props finely detailed), bold dark outline, 2-3 tone shading, small highlights; match the attached reference images exactly.\nBackground: pure white or very light, bright daytime laboratory mood, soft natural sunlight through large windows, clean white walls, light lavender, mint and pink accents.\nScene: a bright lab with a four-level drawer tower of glowing memo blocks, a tall rack of eight glowing GPU boards holding one big crate with clear aisles, and a kitchen split by a glass wall into a preparation room and a cooking room passing trays through a window.\nAll six characters together:\n  chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie, center back, pointing at a two-room kitchen divided by a glass wall;\n  girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans, sliding a glowing drawer of memo blocks between four stacked shelves of different sizes;\n  anthropomorphic fruit fly researcher, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings, on the left facing right, counting eight GPU boards in a rack with a calculator, confident;\n  boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus, on the right facing left, trying to squeeze one huge crate into a rack of four boards, worried;\n  calm girl maid intern, long straight jet-black hair with side-swept bangs, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron, front left, guiding a returning customer card to the same service window;\n  gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt, front right, moving a tray from the preparation room to the cooking room and smiling;\n  plus three small mysterious silhouette audience members sitting in the front row: one with a pink ribbon (X1), one wearing a beret and teal glasses (X2), one with cat ears and yellow bells (X3); all pure black silhouettes with tiny cute faces.\nVisual metaphor of the topic: a four-level drawer tower (small fast drawer on top, huge slow archive at the bottom), a GPU rack of eight boards holding one huge crate with walking space, and a kitchen split into a preparation room and a cooking room.\nComposition: keep every face and hand inside the central safe area (12% margin left and right, 10% top, 18% bottom); keep the bottom-left corner plain, bright and simple.\nMood: curious, friendly rivalry, the moment before the result.\nNo text, no letters, no numbers, no logos, no weapons, no real brands.\n",
    "source_of": null,
    "status": "todo"
+  },
+  {
+   "id": "week_09_article_01/cover_agentdojo",
+   "role": "cover",
+   "path": "week_09_article_01/index.html#cover",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot",
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "Website top cover illustration, wide 16:9, drawn directly at 1600px or wider.\nArt style: high-resolution 16-bit RPG style pixel art with small, dense pixels (faces, hands and props finely detailed), bold dark outline, 2-3 tone shading, small highlights; match the attached reference images exactly.\nBackground: pure white or very light, bright daytime laboratory mood, soft natural sunlight through large windows, clean white walls, light lavender, mint and pink accents.\nScene: a bright training dojo inside the lab with a long desk of envelopes and web-page cards flowing on a small conveyor, one red envelope with a hidden note glowing among them, a wall rack of tool keys where only one key is taken, and a scoreboard with three colored bars.\nAll six characters together:\n  chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie, center back, pointing at the three-bar scoreboard like a referee;\n  girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans, reading an envelope aloud and checking it against a clipboard;\n  anthropomorphic fruit fly researcher, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings, on the left facing right, holding up the red envelope with a magnifier, sharp and confident;\n  boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus, on the right facing left, carrying a huge ring of many keys, a little worried;\n  calm girl maid intern, long straight jet-black hair with side-swept bangs, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron, front left, handing out a single key from the key rack;\n  gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt, front right, sorting envelopes into a safe tray and a red quarantine tray, smiling;\n  plus three small mysterious silhouette audience members sitting in the front row: one with a pink ribbon (X1), one wearing a beret and teal glasses (X2), one with cat ears and yellow bells (X3); all pure black silhouettes with tiny cute faces.\nVisual metaphor of the topic: an AI assistant reading a stream of letters where one red letter hides a secret instruction; a key rack where only the needed key is handed out (tool filter); a three-bar scoreboard for usefulness and attack success.\nComposition: keep every face and hand inside the central safe area (12% margin left and right, 10% top, 18% bottom); keep the bottom-left corner plain, bright and simple.\nMood: curious, friendly rivalry, the moment before the result.\nNo text, no letters, no numbers, no logos, no weapons, no real brands.\n",
+   "source_of": null,
+   "status": "todo"
+  },
+  {
+   "id": "week_09_textbook_ch07/cover_ch07",
+   "role": "cover",
+   "path": "week_09_textbook_ch07/index.html#cover",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot",
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "Website top cover illustration, wide 16:9, drawn directly at 1600px or wider.\nArt style: high-resolution 16-bit RPG style pixel art with small, dense pixels (faces, hands and props finely detailed), bold dark outline, 2-3 tone shading, small highlights; match the attached reference images exactly.\nBackground: pure white or very light, bright daytime laboratory mood, soft natural sunlight through large windows, clean white walls, light lavender, mint and pink accents.\nScene: a bright shipping floor inside the lab with stacked shipping containers holding glowing GPU boards, a row of server racks lighting up one by one, a control room screen showing a daily traffic curve, and a gate where a small canary bird sits on a sign post.\nAll six characters together:\n  chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie, center back, pointing at the traffic curve on the control screen;\n  girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans, stamping a version label onto a shipping container;\n  anthropomorphic fruit fly researcher, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings, on the left facing right, checking a broken GPU board pulled from a rack, arms half crossed;\n  boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus, on the right facing left, pushing extra server racks on a cart, eager;\n  calm girl maid intern, long straight jet-black hair with side-swept bangs, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron, front left, waving a small flag to guide containers through the gate;\n  gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt, front right, feeding the canary bird at the gate and smiling;\n  plus three small mysterious silhouette audience members sitting in the front row: one with a pink ribbon (X1), one wearing a beret and teal glasses (X2), one with cat ears and yellow bells (X3); all pure black silhouettes with tiny cute faces.\nVisual metaphor of the topic: models packed into identical shipping containers, server racks switching on and off to follow a traffic curve (autoscaling), a canary bird at the deployment gate.\nComposition: keep every face and hand inside the central safe area (12% margin left and right, 10% top, 18% bottom); keep the bottom-left corner plain, bright and simple.\nMood: curious, friendly rivalry, the moment before the result.\nNo text, no letters, no numbers, no logos, no weapons, no real brands.\n",
+   "source_of": null,
+   "status": "todo"
   }
  ],
- "updated": "2026-12-05"
+ "updated": "2026-12-13"
 }

@@ -45,11 +45,11 @@ WEEKS = [
     {'no': 8, 'title': '입출력 유형에 따른 모델과 추론 방식', 'items': [
         {'kind': 'textbook', 'folder': 'week_08_textbook_ch06', 'label': '6장', 'title': '다품종 라인 — 그림 · 숫자 좌표 · 소리 · 영상', 'range': 'Chapter 6 Modalities 6.1–6.6', 'status': 'done'},
         {'kind': 'article', 'folder': 'week_08_article_01', 'label': '논문 1', 'title': '그림을 글 토큰으로 — LLaVA', 'range': 'Liu et al. (NeurIPS 2023) Visual Instruction Tuning · LLaVA', 'status': 'done'}]},
-    {'no': 9, 'title': '서비스 배포와 요청량에 따른 자원 조절', 'items': [
-        {'kind': 'textbook', 'folder': 'week_09_textbook_ch07_p1_p2', 'label': '7장 전반', 'title': '운영 ① 컨테이너·자동 확장', 'range': 'Chapter 7 Production 7.1–7.2', 'status': 'plan'},
-        {'kind': 'article', 'folder': 'week_09_article_01', 'label': '논문 1', 'title': 'Orca (예정)', 'range': 'Yu et al. (2022) Orca', 'status': 'plan'}]},
+    {'no': 9, 'title': '서비스 배포 · 자원 조절 · 에이전트 보안', 'items': [
+        {'kind': 'textbook', 'folder': 'week_09_textbook_ch07', 'label': '7장', 'title': '출하 준비 · 운영 관제실 — 포장하고, 늘렸다 줄였다, 멈추지 않게', 'range': 'Chapter 7 Production 7.1–7.6', 'status': 'done'},
+        {'kind': 'article', 'folder': 'week_09_article_01', 'label': '논문 1', 'title': '도구 결과에 숨은 명령 — AgentDojo', 'range': 'Debenedetti et al. (NeurIPS 2024) AgentDojo', 'status': 'done'}]},
     {'no': 10, 'title': '추론 서비스의 안정적 운영과 전체 복습', 'items': [
-        {'kind': 'textbook', 'folder': 'week_10_textbook_ch07_p3_to_end', 'label': '7장 후반', 'title': '운영 ② 멀티 클라우드·배포·클라이언트', 'range': 'Chapter 7 Production 7.3–7.6', 'status': 'plan'},
+        {'kind': 'textbook', 'folder': 'week_10_review', 'label': '복습', 'title': '전체 복습 (예정)', 'range': '1–7장 다시 보기', 'status': 'plan'},
         {'kind': 'article', 'folder': 'week_10_article_01', 'label': '논문 1', 'title': '논문 (준비 중)', 'range': '주제 준비 중', 'status': 'plan'}]},
 ]
 SPECIALS = [
@@ -157,4 +157,13 @@ CARDS = {
         flow=['model', 'measure'], dials={'kv': '그림 한 장 = 그림 토큰 256개(224px), 448px면 1,024개. 같은 사진은 KV를 다시 써요.',
                                           'precision': '해상도가 품질과 속도를 함께 바꾸는 새 다이얼 — 두 배 해상도면 토큰 네 배.'},
         so='교재 6.1절 VLM의 기본 설계도입니다. 그림이 곧 "긴 앞부분"이라는 것, 그래서 KV 캐시 다이얼이 더 중요해진다는 것이 핵심이에요.'),
+    'week_09_textbook_ch07': dict(chap='7장', card='이 편을 읽으면 모델을 컨테이너로 포장하고, 손님 수에 맞춰 복제본을 늘리고 줄이고(콜드 스타트 · 배치 · 길 안내), 여러 클라우드로 안 멈추게 하고, 카나리로 배포하고 비용을 총액으로 비교하는 법을 설명할 수 있습니다.',
+        flow=['goal', 'hw', 'dial', 'measure'], dials={'batch': '동시 처리 목표 = 배치 크기. 모든 복제본이 차면 늘리고, 반쯤 빈 배치가 많으면 줄여요. 연속 배치가 기본이에요.',
+                                                       'precision': '양자화한 가중치는 작아서 콜드 스타트(가중치 불러오기)도 빨라져요.',
+                                                       'kv': 'KV 캐시 앞부분이 맞는 복제본으로 보내는 길 안내 — 늘어난 복제본 사이에서도 캐시를 다시 써요.',
+                                                       'split': '복제본을 늘리고 줄이고, 여러 클러스터 · 클라우드에 나누고, 여러 모델 파이프라인은 단계마다 따로 늘려요.'},
+        so='다섯 다이얼을 서비스의 설정값으로 옮기는 편입니다. 다이얼을 잘 돌린 모델도 손님이 몰리는 날을 버텨야 쓸모가 있어요.'),
+    'week_09_article_01': dict(chap='7장', paper='AgentDojo', card='이 편을 읽으면 도구를 쓰는 AI 에이전트가 남이 쓴 글 속 숨은 명령(프롬프트 인젝션)에 얼마나 넘어가는지 세 점수로 재고, 필요한 도구만 열어 주는 방어가 왜 통하고 어디서 한계가 있는지 설명할 수 있습니다.',
+        flow=['goal', 'measure'], dials={'split': '도구 권한도 운영 설정이에요. 읽기만 하는 일에 쓰기 도구를 주지 않는 것이 가장 값싼 방어(공격 성공률 57.69% → 6.84%)예요.'},
+        so='다이얼이 아니라 운영의 마지막 관문 — 보안을 재는 편입니다. 빠르고 싼 에이전트도 남의 글에 속으면 서비스로 내보낼 수 없어요.'),
 }

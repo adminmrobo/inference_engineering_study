@@ -55,8 +55,8 @@
 | 층 | 공정 | 주차 · 장 |
 |---|---|---|
 | RF 옥상 연구 전망대 | 공장 밖을 내다본다 — 부록 · 특별편 | 부록 |
-| 10F 운영 관제 · 출하장 | 멈추지 않게 운영하고 손님에게 내보낸다 | 10주차 · 7장 운영 |
-| 9F 출하 준비실 | 포장하고, 늘렸다 줄였다 — 컨테이너와 자동 확장 | 9주차 · 7장 운영 |
+| 10F 종합 점검실 | 처음부터 끝까지 다시 돌려 본다 — 전체 복습 | 10주차 · 7장 운영 |
+| 9F 출하 준비 · 운영 관제실 | 포장하고, 늘렸다 줄였다, 멈추지 않게 내보낸다 — 7장 운영 전체 | 9주차 · 7장 운영 |
 | 8F 다품종 라인 | 글만이 아니다 — 그림 · 소리 · 영상을 받고 내보내는 라인 | 8주차 · 6장 입출력 유형 |
 | 7F 튜닝 공방 ② | 다시 쓰고, 나눠 싣고, 갈라 세운다 — 캐시 · 병렬화 · 분리 | 7주차 · 5장 최적화 기법 |
 | 6F 튜닝 공방 ① | 같은 기계로 더 빨리 — 숫자를 줄이고, 초안을 먼저 쓰고 검수한다 | 6주차 · 5장 최적화 기법 |
@@ -121,9 +121,9 @@ python3 cards.py ../.. --shots <three@0.170.0 패키지 폴더>   # 썸네일 ·
 | 7주차 | 논문 · 논문 1 | 같은 앞부분은 한 번만 — SGLang | [week_07_article_01](week_07_article_01/) | 연구실판 완성 (비전공자판) |
 | 8주차 | 교재 · 6장 | 다품종 라인 — 그림 · 숫자 좌표 · 소리 · 영상 | [week_08_textbook_ch06](week_08_textbook_ch06/) · [쉬운 슬라이드](week_08_textbook_ch06/slides.html) | 연구실판 완성 (비전공자판) |
 | 8주차 | 논문 · 논문 1 | 그림을 글 토큰으로 — LLaVA | [week_08_article_01](week_08_article_01/) | 연구실판 완성 (비전공자판) |
-| 9주차 | 교재 · 7장 전반 | 운영 ① 컨테이너·자동 확장 | `week_09_textbook_ch07_p1_p2/` (예정) | 준비 중 |
-| 9주차 | 논문 · 논문 1 | Orca (예정) | `week_09_article_01/` (예정) | 준비 중 |
-| 10주차 | 교재 · 7장 후반 | 운영 ② 멀티 클라우드·배포·클라이언트 | `week_10_textbook_ch07_p3_to_end/` (예정) | 준비 중 |
+| 9주차 | 교재 · 7장 | 출하 준비 · 운영 관제실 — 포장하고, 늘렸다 줄였다, 멈추지 않게 | [week_09_textbook_ch07](week_09_textbook_ch07/) | 연구실판 완성 (비전공자판) |
+| 9주차 | 논문 · 논문 1 | 도구 결과에 숨은 명령 — AgentDojo | [week_09_article_01](week_09_article_01/) · [쉬운 슬라이드](week_09_article_01/slide/) | 연구실판 완성 (비전공자판) |
+| 10주차 | 교재 · 복습 | 전체 복습 (예정) | `week_10_review/` (예정) | 준비 중 |
 | 10주차 | 논문 · 논문 1 | 논문 (준비 중) | `week_10_article_01/` (예정) | 준비 중 |
 | 부록 | 부록 A | [CPU와 GPU는 실제로 어떻게 일할까](https://adminmrobo.github.io/inference_engineering_study/appendix/a01_cpu_gpu_process/) | `appendix/a01_cpu_gpu_process/` | 완성 |
 | 부록 | 부록 B | 특별편 2 (주제 준비 중) | `special_02/` (예정) | 준비 중 |
@@ -139,6 +139,7 @@ python3 cards.py ../.. --shots <three@0.170.0 패키지 폴더>   # 썸네일 ·
 - 4주차부터 페이지마다 30분 코스(핵심 단계 바로가기)와 강의자용 부록(퀴즈 정답·해설)을 둔다.
 - 1~4주차는 확장판(ai-lab-extend v1.2): 수식 · 기계 장치 이야기가 어렵다는 반응에 맞춰, 본문 틀은 그대로 두고 처음 오신 분께 3줄 상자(영어 약어 풀이 포함), 단계마다 박사의 현장 질문 · 왜 이 방법 · 조수가 대신 묻는 수식(학교 수학 단원 + 숫자로 한 번 해 보기, 값은 모두 코드로 검산) · 기계로 보면(일상 예시) · 실험 앞 대화 · 박사의 업무 해석 · 인턴 다시 말하기, 페이지마다 AI 판단 코너를 덧붙였다. 문구는 `tools/lab_build/ext/<폴더>.py`, 끼우는 도구는 `extend.py`, 약어 사전은 `abbr.py`. 외국어판(`*.en.html` 등)에는 아직 반영되지 않았다.
 - 6주차부터 비전공자판 v1.6: 페이지 머리에 스킬 표기(`ahnboat:skill`)와 픽셀 깨짐 보정(px-fix v1), 교재는 5장을 범위별 폴더(`week_06_textbook_ch05_01` = 도입 · 5.1 · 5.2)로 나눈다. 7주차 교재는 `week_07_textbook_ch05_02`(5.2 마무리 · 5.3 · 5.4 · 5.5), 그래프 공용 조각은 `pages/_chart_help.js`.
+- 9주차는 7장 전체를 교재편 `week_09_textbook_ch07`(7.1~7.6) 하나로, 논문편 `week_09_article_01`(AgentDojo)에는 발표 슬라이드 `slide/`(3주차 쉬운 가이드 양식, 음성 대본 · 그림 지시문 포함)를 함께 둔다. 공장 9F에 7장 기계를 모두 모으고, 10F는 전체 복습 자리로 바꿨다.
 - 8주차: 교재 `week_08_textbook_ch06`(6장 6.1–6.6)과 논문 `week_08_article_01`(LLaVA). 교재 폴더에는 초보자용 발표 슬라이드 `slides.html`(3주차 `easy_guide.html` 양식, 흰 배경, 움직이는 계기판)을 함께 두고, 활용한 ahnboat.xyz 연구실 콘텐츠는 슬라이드마다와 마지막 출처 장에 주소를 적는다. 다시 만들기: `pages/p_ch06.py` · `pages/p_llava.py` · `pages/s_ch06.py`.
 - 5주차부터 비전공자판(ai-lab-explainer-plain v1.1): 처음 오신 분께 3줄 요약, 단계마다 왜 이 방법 · 조수가 대신 묻는 수식 · 실험 앞 대화 · 업무에서는 · 인턴 시아 · 모아의 다시 말하기 · 방청석 X1~X3 질문, AI 판단 코너, 코드는 접기 상자로. 공용 조각은 `plain.py`.
 - 페이지는 단일 HTML(외부 요청은 글꼴과, 첫 화면 공장 3D의 three.js뿐 — 불러오지 못해도 층·기계 목록 안내는 그대로 동작), 페이지마다 지식 색인(`#kg`)과 온톨로지·서지 꾸러미(`#export`)가 있다.
@@ -149,7 +150,7 @@ python3 cards.py ../.. --shots <three@0.170.0 패키지 폴더>   # 썸네일 ·
 ```bash
 cd tools/lab_build
 python3 build_index.py ../..                    # 목차
-python3 pages/p_preface.py ../..                # 1주차 서문 (p_ch00, p_ch01, p_livebench, 4주차 p_ch03 · p_roofline, 5주차 p_ch04 · p_paged, 6주차 p_ch05a · p_dflash, 7주차 p_ch05b · p_sglang 같은 방식)
+python3 pages/p_preface.py ../..                # 1주차 서문 (p_ch00, p_ch01, p_livebench, 4주차 p_ch03 · p_roofline, 5주차 p_ch04 · p_paged, 6주차 p_ch05a · p_dflash, 7주차 p_ch05b · p_sglang, 8주차 p_ch06 · p_llava · 슬라이드 s_ch06, 9주차 p_ch07 · p_agentdojo · 슬라이드 s_agentdojo 같은 방식)
 python3 run_retrofit.py <옛 저장소 사본 폴더> ../..  # 2·3주차 페이지에 식구 전원 더하기
 python3 factory.py ../..                        # 모든 해설 페이지 첫 화면에 공장 층 안내 (층·기계 정의는 factory.py)
 python3 build_index.py ../..                    # 목차 다시 (공장 3D 상태 반영)
