@@ -43,14 +43,14 @@ WEEKS = [
         {'kind': 'textbook', 'folder': 'week_07_textbook_ch05_02', 'label': '5장 후반', 'title': '튜닝 공방 ② — 다시 쓰고, 나눠 싣고, 갈라 세운다', 'range': 'Chapter 5 Techniques 5.2 마무리 · 5.3–5.5', 'status': 'done'},
         {'kind': 'article', 'folder': 'week_07_article_01', 'label': '논문 1', 'title': '같은 앞부분은 한 번만 — SGLang', 'range': 'Zheng et al. (2024) SGLang · RadixAttention', 'status': 'done'}]},
     {'no': 8, 'title': '입출력 유형에 따른 모델과 추론 방식', 'items': [
-        {'kind': 'textbook', 'folder': 'week_08_textbook_ch06', 'label': '6장', 'title': '입출력 유형', 'range': 'Chapter 6 Modalities 6.1–6.6', 'status': 'plan'},
-        {'kind': 'article', 'folder': 'week_08_article_01', 'label': '논문 1', 'title': 'LLaVA (예정)', 'range': 'Liu et al. (2023) Visual Instruction Tuning', 'status': 'plan'}]},
+        {'kind': 'textbook', 'folder': 'week_08_textbook_ch06', 'label': '6장', 'title': '다품종 라인 — 그림 · 숫자 좌표 · 소리 · 영상', 'range': 'Chapter 6 Modalities 6.1–6.6', 'status': 'done'},
+        {'kind': 'article', 'folder': 'week_08_article_01', 'label': '논문 1', 'title': '그림을 글 토큰으로 — LLaVA', 'range': 'Liu et al. (NeurIPS 2023) Visual Instruction Tuning · LLaVA', 'status': 'done'}]},
     {'no': 9, 'title': '서비스 배포와 요청량에 따른 자원 조절', 'items': [
         {'kind': 'textbook', 'folder': 'week_09_textbook_ch07_p1_p2', 'label': '7장 전반', 'title': '운영 ① 컨테이너·자동 확장', 'range': 'Chapter 7 Production 7.1–7.2', 'status': 'plan'},
         {'kind': 'article', 'folder': 'week_09_article_01', 'label': '논문 1', 'title': 'Orca (예정)', 'range': 'Yu et al. (2022) Orca', 'status': 'plan'}]},
     {'no': 10, 'title': '추론 서비스의 안정적 운영과 전체 복습', 'items': [
         {'kind': 'textbook', 'folder': 'week_10_textbook_ch07_p3_to_end', 'label': '7장 후반', 'title': '운영 ② 멀티 클라우드·배포·클라이언트', 'range': 'Chapter 7 Production 7.3–7.6', 'status': 'plan'},
-        {'kind': 'article', 'folder': 'week_10_article_01', 'label': '논문 1', 'title': 'AgentDojo (예정)', 'range': 'Debenedetti et al. (2024) AgentDojo', 'status': 'plan'}]},
+        {'kind': 'article', 'folder': 'week_10_article_01', 'label': '논문 1', 'title': '논문 (준비 중)', 'range': '주제 준비 중', 'status': 'plan'}]},
 ]
 SPECIALS = [
     {'folder': 'appendix/a01_cpu_gpu_process', 'label': '부록 A', 'title': 'CPU와 GPU는 실제로 어떻게 일할까', 'status': 'done',
@@ -146,4 +146,15 @@ CARDS = {
                                          'batch': '아낀 메모리로 배치를 키우고, 앞부분이 긴 요청부터 받아 적중률을 올려요.',
                                          'kernel': '압축 양식 지도로 정해진 글자를 한 번에 써 JSON 생성 처리량 1.6배.'},
         so='KV 캐시 다이얼을 "한 요청의 메모"에서 "모두가 함께 쓰는 보관함"으로 바꾼 편입니다. 같은 GPU로 처리량이 최대 6.4배.'),
+    'week_08_textbook_ch06': dict(chap='6장', card='이 편을 읽으면 그림 · 임베딩 · 음성 인식 · 음성 합성 · 그림 · 영상 생성이 각각 어디서 막히고, 어떤 눈금(첫 토큰 대신 첫 단어 · 실시간 배율 · 동시 사용자 수)으로 재고, 어떤 다이얼을 돌리는지 설명할 수 있습니다.',
+        flow=['model', 'dial', 'measure'], dials={'kv': 'VLM은 그림 토큰이 입력을 길게 만들어 KV 캐시 양자화 · 접두사 캐싱이 더 중요해져요.',
+                                                  'batch': '임베딩은 큰 배치와 줄 세우기(큐), TTS는 실시간 스트림 수에 맞춘 배치, 영상은 배치 1.',
+                                                  'precision': 'FP8 — 임베딩 무게, TTS 무게 · KV, 그림 · 영상은 계산(GEMM)과 어텐션까지.',
+                                                  'split': '임베딩 · ASR · TTS는 GPU 한 장(또는 MIG)씩 옆으로 늘리고, 영상은 8장이 컨텍스트 병렬로 한 편을.',
+                                                  'kernel': '그림 · 영상은 어텐션 커널(FlashAttention 3 · 4, SageAttention)과 Torch 컴파일이 핵심.'},
+        so='같은 다섯 다이얼이라도 입출력 유형마다 돌리는 방향이 다릅니다. 글 공장의 요령이 어디까지 통하고 어디서 바뀌는지 보는 편이에요.'),
+    'week_08_article_01': dict(chap='6장', paper='LLaVA', card='이 편을 읽으면 그림 조각을 얇은 표 하나로 글 토큰 자리에 옮겨 LLM에게 보여 주는 원리와, 글만 읽는 GPT-4로 그림 지시 데이터를 만들어 두 단계로 가르치는 방법, 그림 한 장이 추론 비용을 얼마나 늘리는지 설명할 수 있습니다.',
+        flow=['model', 'measure'], dials={'kv': '그림 한 장 = 그림 토큰 256개(224px), 448px면 1,024개. 같은 사진은 KV를 다시 써요.',
+                                          'precision': '해상도가 품질과 속도를 함께 바꾸는 새 다이얼 — 두 배 해상도면 토큰 네 배.'},
+        so='교재 6.1절 VLM의 기본 설계도입니다. 그림이 곧 "긴 앞부분"이라는 것, 그래서 KV 캐시 다이얼이 더 중요해진다는 것이 핵심이에요.'),
 }

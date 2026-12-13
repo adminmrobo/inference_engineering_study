@@ -257,6 +257,34 @@
    "site_url": "https://adminmrobo.github.io/inference_engineering_study/week_07_article_01/",
    "repo_url": "https://github.com/adminmrobo/inference_engineering_study/tree/main/week_07_article_01",
    "thumb": "https://adminmrobo.github.io/inference_engineering_study/week_07_article_01/thumb.jpg"
+  },
+  {
+   "folder": "week_08_textbook_ch06",
+   "kind": "textbook",
+   "chap": "6장",
+   "order": 17,
+   "title": "6장 · 다품종 라인",
+   "summary": "이 편을 읽으면 그림 · 임베딩 · 음성 인식 · 음성 합성 · 그림 · 영상 생성이 각각 어디서 막히고, 어떤 눈금(첫 토큰 대신 첫 단어 · 실시간 배율 · 동시 사용자 수)으로 재고, 어떤 다이얼을 돌리는지 설명할 수 있습니다.",
+   "langs": [
+    "ko"
+   ],
+   "site_url": "https://adminmrobo.github.io/inference_engineering_study/week_08_textbook_ch06/",
+   "repo_url": "https://github.com/adminmrobo/inference_engineering_study/tree/main/week_08_textbook_ch06",
+   "thumb": "https://adminmrobo.github.io/inference_engineering_study/week_08_textbook_ch06/thumb.jpg"
+  },
+  {
+   "folder": "week_08_article_01",
+   "kind": "article",
+   "chap": "6장",
+   "order": 18,
+   "title": "6장 논문 · 그림을 글 토큰으로 (LLaVA)",
+   "summary": "이 편을 읽으면 그림 조각을 얇은 표 하나로 글 토큰 자리에 옮겨 LLM에게 보여 주는 원리와, 글만 읽는 GPT-4로 그림 지시 데이터를 만들어 두 단계로 가르치는 방법, 그림 한 장이 추론 비용을 얼마나 늘리는지 설명할 수 있습니다.",
+   "langs": [
+    "ko"
+   ],
+   "site_url": "https://adminmrobo.github.io/inference_engineering_study/week_08_article_01/",
+   "repo_url": "https://github.com/adminmrobo/inference_engineering_study/tree/main/week_08_article_01",
+   "thumb": "https://adminmrobo.github.io/inference_engineering_study/week_08_article_01/thumb.jpg"
   }
  ],
  "related": [
