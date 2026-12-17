@@ -88,7 +88,7 @@ def S(sid, title, sec, note, body, mod='', terms='', cls=''):
         (' ' + cls) if cls else '', (' id="%s"' % sid) if sid else '', title, sec, (' data-mod="%s"' % mod) if mod else '', (' data-terms="%s"' % terms) if terms else '', note.replace('"', '&quot;'), body))
 
 # 0 표지
-S('s0', '표지', '', '오늘 30분: 도입 4장 → 복습 1장 → ①~⑩ 품종별 계기판 → 어느 라인인가 → 한 장 정리 → 출처. ← → 넘기기, N 노트, T 목차, G 용어, F 전체 화면.', '''
+S('s0', '표지', '', '오늘 약 45분: 도입 5장 → 복습 1장 → ①~⑩ 품종별 계기판(품종마다 -2 · -3 세부 장 포함) → 어느 라인인가 → 한 장 정리 → 출처. ← → 넘기기, N 노트, T 목차, G 용어, F 전체 화면.', '''
 <div class="kicker">인퍼런스러닝 · 8주차 <span class="sec">『Inference Engineering』 6장 Modalities · 6.1–6.6</span></div>
 <div class="row" style="align-items:center">
  <div class="col w2"><h1>다품종 라인</h1><p class="lead">그림 · 숫자 좌표 · 소리 · 영상 — 글 공장 요령은 어디까지 통할까?</p>
@@ -124,10 +124,10 @@ S('sC', '대시보드 C · 눈금이 바뀐다', '도입', '품종마다 재는 
 
 # 5 지도
 S('sMap', '오늘의 지도', '도입', '도입 다음은 복습 한 장, 그리고 교재 순서대로 품종 열 개의 계기판. 카드를 누르면 그 장으로 갑니다.', '''
-<div class="kicker">오늘의 지도 <span class="sec">누르면 그 장으로</span></div><h2>교재 6.1 → 6.6, 계기판 열 개</h2>
-<div class="agenda"><a href="#sRev" data-go="sRev"><b>복습</b><span>프리필 · 디코드 · 병목</span></a><a href="#s1" data-go="s1"><b>① VLM</b><span>그림 한 장 = 토큰 1,000개</span></a><a href="#s2" data-go="s2"><b>② 영상 이해</b><span>4초에 토큰 10만</span></a><a href="#s3" data-go="s3"><b>③ 임베딩</b><span>뜻을 좌표로</span></a>
-<a href="#s4" data-go="s4"><b>④ 두 줄</b><span>대량 작업 vs 빠른 조회</span></a><a href="#s5" data-go="s5"><b>⑤ ASR 실시간</b><span>200ms 왕복</span></a><a href="#s6" data-go="s6"><b>⑥ ASR 긴 녹음</b><span>1시간을 4초에</span></a><a href="#s7" data-go="s7"><b>⑦ TTS</b><span>더 빨리 말고 더 많이</span></a>
-<a href="#s8" data-go="s8"><b>⑧ 이어 달리기</b><span>받아 적기 → LLM → 목소리</span></a><a href="#s9" data-go="s9"><b>⑨ 그림 생성</b><span>가이던스 끄기 요령</span></a><a href="#sR1" data-go="sR1"><b>⑨-1~9 실제 사례</b><span>우리 서버로 그려 보기</span></a><a href="#s10" data-go="s10"><b>⑩ 영상 생성</b><span>어텐션이 70~80%</span></a><a href="#sLine" data-go="sLine"><b>어느 라인?</b><span>내 일 고르기</span></a></div>''' + src('ch06'))
+<div class="kicker">오늘의 지도 <span class="sec">누르면 그 장으로 · 품종마다 세부 장이 이어져요</span></div><h2>교재 6.1 → 6.6, 계기판 열 개 + 세부 장</h2>
+<div class="agenda"><a href="#sMod" data-go="sMod"><b>모달리티 표</b><span>AI 열한 가지</span></a><a href="#sRev" data-go="sRev"><b>복습</b><span>프리필 · 디코드 · 병목</span></a><a href="#s1" data-go="s1"><b>① VLM</b><span>토큰 1,000개 · ①-2 처방 다섯</span></a><a href="#s2" data-go="s2"><b>② 영상 이해</b><span>4초에 10만 · ②-2 옴니</span></a><a href="#s3" data-go="s3"><b>③ 임베딩</b><span>뜻을 좌표로 · ③-2 마트료시카</span></a>
+<a href="#s4" data-go="s4"><b>④ 두 줄</b><span>대량 vs 조회 · ④-2 서빙</span></a><a href="#s5" data-go="s5"><b>⑤ ASR</b><span>⑤-0 Whisper 속 · 200ms</span></a><a href="#s6" data-go="s6"><b>⑥ ASR 긴 녹음</b><span>4초에 · ⑥-2 환각 · ⑥-3 화자</span></a><a href="#s7" data-go="s7"><b>⑦ TTS</b><span>더 많이 · ⑦-2 소리 토큰</span></a>
+<a href="#s8" data-go="s8"><b>⑧ 이어 달리기</b><span>받아 적기 → LLM → 목소리</span></a><a href="#s9" data-go="s9"><b>⑨ 그림 생성</b><span>⑨-0a 공장 · ⑨-0b 커널 · 끄기 요령</span></a><a href="#sR1" data-go="sR1"><b>⑨-1~9 실제 사례</b><span>우리 서버로 그려 보기</span></a><a href="#s10" data-go="s10"><b>⑩ 영상 생성</b><span>70~80% · ⑩-2 · ⑩-3 병렬</span></a><a href="#sLine" data-go="sLine"><b>어느 라인?</b><span>내 일 고르기</span></a></div>''' + src('ch06'))
 
 # 6 복습
 S('sRev', '복습 · 프리필 · 디코드 · 병목', '복습 · 2~5장', '질문을 한꺼번에 읽는 프리필은 계산이, 한 토큰씩 쓰는 디코드는 메모리 통로가 막힌다(2장). 그림 생성은 계산이 막힌다. GPU를 손(계산)과 통로(메모리)로 보는 부록 A, 병목 판정은 3주차 쉬운 가이드. 막대를 움직여 어느 쪽이 기다리는지 보여 주세요.', app('a01', '부록 A · CPU와 GPU ↗') + '''
@@ -283,6 +283,139 @@ S('sSrc', '출처 — 활용한 ahnboat.xyz 콘텐츠', '출처', '이 슬라이
 <div style="overflow:auto;max-height:470px"><table class="tb small"><tr><th>콘텐츠</th><th>주소</th><th>쓴 곳</th></tr>''' + rows + '''</table></div>
 <p class="tiny" style="margin-top:8px">교재: Kiely, P. (2026). <i>Inference Engineering</i>, Chapter 6 Modalities. Baseten Books. · 노란 "예시" 도장이 찍힌 그래프 숫자는 설명용 예시값이고, <span class="chip book">책</span> 칩은 교재 원문 값입니다. · 글 · 안상선 ((주)M-Robo 대표) · 캐릭터 설정 · 그림 저작권 안상선</p>''')
 
+
+# ===== 교재 세부 절 보강 (6.1–6.6에서 생략했던 내용) =====
+def S_after(after, sid, title, sec, note, body, mod='', terms='', cls=''):
+    S(sid, title, sec, note, body, mod, terms, cls)
+    new = SLIDES.pop()
+    idx = [i for i, s in enumerate(SLIDES) if ('id="%s"' % after) in s[:200]][0]
+    SLIDES.insert(idx + 1, new)
+
+TERM.update({
+ 'omni': ['옴니 모델', 'omni-modal', '여러 종류를 받고 여러 종류를 내는 한 덩어리 모델'],
+ 'ocr': ['글자 읽기', 'OCR', '그림 속 글자를 읽는 전용 모델. VLM보다 훨씬 작다'],
+ 'bert': ['BERT식 모델', 'BERT-style', '인코더만 있는 작은 모델(대개 10억 미만). 빠른 분류에 쓰임'],
+ 'mrl': ['마트료시카 표현', 'Matryoshka', '좌표의 앞부분만 잘라 써도 뜻이 많이 남게 만든 임베딩'],
+ 'dim': ['차원', 'dimensionality', '임베딩 좌표의 숫자 개수. 수백~수천'],
+ 'mel': ['로그 멜 그림', 'log-Mel spectrogram', '소리를 시간 × 높낮이 그림으로 바꾼 것. Whisper의 입력'],
+ 'ifb': ['진행 중 배치', 'in-flight batching', '끝난 요청이 빠지면 그 자리에 새 요청을 바로 끼우는 배치'],
+ 'diar': ['화자 분리', 'diarization', '누가 언제 말했는지 받아 쓴 글에 표시하기'],
+ 'temp': ['온도', 'temperature', '다음 토큰을 고를 때의 무작위 정도. 높을수록 다양'],
+ 'snac': ['오디오 디코더', 'audio decoder (SNAC)', '소리 토큰을 실제 파형으로 펴는 부품'],
+ 'dyn': ['동적 배치', 'dynamic batching', '아주 잠깐(예: 15ms) 기다려 모인 것끼리 묶어 한 번에'],
+ 'fa': ['플래시 어텐션', 'FlashAttention', '메모리 왕복을 줄인 어텐션 계산법. 3은 Hopper, 4는 Blackwell용'],
+ 'fuse': ['커널 합치기', 'kernel fusion', '작은 계산 여러 개를 하나로 묶어 메모리 왕복을 줄임'],
+ 'gemm': ['행렬 곱셈', 'GEMM', '선형 층의 큰 곱셈. 8비트로 바꾸면 계산 속도 2배'],
+ 'tcomp': ['Torch 컴파일', 'torch.compile', '모델을 그 GPU에 맞게 다시 짜기. 몇 분 걸리고 결과는 저장해 재사용'],
+ 'mxfp8': ['MXFP8', 'microscaling FP8', '작은 묶음마다 눈금을 따로 두는 8비트. 튀는 값을 잘 지킨다'],
+ 'tcache': ['단계 재사용', 'timestep caching', '어떤 단계의 결과를 다시 써서 단계를 통째로 건너뛰기'],
+ 'lcache': ['층 재사용', 'transformer caching', '중간 계산값을 다시 써서 층 몇 개를 건너뛰기'],
+ 'tp': ['텐서 병렬', 'tensor parallelism', '모델 무게를 GPU 여러 장에 나눠 싣기'],
+ 'head': ['어텐션 머리', 'attention head', '어텐션을 여러 갈래로 나눠 따로 계산하는 단위. 서로 독립'],
+})
+
+BOOK = '<span class="chip book">책</span>'
+GEN = '<span class="chip">일반 계산</span>'
+
+# --- 6장 도입 · 모달리티 표 ---
+MROWS = [('글 + 그림 · 영상', '글', '그림 읽는 언어 모델 (VLM)', 'ar', '6.1'), ('글 또는 그림 · 영상', '숫자 좌표 (벡터)', '임베딩', 'ar', '6.2'),
+ ('소리 (말)', '글', '받아 적기 (ASR)', 'ar', '6.3'), ('글', '소리 (말)', '음성 합성 (TTS)', 'ar', '6.4'), ('글', '소리 (음악)', '음악 생성', 'x', '—'),
+ ('소리 (말)', '소리 (말)', '목소리 대 목소리', 'ar', '6.4.2'), ('글 · 그림', '3D 모델', '생성형 CAD', 'x', '—'), ('글 · 그림', '그림 · 영상', '그림 · 영상 생성', 'dn', '6.5–6.6'),
+ ('그림 · 영상', '글', '설명 달기 (캡셔닝)', 'x', '—'), ('그림 · 영상', '마스크', '영역 나누기 (세그멘테이션)', 'x', '—'), ('글 + 그림', '그림', '그림 편집', 'x', '— (⑨-8의 2511)')]
+mt = ''.join('<tr data-g="%s"><td>%s</td><td>%s</td><td><b>%s</b></td><td>%s</td></tr>' % (g, a, b, c, d) for a, b, c, g, d in MROWS)
+S_after('sC', 'sMod', '모달리티 표 — 받는 것 · 내는 것', '도입 · 6장 표', '교재 6장 첫 표: 입력과 출력으로 나눈 AI 열한 가지. 이 중 교재가 절을 두고 다루는 건 여섯 가지(VLM · 임베딩 · ASR · TTS · 그림 · 영상), 목소리 대 목소리는 6.4.2에서 짧게. 원형 단추를 누르면 두 원형(토큰 이어 쓰기 · 판 닦기)으로 묶입니다. 교재가 원형을 밝히지 않은 품종(음악 · CAD · 캡셔닝 · 세그멘테이션 · 그림 편집)은 "교재 범위 밖"으로 둡니다. ⑨-8에서 쓴 Qwen-Image-Edit-2511이 마지막 줄 그림 편집 품종입니다.', '''
+<div class="kicker">도입 <span class="sec">6장 도입 · 모달리티 표</span></div><h2>받는 것과 내는 것으로 나눈 AI 열한 가지</h2>
+<div class="row"><div class="col w2"><table class="tb small mtab" id="mT"><tr><th>받는 것</th><th>내는 것</th><th>품종</th><th>교재 절</th></tr>''' + mt + '''</table>
+<div class="ctrl"><button class="bt" data-mt="all" aria-pressed="true">전체</button><button class="bt" data-mt="ar" aria-pressed="false">토큰 이어 쓰기</button><button class="bt" data-mt="dn" aria-pressed="false">판 여러 번 닦기</button><button class="bt" data-mt="x" aria-pressed="false">교재 범위 밖</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="mK"></div>''' + say('asst', 'smile', '종류는 열한 가지가 넘어도 <b>일하는 방식은 두 가지</b>예요. 그래서 글 공장 요령이 반쯤은 그대로 통해요.') + say('fly', 'point', '그럼 눈금도 같겠지? TTFT 하나로 다 재면 되잖아.', True) + say('doc', 'judge', '목소리는 토큰 하나가 안 들려요. <b>첫 낱말 · 첫 문장 시간</b>으로 재요 ' + BOOK) + '</div></div>' + src('d2n', 'ch06'), 'modtab', 'modal,ar,dn')
+
+# --- ①-2 VLM 처방 ---
+S_after('s1', 's1b', '①-2 VLM — 긴 입력에 쓰는 처방 다섯 가지', '6.1', 'VLM의 숙제는 길어진 입력과 커진 KV 캐시(책). 프리필에서는 그림이 조각 → 임베딩 → 토큰이 되어 같이 들어가고, 디코드는 LLM과 같되 문맥이 길다. 5장에서 배운 다섯 가지가 다 쓰인다: KV 양자화 · 추측 디코딩(EAGLE) · 접두사 캐싱(같은 그림으로 여러 번 묻기) · 텐서 병렬 · 프리필 분리. 여기에 새 저울 하나: 다운샘플링 — 고해상도는 저해상도보다 토큰이 약 4배(책). 한 장이면 대개 필요 없고, 여러 장 · 영상일 때 쓴다. KV 크기는 짝 논문 LLaVA-13B 기준 토큰당 0.78MiB(일반 계산).', app('w06', '5장 전반 · 양자화 ↗') + '''
+<div class="kicker">①-2 VLM <span class="sec">교재 6.1 · 프리필 · 디코드 · 다운샘플링</span></div><h2>5장의 다섯 가지 처방이 그대로 쓰인다</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="v2C" width="720" height="320"></canvas></div>
+<div class="ctrl"><label>사진</label><input type="range" id="v2N" min="1" max="8" value="3"><span class="val" id="v2NV"></span><button class="bt" id="v2Lo" aria-pressed="false">저해상도로 (토큰 ¼)</button></div>
+<div class="ctrl" id="v2T"><button class="bt" data-v2="kvq" aria-pressed="false">KV 양자화</button><button class="bt" data-v2="pc" aria-pressed="false">접두사 캐싱</button><button class="bt" data-v2="spec" aria-pressed="false">추측 디코딩</button><button class="bt" data-v2="tp" aria-pressed="false">텐서 병렬</button><button class="bt" data-v2="dis" aria-pressed="false">프리필 분리</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="v2K"></div><div class="card"><p class="small">고해상도 = 저해상도의 약 <b>4배</b> 토큰 ''' + BOOK + '''<br>사진 한 장이면 줄이지 않아도 되고, 여러 장 · 영상일 때 줄여요 ''' + BOOK + '''</p></div></div></div>''' + src('llava', 'w06', 'w07', 'sgl'), 'vlm2', 'kv,down,vlm')
+
+# --- ②-2 옴니 모델 vs 전문 모델 줄 ---
+S_after('s2', 's2b', '②-2 옴니 모델 vs 작은 전문 모델 줄', '6.1.2', '옴니 모델은 여러 종류를 받고 내는 한 덩어리. 고유한 능력이 있지만, 특정 분야에서는 작은 전문 모델이 더 빠르고 정확한 경우가 많다(책). 예: 많은 VLM이 글자 읽기를 배웠지만, 몇 분의 일 크기인 전용 OCR에 못 미친다. 그래서 실제 서비스는 PDF 뽑기 · OCR · 소리 받아 적기 · VLM을 잇는 줄이 되고, 각 단계를 따로 빠르게 하고 따로 늘려야 병목이 안 생긴다(책). 단계 상자 아래 + 단추로 일꾼을 늘려 가장 느린 단계가 바뀌는 걸 보세요. 숫자는 예시.', '''
+<div class="kicker">②-2 옴니 모델 <span class="sec">교재 6.1.2</span></div><h2>한 덩어리로 다 할까, 작은 전문가를 이을까</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="oC" width="720" height="300"></canvas></div>
+<div class="ctrl"><button class="bt" data-ov="pipe" aria-pressed="true">전문 모델 줄</button><button class="bt" data-ov="omni" aria-pressed="false">옴니 한 덩어리</button><span class="tiny">일꾼 늘리기:</span><button class="bt" data-om="0">+ PDF</button><button class="bt" data-om="1">+ OCR</button><button class="bt" data-om="2">+ 받아 적기</button><button class="bt" data-om="3">+ VLM</button><button class="bt" id="oR">처음으로</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="oK"></div><div class="card"><p class="small">VLM의 글자 읽기는 몇 분의 일 크기인 <b>전용 OCR</b>에 못 미쳐요 ''' + BOOK + '''<br>줄의 각 단계는 <b>따로 빠르게, 따로 늘려야</b> 해요 ''' + BOOK + '''</p></div></div></div>''' + src('motion', 'ch06'), 'omni', 'omni,ocr')
+
+# --- ③-2 임베딩 모델 두 가족 · 마트료시카 ---
+S_after('s3', 's3b', '③-2 임베딩 모델 두 가족 · 좌표의 길이', '6.2.1', '허깅페이스의 임베딩 모델 수만 개는 두 구조 중 하나(책): BERT식(인코더만, 대개 10억 미만, 가려 둔 낱말 맞히기로 만든 모델)과 LLM 기반(대개 80억 이하). 지금은 LLM 기반이 훨씬 유능하고, BERT식은 빠른 분류에 남아 있다. 새 저울은 좌표 길이(차원, 수백~수천). 마트료시카 표현은 앞부분만 잘라 써도 뜻이 많이 남게 만든 것. 차원은 모델 추론 시간에는 거의 영향이 없고 저장 · 검색 · 유사도 계산 시간에 영향(책). 다른 모델의 좌표끼리는 길이가 같아도 비교할 수 없다(책). 저장 공간은 문서 수 × 차원 × 4바이트(32비트 실수, 일반 계산).', app('vstore', '벡터 DB 연구실 3장 ↗') + '''
+<div class="kicker">③-2 임베딩 <span class="sec">교재 6.2.1</span></div><h2>짧게 잘라 써도 뜻이 남는 좌표 — 마트료시카</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="e2C" width="720" height="300"></canvas></div>
+<div class="ctrl"><label>좌표 길이</label><input type="range" id="e2D" min="0" max="9" value="4"><span class="val" id="e2DV"></span><label>문서</label><input type="range" id="e2N" min="1" max="100" value="10"><span class="val" id="e2NV"></span><button class="bt" id="e2X" aria-pressed="false">다른 모델 좌표와 비교</button></div></div>
+<div class="col"><div class="pair2" style="grid-template-columns:1fr 1fr"><div class="side inf"><h4>BERT식</h4><p class="small">인코더만 · 대개 <b>10억 미만</b> · 빠른 분류 ''' + BOOK + '''</p></div><div class="side fac"><h4>LLM 기반</h4><p class="small">대개 <b>80억 이하</b> · 훨씬 유능 ''' + BOOK + '''</p></div></div><div class="kpis" style="--n:1" id="e2K"></div></div></div>''' + src('vstore', 'emb', 'nlp20'), 'emb2', 'bert,mrl,dim,emb')
+
+# --- ④-2 임베딩 서빙 ---
+S_after('s4', 's4b', '④-2 임베딩 서빙 — 엔진 · FP8 · 옆으로 늘리기 · 줄 세우기', '6.2.2', 'LLM 뼈대 임베딩(예: Qwen 3 Embed 8B)은 작은 LLM 서빙과 같은 도구를 쓴다. 엔진은 vLLM · SGLang · Infinity · TEI가 있지만 가장 빠른 건 TensorRT-LLM을 맞춘 것(XQA 어텐션 커널 · 커널 합치기)(책). FP8 무게는 품질 손실이 아주 작다(코사인 99% 검사). 토큰을 한꺼번에 처리하니 접두사 캐싱 · 분리는 해당 없고, 작아서 GPU 여러 장 묶기도 효과가 없다 → GPU마다 복제본으로 옆으로 늘린다. 요청 하나에 글 수십 · 수백 개, 배치가 아주 크다. 그래도 대량 작업 · 몰림이면 넘치니 튼튼한 줄 세우기(큐)가 필수(책). 슬라이더로 몰려오는 양과 GPU 수를 바꿔 대기열이 쌓이는지 보세요. 처리 능력 숫자는 예시.', '''
+<div class="kicker">④-2 임베딩 서빙 <span class="sec">교재 6.2.2 · 그림 6.3</span></div><h2>묶지 말고 옆으로 늘리고, 넘치면 줄 세운다</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="q2C" width="720" height="300"></canvas></div>
+<div class="ctrl"><label>들어오는 요청 (초당)</label><input type="range" id="q2I" min="200" max="4000" step="100" value="2400"><span class="val" id="q2IV"></span><label>GPU 복제본</label><input type="range" id="q2G" min="1" max="8" value="3"><span class="val" id="q2GV"></span><button class="bt" id="q2F" aria-pressed="false">FP8 무게</button><button class="bt primary" id="q2P">▶ 10초 흘려 보기</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="q2K"></div><table class="tb small"><tr><th>처방</th><th>임베딩에서는</th></tr><tr><td>접두사 캐싱 · 분리</td><td>해당 없음 (한꺼번에 처리) ''' + BOOK + '''</td></tr><tr><td>GPU 여러 장 묶기</td><td>효과 없음 (작음) ''' + BOOK + '''</td></tr><tr><td>복제본 · 큰 배치 · 큐</td><td><b class="g">핵심</b> ''' + BOOK + '''</td></tr></table></div></div>''' + src('vstore', 'w06', 'ch06'), 'embsrv', 'queue,emb,ifb')
+
+# --- ⑤-0 Whisper 속 ---
+S_after('s4b', 'sAsr', '⑤-0 Whisper 속 — 인코더는 짧게, 디코더가 대부분', '6.3', '가장 많이 쓰는 공개 받아 적기 모델은 OpenAI의 Whisper. 가장 큰 모델도 15억 5천만 파라미터라 H100을 잘게 나눈 MIG 한 조각에서도 아주 빠르다. 실제로는 가장 좋은 Whisper 3 Large · Turbo로도 대부분의 지연 목표를 맞춘다(책). 구조: 인코더가 소리를 로그 멜 그림으로 받아 특징으로 만들고, 디코더가 특징을 글 토큰으로 이어 쓴다. 시간 대부분은 LLM과 닮은 디코더 → TensorRT-LLM(진행 중 배치 · C++ 런타임 · CUDA 커널)로 빠르게(책). ▶로 소리가 글이 되는 길을 보고, 슬라이더로 GPU를 몇 조각으로 나눌지 정하세요. H100 MIG 최대 7조각은 NVIDIA 사양.', app('d2n', '소리도 숫자로 ↗') + '''
+<div class="kicker">⑤-0 ASR <span class="sec">교재 6.3 · 그림 6.4</span></div><h2>Whisper — 소리 그림을 보고, 글을 이어 쓴다</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="aw" width="720" height="320"></canvas></div>
+<div class="ctrl"><button class="bt primary" id="awP">▶ 소리 넣기</button><label>H100을 몇 조각으로 (MIG)</label><input type="range" id="awM" min="1" max="7" value="7"><span class="val" id="awMV"></span></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="awK"></div><div class="card"><p class="small">시간 대부분은 <b>디코더</b> — LLM과 거의 같은 구조라 LLM 도구가 그대로 통해요 ''' + BOOK + '''</p></div></div></div>''' + src('d2n', 'ch06'), 'whisper', 'asr,mel,mig,ifb')
+
+# --- ⑥-2 환각 잡기 ---
+S_after('s6', 's6b', '⑥-2 되풀이 환각을 숫자로 잡기', '6.3.2', '조각을 동시에 받아 적으면 앞 조각 글을 다음 조각 앞에 넣는 요령을 못 쓴다. 대신 품질을 지키는 다른 방법이 이를 넘어선다(책): 같은 말이 되풀이되는 환각을 압축률과 분당 낱말 수로 자동 발견하고, ① 온도를 올려 다시 돌린다(보통은 온도가 높으면 환각이 늘지만, 되풀이 고리를 끊으려는 것), ② 그 부분을 더 잘게 다시 잘라 다시 돌린다. 여기서는 압축률을 "전체 낱말 ÷ 서로 다른 낱말"로 간단히 보고, 기준(2.4 · 분당 250)은 예시값입니다. 단추를 눌러 고쳐 보세요.', '''
+<div class="kicker">⑥-2 ASR 긴 녹음 <span class="sec">교재 6.3.2 · 품질 지키기</span></div><h2>같은 말이 되풀이되면 숫자가 먼저 알아챈다</h2>
+<div class="row"><div class="col w2"><div id="hT"></div>
+<div class="ctrl"><button class="bt primary" data-hf="temp">① 온도 올려 다시 돌리기</button><button class="bt primary" data-hf="split">② 더 잘게 잘라 다시 돌리기</button><button class="bt" id="hR">처음으로</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="hK"></div>''' + say('fly', 'point', '온도를 <b>올린다고?</b> 환각이 더 늘 텐데…', True) + say('doc', 'board', '보통은 그래요. 여기선 <b>되풀이 고리를 끊으려고</b> 일부러 다른 답을 받는 거예요 ' + BOOK) + '</div></div>' + src('ch06'), 'halluc', 'temp,rtf,vad')
+
+# --- ⑥-3 화자 분리 ---
+S_after('s6b', 's6c', '⑥-3 누가 말했나 — 화자 분리', '6.3.3', '화자 분리는 받아 쓴 글에 누가 언제 말했는지 붙이는 일. 목소리 특징으로 소리를 나누고, 잘라서 묶어 화자가 바뀌는 시각을 찍는다(책). Whisper와 완전히 다른 종류: pyannote 같은 시스템은 고전 머신러닝 모델의 줄(구간 나누기 → 목소리 임베딩 → 묶기). 각 모델을 빠르게 하고 줄 전체를 잘 이어야 한다. PyTorch · Torch 컴파일로 빠르게 해도, 받아 적기보다 적어도 두 배 오래 걸린다(책). ▶로 네 단계를 따라가 보세요. 소리와 점 위치는 예시.', app('emb', '목소리도 좌표로 (임베딩) ↗') + '''
+<div class="kicker">⑥-3 화자 분리 <span class="sec">교재 6.3.3</span></div><h2>나누고 → 좌표로 바꾸고 → 묶으면 "누가"가 보인다</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="dzC" width="720" height="330"></canvas></div>
+<div class="ctrl"><button class="bt primary" id="dzP">▶ 네 단계 따라가기</button><label>단계</label><input type="range" id="dzS" min="0" max="4" value="4"><span class="val" id="dzSV"></span></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="dzK"></div><div class="card"><p class="small">Whisper(인코더-디코더 트랜스포머)와 달리 <b>고전 머신러닝 모델 여러 개의 줄</b>이에요 ''' + BOOK + '''</p></div></div></div>''' + src('emb', 'ch06'), 'diar', 'diar,emb')
+
+# --- ⑦-2 TTS 속 ---
+S_after('s7', 's7b', '⑦-2 TTS 속 — 소리 토큰과 오디오 디코더', '6.4 · 6.4.1', 'TTS는 LLM의 낱말 사전에 소리 토큰 수만 개를 더 붙이고, 글 → 소리 토큰 짝으로 학습한 것(책). 그래서 소리 토큰을 파형으로 펴는 오디오 디코더(SNAC)가 하나 더 필요하고, 여기가 새 병목이 될 수 있다. 디코더는 PyTorch로 짜서 컴파일하고, 진행 중 배치는 안 되니 짧게(예: 15ms) 기다렸다 묶는 동적 배치를 쓴다(책). ASR과 달리 무게 · KV를 FP8로 줄일 수 있다. 실시간이면 스트리밍(WebSocket)이 가장 큰 향상이고, 엔진이 버티는 동시 흐름 수만큼 배치 크기와 열어 둘 WebSocket 수를 맞춘다(책). 슬라이더로 기다리는 시간과 동시 흐름 수를 바꿔 보세요. 디코더 계산 시간은 예시.', '''
+<div class="kicker">⑦-2 TTS <span class="sec">교재 6.4 · 6.4.1</span></div><h2>소리 토큰은 디코더에서 파형이 된다 — 15ms 모아서</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="t2C" width="720" height="320"></canvas></div>
+<div class="ctrl"><label>디코더가 기다리는 시간</label><input type="range" id="t2W" min="2" max="60" value="15"><span class="val" id="t2WV"></span><label>동시 흐름</label><input type="range" id="t2S" min="1" max="40" value="16"><span class="val" id="t2SV"></span></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="t2K"></div><table class="tb small"><tr><th>눈금</th><th>뜻</th></tr><tr><td>TTFB</td><td>첫 소리 조각까지 ''' + BOOK + '''</td></tr><tr><td>첫 문장 시간</td><td>사람이 느끼는 첫 반응 ''' + BOOK + '''</td></tr><tr><td>TPS</td><td>초당 토큰 · 80~100이면 실시간 ''' + BOOK + '''</td></tr></table></div></div>''' + src('ch06'), 'tts2', 'snac,dyn,ifb,stream')
+
+# --- ⑨-0a 그림 공장은 다르다 ---
+S_after('s8', 'sImg0', '⑨-0a 그림 공장은 무엇이 다른가', '6.5', '그림 · 영상 모델은 LLM과 여러 축에서 다르다(책). ① 구조: 대부분 토큰을 이어 쓰지 않고 반복해서 닦는다. 하나의 디코더가 아니라 작은 모델 여러 개가 잠재 공간에서 함께 일하는 줄. ② 도구: SGLang Diffusion · vLLM Omni는 갓 나왔고, 대부분 PyTorch · TensorRT로 직접. ③ 제약: 최전선 LLM보다 10~20배 작고, 통로가 아니라 계산이 막힌다. ④ 품질과 속도를 직접 맞바꾸는 다이얼이 많다. ⑤ 품질은 프로그램으로 재기 어렵다 — 사람에게 수천 장을 고르게 해 모은다. 오른쪽은 회원님 서버에서 실제로 올라간 세 부품 크기(⑨-6과 같은 기록).', app('s03', '생성형 AI 시리즈 03 ↗') + '''
+<div class="kicker">⑨-0a 그림 생성 <span class="sec">교재 6.5 · 그림 6.8</span></div><h2>하나의 큰 머리가 아니라, 작은 부품 여러 개의 줄</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="i0C" width="720" height="320"></canvas></div>
+<div class="ctrl"><button class="bt" data-i0="llm" aria-pressed="false">LLM 공장</button><button class="bt" data-i0="img" aria-pressed="true">그림 공장</button></div></div>
+<div class="col"><table class="tb small"><tr><th></th><th>LLM</th><th>그림 모델</th></tr><tr><td>크기</td><td>최전선</td><td><b>10~20배 작음</b> ''' + BOOK + '''</td></tr><tr><td>막히는 곳</td><td>통로 (디코드)</td><td><b class="a">계산</b> ''' + BOOK + '''</td></tr><tr><td>도구</td><td>vLLM · SGLang</td><td>PyTorch · TensorRT ''' + BOOK + '''</td></tr><tr><td>품질 재기</td><td>자동 점수</td><td>사람 눈으로 고르기 ''' + BOOK + '''</td></tr></table>''' + say('robo', 'coin', '작은데 계산이 막힌다니, 그럼 손(계산)을 늘리는 쪽에 돈을 써야겠네.') + '</div></div>' + src('s03', 'dl01', 'ch06'), 'img0', 'dn,comp,vae')
+
+# --- ⑨-0b 커널 고르기 ---
+S_after('sImg0', 'sKer', '⑨-0b 커널 고르기 — 예제 코드 그대로는 느리다', '6.5.1', '모델 카드의 예제는 대개 diffusers로 최적화를 거의 안 한 코드(책). 이론상 계산 병목인데도, 메모리를 아끼는 커널을 고르고 합쳐야 겨우 그 병목에 닿는다. 길은 셋: SGLang Diffusion(인기 구조용 빠른 엔진) · TensorRT(NVIDIA 자체 커널의 완성품) · PyTorch(직접 고르고 합치기, 가장 깊게 손댈 수 있음). 가장 중요한 건 어텐션 커널 — 기본은 FlashAttention 2, Hopper는 3, Blackwell은 4가 빠르다. RMSNorm 같은 작은 커널은 합치기 좋은 후보. 선형 층 GEMM은 8비트로 바꿔 Tensor Core FLOPS 2배. Torch 컴파일은 몇 분 걸리니 결과를 저장해 두고, 돌릴 GPU에서 직접 컴파일(책). 단추를 하나씩 켜 보세요. 시간 나눔(어텐션 40 · GEMM 40 · 작은 커널 20)과 줄어드는 비율은 예시.', app('a01', '부록 A · GPU 손과 통로 ↗') + '''
+<div class="kicker">⑨-0b 그림 생성 <span class="sec">교재 6.5.1</span></div><h2>계산 병목에 닿으려면, 먼저 커널을 고른다</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="kn" width="720" height="300"></canvas></div>
+<div class="ctrl"><button class="bt" data-kn="fa" aria-pressed="false">FlashAttention 3 · 4</button><button class="bt" data-kn="fuse" aria-pressed="false">작은 커널 합치기</button><button class="bt" data-kn="fp8" aria-pressed="false">FP8 GEMM</button><button class="bt" data-kn="comp" aria-pressed="false">Torch 컴파일</button></div>
+<div class="ctrl"><span class="tiny">길 고르기:</span><button class="bt" data-kl="sgl" aria-pressed="false">SGLang Diffusion</button><button class="bt" data-kl="trt" aria-pressed="false">TensorRT</button><button class="bt" data-kl="pt" aria-pressed="true">PyTorch</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="knK"></div><div class="card"><p class="small" id="knT"></p></div></div></div>''' + src('a01', 's03_4', 'ch06'), 'kern', 'fa,fuse,gemm,tcomp,comp')
+
+# --- ⑩-2 캐싱과 골라서 양자화 ---
+S_after('s10', 's10b', '⑩-2 어텐션 다이어트 — 재사용과 골라서 8비트', '6.6.1', '어텐션 최적화는 커널 고르기부터(FlashAttention · DeepGEMM · CuTe · CUTLASS 시험). LLM은 KV 캐시를 쓰지만 영상 모델은 다른 재사용을 쓴다: 단계 재사용(어떤 단계 결과를 다시 써서 단계를 건너뜀)과 층 재사용(중간값을 다시 써서 층을 건너뜀). 실제로 30~40% 빨라지지만, 방법에 따라 품질이 거의 그대로부터 못 쓸 정도까지 갈리니 꼭 시험(책). 양자화: LLM은 통로를 덜 쓰려고 무게를 줄이지만, 영상은 낮은 정밀도 Tensor Core로 FLOPS 2배를 얻으려고 어텐션을 줄인다. 어텐션은 가장 위험한 부분 → 묶음별 MXFP8, 그리고 골라서: 앞 단계 · 첫 층 · 마지막 층은 FP16으로 두고 나머지만 8비트(책). 이 요령을 담은 커널이 SageAttention. 오른쪽 격자는 50단계 × 12층(층 수와 앞 단계 10개, 위험 가중치는 예시).', app('w06', '5장 전반 · 양자화 ↗') + '''
+<div class="kicker">⑩-2 영상 생성 <span class="sec">교재 6.6.1</span></div><h2>중요한 곳은 지키고, 나머지만 8비트 · 재사용</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="vqC" width="720" height="300"></canvas></div>
+<div class="ctrl"><button class="bt" data-vq="fp16" aria-pressed="true">전부 FP16</button><button class="bt" data-vq="all" aria-pressed="false">전부 8비트</button><button class="bt" data-vq="step" aria-pressed="false">앞 단계는 지키기</button><button class="bt" data-vq="layer" aria-pressed="false">첫 · 끝 층 지키기</button><button class="bt" data-vq="both" aria-pressed="false">둘 다 (SageAttention 식)</button></div>
+<div class="ctrl"><button class="bt" id="vqT" aria-pressed="false">단계 재사용</button><button class="bt" id="vqL" aria-pressed="false">층 재사용</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="vqK"></div><div class="card"><p class="small">8비트는 <b>MXFP8 · 묶음별</b>로 — 튀는 값을 잘 지켜 어텐션 정확도를 살려요 ''' + BOOK + '''</p></div></div></div>''' + src('w06', 'w07', 'ch06'), 'vq', 'mxfp8,tcache,lcache,fa')
+
+# --- ⑩-3 컨텍스트 병렬 ---
+S_after('s10b', 's10c', '⑩-3 컨텍스트 병렬 — 무게는 복사, 영상 덩어리는 나눠', '6.6 · 6.6.2', '예전 영상 모델은 한 프레임씩 만들어 흐름이 끊겼다. 지금은 잠재 공간에서 영상 전체를 한꺼번에 닦는다 — 그림은 가로 × 세로 2차원, 영상은 가로 × 세로 × 시간 3차원(책). 그래서 어텐션 한 번에 엄청난 데이터가 지나간다. 계산 병목이라 배치가 소용없고, GPU 8장이 배치 1로 영상 한 편을 함께 만든다. 처리량 · 비용을 줄이는 길은 모델 자체를 빠르게 하는 것뿐(책). 8장은 텐서 병렬이 아니라 컨텍스트 병렬: 무게를 8장 모두에 복사(B200이면 가능)하고, 어텐션 계산을 나눠 링 어텐션으로 중간 결과를 옆 GPU로 넘긴다. 어텐션 머리는 서로 독립이라 따로 계산해 합칠 수 있고, VAE 잠재 풀기(3~5%)도 나눈다(책). 단추로 두 방식을 비교하세요. 무게 · 덩어리 크기는 예시.', app('w07', '5장 후반 · 병렬 ↗') + '''
+<div class="kicker">⑩-3 영상 생성 <span class="sec">교재 6.6 · 6.6.2 · 그림 6.11</span></div><h2>텐서 병렬이 아니라 컨텍스트 병렬</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="cpC" width="720" height="320"></canvas></div>
+<div class="ctrl"><button class="bt" data-cp="tp" aria-pressed="false">텐서 병렬 (무게 나누기)</button><button class="bt" data-cp="cp" aria-pressed="true">컨텍스트 병렬 (덩어리 나누기)</button><button class="bt primary" id="cpP">▶ 링 돌리기</button></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="cpK"></div>''' + say('fly', 'point', '무게를 8번이나 복사하면 메모리 낭비 아냐?', True) + say('doc', 'judge', '메모리는 좀 쓰지만 B200이면 감당돼요. 대신 GPU 사이로 <b>무게 조각을 주고받을 일이 없어요</b> ' + BOOK) + '</div></div>' + src('w07', 'motion', 'ch06'), 'cp', 'cp,ring,tp,head')
+
 CSS = r'''
 :root{--bg:#EEF1F5;--stage:#FFFFFF;--panel:#F4F6F9;--panel2:#E7EBF1;--rule:#D5DAE2;--text:#1F2533;--muted:#5B6474;--stain:#A23FB0;--gfp:#178A50;--eye:#D33F2A;--amber:#B86E0A;--info:#2F6FEB;
  --c-doc:#7B4FD6;--c-asst:#D24A86;--c-fly:#C93A3A;--c-robo:#1C8C99;--c-sia:#5a5a6e;--c-moa:#93651a;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color-scheme:light}
@@ -335,6 +468,9 @@ img.flip{transform:scaleX(-1)}
 #toc button{font:15px var(--font);text-align:left;background:#fff;color:var(--text);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;cursor:pointer}#toc button span{color:var(--muted);margin-right:6px}
 #toc h2,#gloss h2{max-width:1100px;margin:0 auto 12px;font-size:24px}#gloss .gl{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 #gloss .gl div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font-size:14.5px}#gloss .gl i{font-style:normal;color:var(--c-asst);margin-left:6px}#gloss .gl span{display:block;color:var(--muted);font-size:13.5px}
+.mtab tr.dim{opacity:.32}.mtab tr.hl td{background:rgba(23,138,80,.08)}.mtab td,.mtab th{padding:4px 10px}
+#hT tr.bad td{background:#fdecea}#hT tr.fixd td{background:#e7f5ec}#hT .tb td{padding:4px 8px}
+.bt:disabled{opacity:.4;cursor:default}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 '''
 
@@ -597,6 +733,146 @@ MOD.real8=function(s){var v='race',t=1,play=false,CNT=[['같은 인물 여러 �
 MOD.place=function(s){var D=__LINES__,H=['원형','막히는 곳','눈금','먼저 돌릴 다이얼','배치','GPU 배치','엔진'],cur='vlm';
   function draw(){var x=ctx2($('#pC')),d=D[cur];T(x,d[0],20,24,C.gfp,20,'left',700);for(var i=1;i<8;i++){var Y=44+(i-1)*40;RR(x,20,Y,680,34,8,i%2?'#f4f6f9':'#fff',C.rule);T(x,H[i-1],34,Y+17,C.muted,13,'left',700);T(x,d[i],200,Y+17,C.text,15)}stamp(x,'교재 간추림')}
   seg('[data-p]','p',function(v){cur=v;draw()});draw()};
+
+/* ===== 교재 세부 절 보강 ===== */
+MOD.modtab=function(s){var rows=$$('#mT tr[data-g]');function u(g){rows.forEach(function(r){var on=g==='all'||r.dataset.g===g;r.classList.toggle('dim',!on);r.classList.toggle('hl',on&&g!=='all')});
+  var n={ar:0,dn:0,x:0};rows.forEach(function(r){n[r.dataset.g]++});kp($('#mK'),[[n.ar+'종','토큰 이어 쓰기 (자기회귀)','i'],[n.dn+'종','판 여러 번 닦기 (디노이징)','a'],[n.x+'종','교재가 원형을 밝히지 않음','']])}
+  seg('[data-mt]','mt',u);u('all')};
+
+MOD.vlm2=function(s){var on={},lo=false,Q=40,Q2=30;
+  function c(){var n=+$('#v2N').value,per=lo?250:1000,tk=n*per+Q,kv=tk*0.78*(on.kvq?0.5:1)/1024;return {n:n,per:per,tk:tk,kv:kv,re:on.pc?Q2:tk+Q2}}
+  function u(){var d=c();$('#v2NV').textContent=d.n+'장';$('#v2Lo').setAttribute('aria-pressed',lo);kp($('#v2K'),[[fmt(d.tk)+'개','입력 토큰 (질문 '+Q+'개 포함)',d.tk>4000?'r':d.tk>1500?'a':'g'],[fmt(d.kv,2)+'GiB','KV 캐시 (LLaVA-13B 기준)',d.kv>3?'r':''],[fmt(d.re)+'개','두 번째 질문에 다시 읽을 토큰',on.pc?'g':'a']]);draw()}
+  function draw(){var d=c(),x=ctx2($('#v2C')),L0=150,W=540,mx=8040;T(x,'프리필: 그림이 조각 → 그림 토큰이 되어 질문과 함께 들어가요',20,20,C.text,14,'left',700);
+    T(x,'입력 토큰',L0-10,58,C.muted,13,'right',700);var wI=W*(d.n*d.per)/mx,wQ=Math.max(4,W*Q/mx);for(var i=0;i<d.n;i++){RR(x,L0+i*wI/d.n,44,wI/d.n-2,28,4,C.linfo,C.info)}RR(x,L0+wI,44,wQ,28,4,C.lgfp,C.gfp);T(x,'그림 '+d.n+'장 × '+fmt(d.per),L0+4,86,C.info,12);T(x,'질문',L0+wI+wQ+6,58,C.gfp,12,'left',700);
+    T(x,'KV 캐시',L0-10,124,C.muted,13,'right',700);RR(x,L0,110,W,28,6,'#f2f4f7');RR(x,L0,110,W*Math.min(1,d.kv/6.2),28,6,on.kvq?C.robo:C.org);T(x,fmt(d.kv,2)+'GiB'+(on.kvq?' (8비트로 반)':''),L0+W*Math.min(1,d.kv/6.2)+6>L0+W-90?L0+W-90:L0+W*Math.min(1,d.kv/6.2)+6,124,C.text,12,'left',700);
+    T(x,'두 번째 질문',L0-10,170,C.muted,13,'right',700);RR(x,L0,156,W,28,6,'#f2f4f7');RR(x,L0,156,Math.max(4,W*d.re/mx),28,6,on.pc?C.gfp:C.amber);T(x,on.pc?'같은 그림은 캐시에서 → 새 질문만':'그림까지 처음부터 다시 읽기',L0+Math.max(4,W*d.re/mx)+6>L0+W-200?L0+8:L0+Math.max(4,W*d.re/mx)+6,170,on.pc?C.gfp:'#fff',12,'left',700);
+    var L=[['kvq','KV 양자화','긴 문맥의 메모리 · 통로 부담을 줄여요'],['pc','접두사 캐싱','같은 그림으로 여러 번 물을 때 다시 안 읽어요'],['spec','추측 디코딩 (EAGLE)','디코드는 LLM과 같아 그대로 빨라져요'],['tp','텐서 병렬','GPU를 묶어 빠르게 + 메모리를 더 써요'],['dis','프리필 분리','긴 입력 읽기를 전담 일꾼에게 맡겨요']];
+    L.forEach(function(q,i){var Y=208+i*20,o=!!on[q[0]];T(x,(o?'✓ ':'· ')+q[1],20,Y,o?C.gfp:C.muted,13,'left',o?700:400);T(x,q[2],200,Y,o?C.text:C.muted,12)});stamp(x,'토큰 수 책 · KV 일반 계산')}
+  $$('[data-v2]').forEach(function(b){b.onclick=function(){var k=b.dataset.v2;on[k]=!on[k];b.setAttribute('aria-pressed',!!on[k]);u()}});$('#v2N').oninput=u;$('#v2Lo').onclick=function(){lo=!lo;u()};u()};
+
+MOD.omni=function(s){var ST=[['PDF에서 글 뽑기',60],['OCR 글자 읽기',30],['소리 받아 적기',20],['VLM 대답',25]],W=[1,1,1,1],mode='pipe',t=0;
+  function cap(i){return ST[i][1]*W[i]}function thr(){return mode==='omni'?18:Math.min.apply(null,ST.map(function(q,i){return cap(i)}))}function slow(){var m=1e9,k=0;ST.forEach(function(q,i){if(cap(i)<m){m=cap(i);k=i}});return k}
+  function u(){var k=slow();kp($('#oK'),mode==='omni'?[['18건/분','처리량 (예시)','a'],['한 덩어리','늘릴 때 통째로',''],['낮음','글자 읽기 정확도 (전용 OCR 대비)','r']]:[[thr()+'건/분','줄 전체 처리량 (예시)','g'],[ST[k][0],'가장 느린 단계 = 줄의 속도','r'],[W.reduce(function(a,b){return a+b})+'명','일꾼 합계','']]);$$('[data-om]').forEach(function(b){b.disabled=mode==='omni'})}
+  function draw(){var x=ctx2($('#oC')),k=slow();if(mode==='omni'){T(x,'옴니 모델 한 덩어리: 글 · 그림 · 소리를 모두 받아 한 번에',20,22,C.text,14,'left',700);RR(x,200,70,320,150,18,'#fff',C.stain);T(x,'옴니 모델',360,120,C.stain,22,'center',700);T(x,'PDF · 그림 · 소리 → 대답',360,152,C.muted,13,'center');T(x,'한 부분만 늘릴 수 없어요',360,182,C.eye,13,'center',700);
+      for(var j=0;j<6;j++){var X=40+((t*60+j*60)%160);x.fillStyle=C.stain;x.beginPath();x.arc(X,145,6,0,7);x.fill()}}
+    else{T(x,'전문 모델 줄: 단계마다 따로 빠르게, 따로 늘리기',20,22,C.text,14,'left',700);ST.forEach(function(q,i){var X=20+i*176,bad=i===k;RR(x,X,60,150,110,12,'#fff',bad?C.eye:C.info);T(x,q[0],X+75,80,bad?C.eye:C.info,13,'center',700);
+        for(var w=0;w<W[i];w++){x.fillStyle=bad?C.eye:C.gfp;x.beginPath();x.arc(X+20+w*28,112,9,0,7);x.fill()}T(x,'처리 '+cap(i)+'건/분',X+75,148,C.text,12,'center',700);if(i<3)AR(x,X+152,115,X+174,115,C.rule);
+        var qn=Math.max(0,Math.round((i===0?thr()*1.6:cap(i-1))-cap(i))/8);for(var m=0;m<Math.min(6,qn);m++){RR(x,X+10+m*22,182,16,16,3,C.org)}if(qn>0)T(x,'쌓임',X+10,212,C.amber,11)});
+      var tp=thr();for(var j2=0;j2<10;j2++){var X2=20+((t*tp*2+j2*70)%700);x.fillStyle=C.gfp;x.beginPath();x.arc(X2,250,6,0,7);x.fill()}T(x,'나가는 대답 '+tp+'건/분 — 가장 느린 단계와 같아요',20,282,C.gfp,13,'left',700)}stamp(x,'예시값')}
+  seg('[data-ov]','ov',function(v){mode=v;u();draw()});$$('[data-om]').forEach(function(b){b.onclick=function(){var i=+b.dataset.om;W[i]=Math.min(4,W[i]+1);u();draw()}});$('#oR').onclick=function(){W=[1,1,1,1];u();draw()};
+  u();TICK=function(dt){if(!REDUCE)t+=dt;draw()};draw()};
+
+MOD.emb2=function(s){var D=[64,128,256,512,768,1024,1536,2048,3072,4096],cmp=false;
+  function u(){var d=D[+$('#e2D').value],n=+$('#e2N').value*1e6,gb=n*d*4/1e9;$('#e2DV').textContent=fmt(d);$('#e2NV').textContent=$('#e2N').value+'백만 개';$('#e2X').setAttribute('aria-pressed',cmp);
+    kp($('#e2K'),[[fmt(gb,gb<10?1:0)+'GB','저장 공간 (문서 × 차원 × 4바이트)',gb>200?'r':gb>40?'a':'g'],['거의 그대로','모델이 좌표를 만드는 시간 (책)','i'],['× '+fmt(d/768,2),'검색 · 유사도 계산 (768 대비)',d>1536?'a':'']]);draw()}
+  function draw(){var d=D[+$('#e2D').value],x=ctx2($('#e2C')),L0=20,W=680,sc=W/4096;T(x,'좌표 하나 = 숫자 '+fmt(d)+'개 · 마트료시카는 앞부분만 잘라도 뜻이 많이 남아요',20,20,C.text,14,'left',700);
+    [4096,1024,256,64].forEach(function(n,k){RR(x,L0,44+k*6,n*sc,46-k*12,6,['#eef2f8','#dfe8f7',C.linfo,'#9db9f2'][k],C.rule)});RR(x,L0,44,d*sc,46,6,'rgba(23,138,80,.18)',C.gfp);T(x,'지금 쓰는 길이 '+fmt(d),L0+d*sc+6>L0+W-130?L0+W-130:L0+d*sc+6,67,C.gfp,13,'left',700);
+    [64,256,1024,4096].forEach(function(n){T(x,fmt(n),L0+n*sc,106,C.muted,11,n===4096?'right':'center')});
+    if(!cmp){var cx=200,cy=205;T(x,'같은 모델 안: 비슷한 뜻 = 가까운 방향',20,140,C.text,13,'left',700);[[30,C.gfp,'카페'],[42,C.gfp,'커피숍'],[150,C.eye,'망치']].forEach(function(q){var a=-q[0]*Math.PI/180;AR(x,cx,cy+40,cx+Math.cos(a)*110,cy+40+Math.sin(a)*110,q[1]);T(x,q[2],cx+Math.cos(a)*124,cy+40+Math.sin(a)*124,q[1],13,'center',700)});T(x,'차원은 모델 추론 시간엔 거의 영향 없음 (책)',380,200,C.info,13,'left',700);T(x,'저장 · 검색 · 유사도 계산 시간에 영향 (책)',380,226,C.amber,13,'left',700)}
+    else{T(x,'모델 A 좌표 vs 모델 B 좌표 — 길이가 같아도 뜻 공간이 달라요',20,140,C.text,13,'left',700);var cx2=180,cy2=245;AR(x,cx2,cy2,cx2+120,cy2-70,C.info);T(x,'A의 "카페"',cx2+140,cy2-80,C.info,13,'left',700);AR(x,cx2,cy2,cx2-40,cy2-110,C.stain);T(x,'B의 "카페"',cx2-40,cy2-124,C.stain,13,'center',700);RR(x,380,170,320,80,10,'#fdecea',C.eye);T(x,'코사인을 재도 뜻이 없어요',540,198,C.eye,15,'center',700);T(x,'모델을 바꾸면 문서를 다시 임베딩 (책)',540,224,C.eye,12,'center')}
+    stamp(x,'저장 공간 일반 계산')}
+  $('#e2D').oninput=u;$('#e2N').oninput=u;$('#e2X').onclick=function(){cmp=!cmp;u()};u()};
+
+MOD.embsrv=function(s){var fp8=false,t=10,play=false,PER=600;
+  function cp(){return +$('#q2G').value*PER*(fp8?1.4:1)}function qAt(tt){var inR=+$('#q2I').value;return Math.max(0,(inR-cp())*tt)}
+  function u(){var inR=+$('#q2I').value,c=cp(),q10=qAt(10);$('#q2IV').textContent=fmt(inR);$('#q2GV').textContent=$('#q2G').value+'장';$('#q2F').setAttribute('aria-pressed',fp8);
+    kp($('#q2K'),[[fmt(c)+'/초','처리 능력 (예시: GPU당 600'+(fp8?' × FP8 1.4':'')+')',c>=inR?'g':'r'],[fmt(q10)+'개','10초 뒤 줄에서 기다리는 요청',q10>0?'r':'g'],[q10>0?fmt(q10/c,1)+'초':'없음','마지막 요청이 더 기다리는 시간',q10>0?'a':'g']]);draw()}
+  function draw(){var x=ctx2($('#q2C')),inR=+$('#q2I').value,c=cp(),g=+$('#q2G').value,p=play?t:10,L0=60,R=700,B=270,Tp=150,mx=Math.max(2000,qAt(10)*1.1);
+    T(x,'요청 → 줄 세우기(큐) → GPU 복제본 '+g+'장 (각자 같은 모델 · 따로 일함)',20,20,C.text,14,'left',700);
+    var n=Math.min(40,Math.round(qAt(p)/200));for(var i=0;i<n;i++){RR(x,20+(i%20)*14,40+Math.floor(i/20)*16,11,12,2,C.org)}T(x,n?'줄에서 기다리는 묶음':'줄이 비어 있어요',20,84+(n>20?16:0),n?C.amber:C.gfp,12,'left',700);
+    for(var k=0;k<g;k++){var X=320+k*48;RR(x,X,36,40,52,8,'#fff',C.robo);T(x,'G'+(k+1),X+20,62,C.robo,12,'center',700)}
+    T(x,'대기열 길이',L0-8,Tp-10,C.muted,11,'right');x.strokeStyle=C.rule;x.beginPath();x.moveTo(L0,B);x.lineTo(R,B);x.moveTo(L0,Tp);x.lineTo(L0,B);x.stroke();
+    x.strokeStyle=c>=inR?C.gfp:C.eye;x.lineWidth=2.5;x.beginPath();for(var j=0;j<=100;j++){var tt=p*j/100,X2=L0+(R-L0)*tt/10,Y=B-(B-Tp)*qAt(tt)/mx;j?x.lineTo(X2,Y):x.moveTo(X2,Y)}x.stroke();x.lineWidth=1;
+    T(x,'0초',L0,B+14,C.muted,11,'center');T(x,'10초',R,B+14,C.muted,11,'center');T(x,c>=inR?'처리 능력이 넉넉 — 줄이 쌓이지 않아요':'들어오는 양 > 처리 능력 → 줄이 계속 길어져요. GPU를 늘리거나 큐로 버티기',L0+10,Tp-10,c>=inR?C.gfp:C.eye,13,'left',700);stamp(x,'예시값')}
+  ['q2I','q2G'].forEach(function(id){$('#'+id).oninput=u});$('#q2F').onclick=function(){fp8=!fp8;u()};$('#q2P').onclick=function(){t=0;play=!REDUCE;draw()};TICK=function(dt){if(play){t+=dt*3;if(t>=10){t=10;play=false}draw()}};u()};
+
+MOD.whisper=function(s){var t=9,play=false,TX=['안녕','하세요',',','오늘','회의를','시작','합니다'];
+  function u(){var m=+$('#awM').value;$('#awMV').textContent=m+'조각';kp($('#awK'),[['15.5억','가장 큰 Whisper 파라미터 (책)','i'],[m+'개','H100 한 장에서 동시에 도는 Whisper',m>=7?'g':''],['30초','한 번에 받는 소리 길이 (책)','']]);draw()}
+  function draw(){var x=ctx2($('#aw')),p=play?t:9,m=+$('#awM').value;T(x,'소리 → 로그 멜 그림 → 인코더 → 디코더가 글을 한 토큰씩',20,20,C.text,14,'left',700);
+    for(var k=0;k<60;k++){var h=4+26*Math.abs(Math.sin(k*.6)*Math.cos(k*.17));x.fillStyle=p>0.3?C.robo:'#c8d0d8';x.fillRect(20+k*2.2,70-h/2,1.6,h)}T(x,'소리',20,98,C.muted,11);
+    if(p>0.8){for(var a=0;a<14;a++)for(var b=0;b<8;b++){var v=Math.abs(Math.sin(a*.7+b*1.3)*Math.cos(a*.3-b*.5));x.fillStyle='hsl('+(260-v*200)+',70%,'+(35+v*35)+'%)';x.fillRect(170+a*7,42+b*7,7,7)}T(x,'로그 멜 그림',170,108,C.muted,11)}
+    AR(x,272,70,292,70,C.rule);RR(x,296,44,90,52,10,p>1.4?'#e7f5ec':'#f2f4f7',C.gfp);T(x,'인코더',341,70,C.gfp,14,'center',700);AR(x,388,70,408,70,C.rule);RR(x,412,44,90,52,10,p>2?'#eef4ff':'#f2f4f7',C.info);T(x,'디코더',457,70,C.info,14,'center',700);
+    var nt=clamp(Math.floor((p-2)/0.5),0,TX.length);for(var i=0;i<nt;i++){RR(x,520+i*28-(i>3?112:0),40+(i>3?30:0),26,24,4,C.linfo,C.info)}T(x,TX.slice(0,nt).join(' ').replace(' ,',','),520,110,C.info,13,'left',700);
+    T(x,'시간 나눔',20,148,C.muted,12,'left',700);RR(x,20,158,680,22,5,'#f2f4f7');x.fillStyle=C.gfp;x.fillRect(20,158,60,22);x.fillStyle=C.info;x.fillRect(80,158,620,22);T(x,'인코더',50,169,'#fff',11,'center',700);T(x,'디코더 — 시간 대부분 (책) → TensorRT-LLM · 진행 중 배치',390,169,'#fff',12,'center',700);
+    T(x,'H100 한 장을 MIG '+m+'조각으로',20,214,C.text,13,'left',700);var w=680/m;for(var j=0;j<m;j++){RR(x,20+j*w+2,226,w-4,56,8,'#fff',C.robo);T(x,'Whisper',20+j*w+w/2,246,C.robo,m>5?11:13,'center',700);T(x,'조각 '+(j+1),20+j*w+w/2,266,C.muted,11,'center')}stamp(x,'시간 나눔 비율은 예시')}
+  $('#awM').oninput=u;$('#awP').onclick=function(){t=0;play=!REDUCE;draw()};TICK=function(dt){if(play){t+=dt*1.4;if(t>=6){t=9;play=false}draw()}};u()};
+
+MOD.halluc=function(s){var CH=[['오늘은 추론 엔지니어링 6장을 함께 읽어 보겠습니다 먼저 그림을 읽는 모델부터 볼게요',6],['그림 한 장은 토큰 약 천 개가 됩니다 질문보다 훨씬 길지요',5.5],['네'+' 감사합니다'.repeat(15),3,'네 감사합니다',['네','감사합니다']],['다음은 임베딩입니다 뜻을 숫자 좌표로 바꾸는 모델이에요',3.5],['그래서'+' 영상은'.repeat(12)+' 어텐션이 무거워요',4,'그래서 영상은 어텐션이 무거워요',['그래서 영상은','어텐션이 무거워요']],['마지막으로 오늘 내용을 한 장으로 정리해 보겠습니다',3.5]],ST=CH.map(function(){return 'raw'});
+  function m(txt,dur){var w=txt.trim().split(/\s+/),u={};w.forEach(function(z){u[z]=1});return {n:w.length,r:w.length/Object.keys(u).length,wpm:w.length/dur*60}}
+  function bad(q){return q.r>2.4||q.wpm>250}
+  function u(){var rows='',sus=0,fix=0;CH.forEach(function(c,i){var st=ST[i],parts=st==='split'?c[3].map(function(z){return [z,c[1]/2]}):[[st==='temp'?c[2]:c[0],c[1]]];
+      parts.forEach(function(pp,j){var q=m(pp[0],pp[1]),b=bad(q);if(b)sus++;rows+='<tr'+(b?' class="bad"':st!=='raw'?' class="fixd"':'')+'><td>'+(i+1)+(parts.length>1?'-'+(j+1):'')+'</td><td>'+pp[0].replace(/(감사합니다 ){3,}/,'감사합니다 감사합니다 … ').replace(/(영상은 ){3,}/,'영상은 영상은 … ')+'</td><td>'+q.r.toFixed(2)+'</td><td>'+Math.round(q.wpm)+'</td><td>'+(b?'<b class="r">의심</b>':st!=='raw'?'<b class="g">고침 · '+(st==='temp'?'온도↑':'잘게')+'</b>':'정상')+'</td></tr>'})
+      if(st!=='raw')fix++});
+    $('#hT').innerHTML='<table class="tb small"><tr><th>조각</th><th>받아 적은 글 (예시)</th><th>압축률</th><th>분당 낱말</th><th>판정</th></tr>'+rows+'</table><p class="tiny" style="margin:6px 0 0">압축률 = 전체 낱말 ÷ 서로 다른 낱말 (간단히 본 값) · 기준 2.4 / 분당 250 넘으면 의심 — 예시값</p>';
+    kp($('#hK'),[[sus+'개','의심 조각',sus?'r':'g'],[fix+'개','다시 돌려 고친 조각',fix?'g':'']])}
+  $$('[data-hf]').forEach(function(b){b.onclick=function(){CH.forEach(function(c,i){if(c[2]&&ST[i]==='raw')ST[i]=b.dataset.hf});u()}});$('#hR').onclick=function(){ST=CH.map(function(){return 'raw'});u()};u()};
+
+MOD.diar=function(s){var t=4,play=false,SEG=[[0,1.6,0],[1.7,2.9,1],[3.0,3.6,0],[3.7,5.4,2],[5.5,6.3,1],[6.4,7.8,0],[7.9,8.8,2],[8.9,10,1]],CEN=[[470,90],[620,120],[540,210]],COL=[C.info,C.stain,C.amber],NM=['A','B','C'],r=rng(11),JIT=SEG.map(function(){return [(r()-.5)*50,(r()-.5)*40]});
+  var LB=['① 소리 전체','② 말 구간 나누기','③ 구간마다 목소리 좌표','④ 가까운 것끼리 묶기','⑤ 화자 붙이기'];
+  function u(){var k=Math.floor(play?t:+$('#dzS').value);$('#dzSV').textContent=LB[Math.min(4,k)];kp($('#dzK'),[['3명','찾아낸 화자 (예시)','i'],['2배 이상','받아 적기 대비 걸리는 시간 (책)','r'],['pyannote','고전 ML 줄 · Torch 컴파일 (책)','']])}
+  function draw(){var k=play?t:+$('#dzS').value,x=ctx2($('#dzC')),L0=20,W=380,sc=W/10;T(x,LB[Math.min(4,Math.floor(k))],20,20,C.text,15,'left',700);
+    for(var i=0;i<150;i++){var tt=i/15,sg=SEG.filter(function(g){return tt>=g[0]&&tt<=g[1]})[0],h=sg?6+22*Math.abs(Math.sin(i*(.5+sg[2]*.3))):2;x.fillStyle=k>=4&&sg?COL[sg[2]]:k>=1&&sg?'#7a8696':'#c8d0d8';x.fillRect(L0+tt*sc,70-h/2,2,h)}
+    if(k>=1)SEG.forEach(function(g,i){RR(x,L0+g[0]*sc,96,(g[1]-g[0])*sc-2,16,4,k>=4?COL[g[2]]:'#dfe3e8');if(k>=4)T(x,NM[g[2]],L0+(g[0]+g[1])/2*sc,104,'#fff',11,'center',700)});
+    T(x,'시간 →',L0+W,124,C.muted,11,'right');
+    RR(x,430,40,270,220,10,'#fff',C.rule);T(x,'목소리 좌표 (임베딩)',565,54,C.muted,12,'center',700);
+    if(k>=2){var q=clamp(k-2,0,1);SEG.forEach(function(g,i){var c=CEN[g[2]],X=c[0]+JIT[i][0],Y=c[1]+JIT[i][1];x.fillStyle=k>=3?COL[g[2]]:'#7a8696';x.globalAlpha=k>=2.0?Math.max(.3,q):1;x.beginPath();x.arc(X,Y,8,0,7);x.fill();x.globalAlpha=1;
+      if(k<3){x.strokeStyle=C.rule;x.setLineDash([2,3]);x.beginPath();x.moveTo(L0+(g[0]+g[1])/2*sc,112);x.lineTo(X,Y);x.stroke();x.setLineDash([])}})}
+    if(k>=3)CEN.forEach(function(c,j){x.strokeStyle=COL[j];x.lineWidth=2;x.beginPath();x.arc(c[0],c[1],40,0,7);x.stroke();x.lineWidth=1;T(x,'화자 '+NM[j],c[0],c[1]-50,COL[j],12,'center',700)});
+    T(x,'걸리는 시간',20,170,C.muted,12,'left',700);RR(x,20,182,130,22,5,C.robo);T(x,'받아 적기 1',85,193,'#fff',12,'center',700);RR(x,20,212,280,22,5,C.eye);T(x,'화자 분리 2 이상 (최적화해도)',160,223,'#fff',12,'center',700);T(x,'구간 나누기 · 임베딩 · 묶기 — 모델 셋을 각각 빠르게 + 줄 전체를 잘 잇기 (책)',20,290,C.muted,12);stamp(x,'소리 · 점 위치는 예시')}
+  $('#dzS').oninput=function(){play=false;u();draw()};$('#dzP').onclick=function(){t=0;play=!REDUCE;if(REDUCE){$('#dzS').value=4}u();draw()};TICK=function(dt){if(play){t+=dt*.8;if(t>=4){t=4;play=false;$('#dzS').value=4}u();draw()}};u();draw()};
+
+MOD.tts2=function(s){var t=0,GAP=1000/85;
+  function c(){var w=+$('#t2W').value,n=+$('#t2S').value,b=Math.max(1,Math.round(n*w/GAP)),dec=3+0.35*b;return {w:w,n:n,b:b,dec:dec,add:w/2+dec}}
+  function u(){var d=c();$('#t2WV').textContent=d.w+'ms';$('#t2SV').textContent=d.n+'개';kp($('#t2K'),[['약 '+d.b+'개','디코더가 한 번에 묶는 토큰 (예시)',d.b>=8?'g':'a'],['+'+fmt(d.add,1)+'ms','첫 소리에 더해지는 평균 지연 (예시)',d.add<=20?'g':d.add<=40?'a':'r'],[d.n+'개','배치 크기 = 열어 둘 WebSocket 수 (책)','i']]);}
+  function draw(){var d=c(),x=ctx2($('#t2C'));T(x,'낱말 사전 = 원래 글 토큰 + 새로 붙인 소리 토큰 수만 개 (책)',20,20,C.text,14,'left',700);RR(x,20,34,300,22,5,C.linfo);T(x,'글 토큰',170,45,C.info,12,'center',700);RR(x,322,34,380,22,5,'rgba(162,63,176,.25)');T(x,'소리 토큰 (수만 개)',512,45,C.stain,12,'center',700);
+    RR(x,20,80,150,70,12,'#fff',C.info);T(x,'LLM (Orpheus)',95,104,C.info,13,'center',700);T(x,'소리 토큰을 이어 씀',95,126,C.muted,11,'center');
+    var win=d.w,L=190,R=520,ph=(t*1000)%Math.max(win,1)/Math.max(win,1);for(var i=0;i<Math.min(d.n,24);i++){var X=L+((t*90+i*37)%(R-L-40));RR(x,X,82+(i%6)*11,12,9,2,C.stain)}
+    RR(x,530,74,170,82,12,'#fff',C.stain);T(x,'오디오 디코더 (SNAC)',615,96,C.stain,13,'center',700);T(x,'기다림 '+d.w+'ms 뒤 한 번에',615,118,C.muted,11,'center');RR(x,550,132,130,10,4,'#f2f4f7');RR(x,550,132,130*(REDUCE?1:ph),10,4,C.stain);
+    for(var k=0;k<90;k++){var h=4+18*Math.abs(Math.sin(k*.45+t*4)*Math.sin(k*.07));x.fillStyle=C.stain;x.fillRect(530+k*1.9,190-h/2,1.2,h)}T(x,'파형 → 스피커',615,214,C.muted,11,'center');
+    T(x,'진행 중 배치는 디코더에선 안 돼요 → 아주 잠깐 기다렸다 모인 것끼리 (동적 배치 · 예: 15ms, 책)',20,250,C.text,13,'left',700);T(x,'짧게 기다리면 첫 소리가 빠르지만 한 번에 적게 묶고, 길게 기다리면 반대예요',20,276,C.muted,12);T(x,'디코더는 PyTorch로 짜서 그 GPU에 맞게 컴파일 (책)',20,300,C.muted,12);stamp(x,'디코더 시간 예시')}
+  ['t2W','t2S'].forEach(function(id){$('#'+id).oninput=u});u();TICK=function(dt){t+=dt;draw()};draw()};
+
+MOD.img0=function(s){var m='img',t=0;
+  function draw(){var x=ctx2($('#i0C'));if(m==='llm'){T(x,'LLM 공장: 큰 디코더 하나가 토큰을 하나씩 이어 씀',20,20,C.text,14,'left',700);RR(x,260,46,200,190,14,'#fff',C.info);for(var i=0;i<8;i++)RR(x,275,58+i*21,170,16,4,C.linfo);T(x,'디코더 층 (같은 모양 반복)',360,248,C.info,12,'center',700);
+      var nt=Math.floor(t*3)%12;for(var j=0;j<nt;j++)RR(x,480+(j%6)*34,90+Math.floor(j/6)*30,28,22,4,C.lgfp,C.gfp);T(x,'토큰 하나 → 다시 넣기',560,160,C.gfp,12,'center',700);AR(x,560,170,470,200,C.gfp);T(x,'막히는 곳: 무게를 읽는 통로 (디코드)',20,290,C.info,14,'left',700)}
+    else{T(x,'그림 공장: 작은 부품 셋이 잠재 공간에서 함께 (우리 서버 실측 크기)',20,20,C.text,14,'left',700);var P=[['글 이해 모델',8916,C.info,'주문서 → 숫자'],['디노이저 (그림 모델)',6920,C.gfp,'잠재 판을 25번 닦기'],['VAE',644,C.amber,'작은 판 → 그림']];
+      P.forEach(function(q,i){var X=20+i*236,h=56+q[1]/9000*84;RR(x,X,180-h,200,h,12,'#fff',q[2]);T(x,q[0],X+100,180-h+20,q[2],13,'center',700);T(x,fmt(q[1])+'MB',X+100,180-h+40,C.text,12,'center',700);T(x,q[3],X+100,198,C.muted,12,'center');if(i<2)AR(x,X+204,120,X+232,120,C.rule)});
+      var ph=(t*0.8)%1,sz=10;for(var a=0;a<6;a++)for(var b=0;b<6;b++){var v=(Math.sin(a*1.7+b*2.3+t*2)+1)/2*(1-ph)+((a+b)%5)/5*ph;x.fillStyle='hsl('+(150-v*80)+',45%,'+(40+v*30)+'%)';x.fillRect(300+a*sz,220+b*sz,sz-1,sz-1)}T(x,'잠재 판 (작게 접힌 숫자)',370,240,C.gfp,12,'left',700);T(x,'막히는 곳: 계산 (반복할 때마다 판 전체)',20,295,C.amber,14,'left',700)}
+    stamp(x,m==='img'?'크기는 실측':'설명용')}
+  seg('[data-i0]','i0',function(v){m=v;draw()});TICK=function(dt){if(!REDUCE)t+=dt;draw()};draw()};
+
+MOD.kern=function(s){var on={},lib='pt',t=1,from=null,to=null;var LIB={sgl:'<b>SGLang Diffusion</b>: 인기 그림 · 영상 구조에 맞춘 빠른 엔진. 지금 바로 잘 돌리고 싶을 때 (책)',trt:'<b>TensorRT</b>: NVIDIA 자체 커널로 만든 완성품. 속은 못 보지만 품질이 좋다 (책)',pt:'<b>PyTorch</b>: 커널을 직접 고르고 합쳐 가장 깊게 손댈 수 있다 — 아래 단추가 이 길 (책)'};
+  function parts(){var a=40*(on.fa?0.75:1),g=40*(on.fp8?0.55:1),sm=20*(on.fuse?0.5:1)*(on.comp?0.8:1);return [a,g,sm]}
+  function u(){var p=parts(),tot=p[0]+p[1]+p[2];kp($('#knK'),[[Math.round(tot)+'%','한 장 시간 (diffusers 예제 = 100%, 예시)',tot<70?'g':tot<90?'a':''],[on.comp?'몇 분':'없음','처음 준비 시간 (컴파일 · 저장해 재사용, 책)',on.comp?'a':''],[on.fp8?'2배':'1배','GEMM이 쓰는 Tensor Core FLOPS (책)',on.fp8?'g':'']]);$('#knT').innerHTML=LIB[lib]+(on.comp?'<br>컴파일은 <b>돌릴 GPU에서</b> — B200에서 돌릴 거면 B200에서 (책)':'');from=to||p;to=p;t=0}
+  function draw(){var x=ctx2($('#kn')),p=to||parts(),q=from||p,e=REDUCE?1:Math.min(1,t),cur=[0,1,2].map(function(i){return q[i]+(p[i]-q[i])*e}),L0=20,W=680,sc=W/100;
+    T(x,'한 장 시간을 셋으로 나누면 (예시 나눔)',20,20,C.text,14,'left',700);T(x,'예제 그대로',L0,52,C.muted,12,'left',700);var X=L0;[[40,C.org,'어텐션 40'],[40,C.info,'GEMM 40'],[20,'#9aa5b4','작은 커널 · 메모리 왕복 20']].forEach(function(z){RR(x,X,62,z[0]*sc-2,30,5,z[1]);T(x,z[2],X+z[0]*sc/2,77,'#fff',12,'center',700);X+=z[0]*sc});
+    T(x,'지금 설정',L0,118,C.text,12,'left',700);X=L0;[[cur[0],C.org,'어텐션'],[cur[1],C.info,'GEMM'],[cur[2],'#9aa5b4','작은']].forEach(function(z){RR(x,X,128,Math.max(2,z[0]*sc-2),30,5,z[1]);if(z[0]>9)T(x,z[2]+' '+Math.round(z[0]),X+z[0]*sc/2,143,'#fff',12,'center',700);X+=z[0]*sc});T(x,'합계 '+Math.round(cur[0]+cur[1]+cur[2])+'%',700,118,C.text,14,'right',700);
+    var L=[['fa','어텐션 커널: 기본 FlashAttention 2 → Hopper는 3, Blackwell은 4 (책)'],['fuse','RMSNorm 같은 작은 커널은 합치기 좋은 후보 (책)'],['fp8','선형 층 GEMM을 8비트로 → Tensor Core FLOPS 2배 (책)'],['comp','Torch 컴파일: 자동 합치기 + 직접 고른 커널 끼우기 (책)']];
+    L.forEach(function(z,i){var o=!!on[z[0]];T(x,(o?'✓ ':'· ')+z[1],20,190+i*26,o?C.gfp:C.muted,13,'left',o?700:400)});stamp(x,'나눔 · 줄어드는 비율 예시')}
+  $$('[data-kn]').forEach(function(b){b.onclick=function(){var k=b.dataset.kn;on[k]=!on[k];b.setAttribute('aria-pressed',!!on[k]);u()}});seg('[data-kl]','kl',function(v){lib=v;u()});u();TICK=function(dt){if(t<1){t+=dt*2.5;draw()}};draw()};
+
+MOD.vq=function(s){var pol='fp16',tc=false,lc=false,NS=50,NL=12,EA=10;
+  function q8(st,ly){if(pol==='fp16')return false;if(pol==='all')return true;var keepS=st<EA,keepL=ly===0||ly===NL-1;if(pol==='step')return !keepS;if(pol==='layer')return !keepL;return !keepS&&!keepL}
+  function sk(st,ly){if(tc&&st>=EA&&st%3===2)return 'step';if(lc&&st>=EA&&ly>0&&ly<NL-1&&(st+ly)%3===0)return 'layer';return ''}
+  function stat(){var tot=0,imp=0,impq=0,cnt=0;for(var a=0;a<NS;a++)for(var b=0;b<NL;b++){var I=a<EA||b===0||b===NL-1,s2=sk(a,b),q=q8(a,b);if(I){imp++;if(q)impq++}if(s2)continue;cnt++;tot+=q?0.5:1}return {time:tot/(NS*NL),risk:impq/imp,skip:1-cnt/(NS*NL)}}
+  function u(){var d=stat();$('#vqT').setAttribute('aria-pressed',tc);$('#vqL').setAttribute('aria-pressed',lc);kp($('#vqK'),[[Math.round(d.time*100)+'%','어텐션 계산 시간 (전부 FP16 = 100%)',d.time<0.6?'g':d.time<0.9?'a':''],[Math.round(d.skip*100)+'%','재사용으로 건너뛴 몫 (책: 30~40% 빨라짐)',d.skip>0?'i':''],[d.risk===0?'낮음':d.risk<=0.5?'중간':'높음','품질 위험 (중요한 곳을 8비트로 바꾼 몫 '+Math.round(d.risk*100)+'%, 모형)',d.risk===0?'g':d.risk<=0.5?'a':'r']]);draw()}
+  function draw(){var x=ctx2($('#vqC')),L0=60,Tp=40,cw=12.6,ch=16;T(x,'어텐션 50단계 × 12층 (예시) — 파랑 FP16 · 주황 8비트 · 빗금 재사용(건너뜀)',20,20,C.text,13,'left',700);
+    for(var a=0;a<NS;a++)for(var b=0;b<NL;b++){var X=L0+a*cw,Y=Tp+b*ch,s2=sk(a,b);x.fillStyle=s2?'#eceff3':q8(a,b)?C.org:C.linfo;x.fillRect(X,Y,cw-1,ch-1);if(s2){x.strokeStyle='#9aa5b4';x.beginPath();x.moveTo(X,Y+ch-1);x.lineTo(X+cw-1,Y);x.stroke()}}
+    T(x,'첫 층',L0-6,Tp+ch/2,C.muted,11,'right');T(x,'끝 층',L0-6,Tp+(NL-.5)*ch,C.muted,11,'right');T(x,'단계 1',L0,Tp+NL*ch+12,C.muted,11);T(x,'50',L0+NS*cw,Tp+NL*ch+12,C.muted,11,'right');
+    x.strokeStyle=C.gfp;x.lineWidth=2;x.strokeRect(L0-1,Tp-1,EA*cw+1,NL*ch+1);x.lineWidth=1;T(x,'앞 단계 = 윤곽 · 프롬프트 따르기 (⑨-3과 같은 원리)',L0,Tp+NL*ch+34,C.gfp,12,'left',700);
+    T(x,'첫 · 끝 층은 입력을 받고 결과를 내서 중요, 가운데 층은 근사에 덜 민감 (책)',L0,Tp+NL*ch+56,C.muted,12);stamp(x,'층 수 · 가중치 예시')}
+  seg('[data-vq]','vq',function(v){pol=v;u()});$('#vqT').onclick=function(){tc=!tc;u()};$('#vqL').onclick=function(){lc=!lc;u()};u()};
+
+MOD.cp=function(s){var m='cp',r=0,play=false;
+  function u(){kp($('#cpK'),m==='cp'?[['8장 모두 전체','GPU마다 무게 (복사)','a'],['⅛씩','GPU마다 영상 덩어리',''],['링으로 넘김','중간 결과 주고받기','i']]:[['⅛씩','GPU마다 무게 (나눔)',''],['전체','영상 덩어리 (모두 필요)','r'],['매 층마다','무게 조각 결과를 모아야 함','a']]);draw()}
+  function draw(){var x=ctx2($('#cpC'));T(x,m==='cp'?'컨텍스트 병렬: 무게는 8장 모두 복사, 영상 덩어리(가로 × 세로 × 시간)를 시간 방향으로 8조각':'텐서 병렬: 무게를 8조각, 영상 덩어리는 모두가 통째로',20,20,C.text,13,'left',700);
+    for(var i=0;i<8;i++){var X=20+i*86,Y=46;RR(x,X,Y,78,150,10,'#fff',C.robo);T(x,'GPU '+(i+1),X+39,Y+14,C.robo,12,'center',700);
+      RR(x,X+8,Y+26,62,46,5,'#f2f4f7');if(m==='cp')RR(x,X+8,Y+26,62,46,5,C.info);else{x.fillStyle=C.info;x.fillRect(X+8+62/8*i,Y+26,62/8,46)}T(x,'무게',X+39,Y+82,C.info,11,'center',700);
+      var cx=X+16,cy=Y+96;for(var k=0;k<8;k++){var mine=m==='tp'||k===i;x.fillStyle=mine?'hsl('+(k*45)+',60%,'+(mine?58:90)+'%)':'#eef0f3';x.fillRect(cx+k*6,cy+(7-k)*0,6,34);}x.strokeStyle=C.rule;x.strokeRect(cx,cy,48,34);T(x,'영상 덩어리',X+39,Y+140,C.muted,10,'center')}
+    if(m==='cp'){var Yr=232;x.strokeStyle=C.robo;x.setLineDash([4,3]);x.beginPath();x.moveTo(59,Yr);x.lineTo(661,Yr);x.stroke();x.setLineDash([]);var pos=(r%8)/8;for(var j=0;j<8;j++){var p2=((j/8+pos)%1),X2=59+p2*602;x.fillStyle='hsl('+(j*45)+',60%,55%)';x.beginPath();x.arc(X2,Yr,7,0,7);x.fill()}T(x,'링 어텐션: 중간 결과가 옆 GPU로 돌아요 (끝 → 처음으로 이어짐)',20,256,C.robo,12,'left',700)}
+    else{T(x,'층마다 GPU 8장이 서로의 결과를 모아야 해요 → 영상의 큰 덩어리에는 부담',20,240,C.eye,12,'left',700)}
+    T(x,'어텐션 머리(보통 8개 이상)는 서로 독립 → 따로 계산해 합치기 · VAE 잠재 풀기(3~5%)도 나눔 (책)',20,282,C.muted,12);T(x,'그림 = 가로 × 세로 · 영상 = 가로 × 세로 × 시간을 한꺼번에 닦기 (예전엔 한 프레임씩 → 흐름이 끊김, 책)',20,304,C.muted,12);stamp(x,'크기 예시')}
+  seg('[data-cp]','cp',function(v){m=v;u()});$('#cpP').onclick=function(){if(m!=='cp'){m='cp';press($$('[data-cp]'),$$('[data-cp]')[1])}play=!play&&!REDUCE;if(REDUCE)r+=1;u()};TICK=function(dt){if(play){r+=dt*2;draw()}};u()};
 
 /* ===== 슬라이드 엔진 ===== */
 var SL=$$('.slide'),cur=0,noteOn=false;
