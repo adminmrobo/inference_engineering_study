@@ -30,6 +30,15 @@ SRC = {
  'w07': ('인퍼런스 스터디 북 5장 후반 · 튜닝 공방 ② (캐싱 · 병렬 · 분리)', SB + 'week_07_textbook_ch05_02/', '① VLM · ⑩ 영상 생성'),
  'sgl': ('인퍼런스 스터디 북 5장 논문 · 같은 앞부분은 한 번만 (SGLang)', SB + 'week_07_article_01/', '① VLM'),
  'a01': ('인퍼런스 스터디 북 부록 A · CPU와 GPU는 실제로 어떻게 일할까', SB + 'appendix/a01_cpu_gpu_process/', '복습'),
+ 's03': ('생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분 (목차)', GH + 'ai_series_03/', '⑨-1 ~ ⑨-7'),
+ 's03_3': ('생성형 AI 시리즈 03 · 7-3 잡음에서 그림으로', GH + 'ai_series_03/7-3_noise_to_image.html', '⑨-2 · ⑨-3 · ⑨-4'),
+ 's03_4': ('생성형 AI 시리즈 03 · 7-4 한 단계 동안 GPU 안에서', GH + 'ai_series_03/7-4_one_step_gpu.html', '⑨-1 · ⑨-5'),
+ 's03_5': ('생성형 AI 시리즈 03 · 7-5 16GB에 다 안 들어갈 때', GH + 'ai_series_03/7-5_fit_16gb.html', '⑨-6'),
+ 's03_2': ('생성형 AI 시리즈 03 · 7-2 작게 그리고 나중에 키우기 (VAE)', GH + 'ai_series_03/7-2_small_then_large.html', '⑨-7'),
+ 's03_dash': ('생성형 AI 시리즈 03 · 그림 한 장 계기판 (실측 43초 재생)', GH + 'ai_series_03/dashboard.html', '⑨-1 · ⑨-5'),
+ 'dl01': ('드로잉 연구실 · 로컬 그림편 1부 · 로컬로 그리기', GH + 'drawing_lab_local_qwen21/01_local.html', '⑨-1 · ⑨-6'),
+ 'dl02': ('드로잉 연구실 · 로컬 그림편 2부 · 2511과 2.1 나란히 보기', GH + 'drawing_lab_local_qwen21/02_compare.html', '⑨-8'),
+ 'dl': ('드로잉 연구실 · 로컬 그림편 (목차)', GH + 'drawing_lab_local_qwen21/', '⑨-8'),
  'ch06': ('인퍼런스 스터디 북 8주차 교재편 · 다품종 라인 (연구실 해설)', SB + SLUG + '/', '전체'),
 }
 def src(*keys):
@@ -65,6 +74,11 @@ TERM = {
  'cp': ['컨텍스트 병렬', 'context parallelism', '무게는 GPU마다 복사하고 어텐션 계산을 나눠 맡기기'],
  'ring': ['링 어텐션', 'ring attention', 'GPU가 원으로 앉아 중간 결과를 옆으로 넘기기'],
  'amdahl': ['나머지가 정하는 상한', 'Amdahl', '일부만 빨라지면, 안 빨라진 나머지가 전체 속도의 상한을 정한다'],
+ 'seed': ['시드', 'seed', '어떤 잡음에서 시작할지 정하는 번호. 같으면 같은 그림이 다시 나온다'],
+ 'step': ['단계 수', 'steps', '잡음을 걷어 내는 횟수. 이 서버는 25단계'],
+ 'vae': ['색 되살리기', 'VAE', '작게 접힌 작업용 숫자를 사람 눈에 보이는 그림으로 펼치는 부품'],
+ 'vram': ['그래픽 메모리', 'VRAM', '그래픽카드 안의 작업대. 이 서버는 16GB'],
+ 'ref': ['참고 그림', 'reference image', '인물의 생김새를 알려 주려고 함께 붙이는 그림'],
  'mig': ['GPU 나눠 쓰기', 'MIG', 'GPU 한 장을 작은 GPU 여러 개로 나눠 쓰기'],
 }
 
@@ -113,7 +127,7 @@ S('sMap', '오늘의 지도', '도입', '도입 다음은 복습 한 장, 그리
 <div class="kicker">오늘의 지도 <span class="sec">누르면 그 장으로</span></div><h2>교재 6.1 → 6.6, 계기판 열 개</h2>
 <div class="agenda"><a href="#sRev" data-go="sRev"><b>복습</b><span>프리필 · 디코드 · 병목</span></a><a href="#s1" data-go="s1"><b>① VLM</b><span>그림 한 장 = 토큰 1,000개</span></a><a href="#s2" data-go="s2"><b>② 영상 이해</b><span>4초에 토큰 10만</span></a><a href="#s3" data-go="s3"><b>③ 임베딩</b><span>뜻을 좌표로</span></a>
 <a href="#s4" data-go="s4"><b>④ 두 줄</b><span>대량 작업 vs 빠른 조회</span></a><a href="#s5" data-go="s5"><b>⑤ ASR 실시간</b><span>200ms 왕복</span></a><a href="#s6" data-go="s6"><b>⑥ ASR 긴 녹음</b><span>1시간을 4초에</span></a><a href="#s7" data-go="s7"><b>⑦ TTS</b><span>더 빨리 말고 더 많이</span></a>
-<a href="#s8" data-go="s8"><b>⑧ 이어 달리기</b><span>받아 적기 → LLM → 목소리</span></a><a href="#s9" data-go="s9"><b>⑨ 그림 생성</b><span>가이던스 끄기 요령</span></a><a href="#s10" data-go="s10"><b>⑩ 영상 생성</b><span>어텐션이 70~80%</span></a><a href="#sLine" data-go="sLine"><b>어느 라인?</b><span>내 일 고르기</span></a></div>''' + src('ch06'))
+<a href="#s8" data-go="s8"><b>⑧ 이어 달리기</b><span>받아 적기 → LLM → 목소리</span></a><a href="#s9" data-go="s9"><b>⑨ 그림 생성</b><span>가이던스 끄기 요령</span></a><a href="#sR1" data-go="sR1"><b>⑨-1~9 실제 사례</b><span>우리 서버로 그려 보기</span></a><a href="#s10" data-go="s10"><b>⑩ 영상 생성</b><span>어텐션이 70~80%</span></a><a href="#sLine" data-go="sLine"><b>어느 라인?</b><span>내 일 고르기</span></a></div>''' + src('ch06'))
 
 # 6 복습
 S('sRev', '복습 · 프리필 · 디코드 · 병목', '복습 · 2~5장', '질문을 한꺼번에 읽는 프리필은 계산이, 한 토큰씩 쓰는 디코드는 메모리 통로가 막힌다(2장). 그림 생성은 계산이 막힌다. GPU를 손(계산)과 통로(메모리)로 보는 부록 A, 병목 판정은 3주차 쉬운 가이드. 막대를 움직여 어느 쪽이 기다리는지 보여 주세요.', app('a01', '부록 A · CPU와 GPU ↗') + '''
@@ -175,6 +189,69 @@ S('s9', '⑨ 그림 생성 — 가이던스 끄기 요령', '6.5', '그림 생�
 <div class="row"><div class="col w2"><div class="fig"><canvas id="gC" width="720" height="320"></canvas></div><div class="ctrl"><button class="bt primary" id="gPlay">▶ 처음부터 닦기</button><label>가이던스 끄는 마지막 단계</label><input type="range" id="gK" min="0" max="50" value="20"><span class="val" id="gKV"></span></div></div>
 <div class="col"><div class="kpis" style="--n:1" id="gKp"></div><div class="card"><p class="small">한 단계 = 프롬프트 있는 계산 + 없는 계산 = <b>두 번</b>. 끄면 한 번 <span class="chip book">책</span></p></div></div></div>''' + src('easy3', 'render', 'charai'), 'img', 'cfg,dn,comp')
 
+# ⑨ 실제 사례 — 회원님 서버(RTX 5060 Ti 16GB · Qwen-Image-2.1 · ComfyUI)의 실측 기록과 실제 그림
+RI = 'assets/real/'
+def strip(prefix, keys, w, label='단계', on=None, ids=''):
+    return '<div class="strip"%s>' % ids + ''.join('<figure data-k="%s"%s><img src="%s%s_%s.webp" width="%d" alt="%s %s"><figcaption>%s %d</figcaption></figure>' % (
+        k, ' class="on"' if k == on else '', RI, prefix, k, w, label, int(k), label, int(k)) for k in keys) + '</div>'
+REAL = '<span class="chip real">실측</span>'
+BOOK = '<span class="chip book">책</span>'
+
+S('sR1', '⑨-1 실제 사례 · 우리 서버로 한 장 그리기', '6.5 · 실제 사례', '여기부터 ⑨-9까지는 교재 6.5절의 원리를 회원님 서버에서 실제로 그린 기록으로 확인합니다. 장비: RTX 5060 Ti 16GB, 모델 Qwen-Image-2.1, ComfyUI, 25단계. 한 장은 약 43초: 잡음 걷어 내기 반복 25단계(한 단계 1.03초, 약 26초) + 반복 밖(글 이해 · 모델 옮겨 싣기 · 색 되살리기 · 저장) 약 17초. ▶를 누르면 실제 기록 시간을 4배 빠르게 재생합니다. 출처: ai_series_03 7-4 · 계기판, 드로잉 연구실 1부.', app('s03_dash', '실측 43초 계기판 ↗') + '''
+<div class="kicker">⑨-1 실제 사례 <span class="sec">교재 6.5 · RTX 5060 Ti 16GB · Qwen-Image-2.1</span></div><h2>내 컴퓨터에서 그림 한 장 = 약 43초</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="r1C" width="720" height="330"></canvas></div><div class="ctrl"><button class="bt primary" id="r1Play">▶ 실제 기록대로 그리기 (4배 빠르게)</button><span class="tiny">25단계 · 832×1216 · 시드 고정</span></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="r1K"></div><div class="card"><p class="small">교재: 그림 모델은 단계를 반복하는 <b>디노이저</b> 줄이에요 ''' + BOOK + '''<br>우리 서버: 그 반복이 <b>25번</b>, 한 번에 약 1초 ''' + REAL + '''</p></div></div></div>''' + src('s03_4', 's03_dash', 'dl01'), 'real1', 'step,seed,vae')
+
+S('sR2', '⑨-2 잡음에서 그림으로 — 실제 단계별 그림', '6.5 · 실제 사례', '같은 시드로 1·5·10·15·20·25단계에서 멈춘 실제 그림입니다. 왼쪽은 잡음이 남은 그대로 펼친 그림(20단계까지 보라 · 초록 얼룩), 오른쪽은 그 순간 모델이 예상한 완성 그림입니다. 아래 그래프는 25단계 그림과의 차이를 큰 모양(흐리게 본 구도 · 색 덩어리)과 세부로 나눠 잰 값입니다. 큰 모양 차이는 5단계 만에 28.01에서 5.18로 82% 줄어듭니다. 슬라이더를 움직이세요.', app('s03_3', '7-3 잡음에서 그림으로 ↗') + '''
+<div class="kicker">⑨-2 실제 사례 <span class="sec">교재 6.5.2 · 단계마다 멈춘 실제 그림</span></div><h2>잡음이 그림이 되는 25단계를 멈춰 보기</h2>
+<div class="row"><div class="col" style="flex:.55"><div class="row" style="flex:none;gap:8px"><figure style="margin:0;text-align:center"><img id="r2N" src="assets/real/noise_05.webp" width="150" alt="잡음이 남은 그대로 펼친 그림" style="border:1px solid var(--rule);border-radius:8px"><figcaption class="tiny">잡음 그대로</figcaption></figure><figure style="margin:0;text-align:center"><img id="r2G" src="assets/real/guess_05.webp" width="190" alt="그 순간 예상한 완성 그림" style="border:1px solid var(--rule);border-radius:8px"><figcaption class="tiny">그 순간 예상한 완성 그림</figcaption></figure></div>
+<div class="ctrl"><label>멈춘 단계</label><input type="range" id="r2S" min="0" max="5" value="1"><span class="val" id="r2SV"></span><button class="bt primary" id="r2Play">▶ 1 → 25</button></div></div>
+<div class="col"><div class="fig"><canvas id="r2C" width="520" height="290"></canvas></div><div class="kpis" style="--n:3" id="r2K"></div></div></div>''' + src('s03_3', 's03'), 'real2', 'step,seed,vae')
+
+S('sR3', '⑨-3 앞 단계는 윤곽, 뒤 단계는 세부', '6.5 · 실제 사례', '교재는 "그림의 대략적인 윤곽은 앞 단계에서 정해진다, 그래서 뒤 20단계는 가이던스를 꺼도 품질이 대체로 유지된다"고 합니다. 실제 그림으로 보면: 단계 사이 변화량이 1→5에서 6.95, 그 뒤로는 1.39 · 0.75 · 0.67 · 0.70으로 작아집니다. 세 번째 전신은 5 · 10단계에 뒷모습이다가 15단계에 얼굴이 보이는 옆모습으로 바뀌고, 얼굴의 회색 얼룩 같은 세부는 20단계부터 보입니다. 주의: 이 기록은 가이던스를 끈 실험이 아니라, 왜 뒤쪽에서 꺼도 되는지를 보여 주는 근거입니다.', '''
+<div class="kicker">⑨-3 실제 사례 <span class="sec">교재 6.5.2 · 가이던스 끄기의 근거</span></div><h2>큰 모양은 앞에서 거의 정해지고, 뒤에서는 다듬는다</h2>
+<div class="row"><div class="col w2"><p class="small" style="margin:0">얼굴 부분 (같은 시드 · 단계마다 멈춤) ''' + REAL + '''</p>''' + strip('face', ['01', '05', '10', '15', '20', '25'], 112, ids=' id="r3F"') + '''
+<p class="small" style="margin:8px 0 0">세 번째 전신 — 15단계에서 뒷모습 → 옆모습 ''' + REAL + '''</p>''' + strip('turn', ['01', '05', '10', '15', '20', '25'], 52, ids=' id="r3T"') + '''</div>
+<div class="col"><div class="fig"><canvas id="r3C" width="420" height="250"></canvas></div><div class="card"><p class="small">그래서 뒤쪽 단계에서는 "주문서(프롬프트)를 다시 보는 계산"을 빼도 돼요 → 50단계 중 20단계 끄면 100번이 80번 ''' + BOOK + '''</p></div></div></div>''' + src('s03_3', 'easy3'), 'real3', 'cfg,step')
+
+S('sR4', '⑨-4 단계 수 줄이기의 저울', '6.5 · 실제 사례', '같은 그림(하루 카페, 832×1216, 시드 20261217)을 단계 수만 10 · 15 · 20 · 25로 바꿔 처음부터 끝까지 그렸습니다. 시간: 10.6 · 15.1 · 18.2 · 22.7초 — 단계 수에 거의 직선. 25단계 그림과의 차이: 25.40 · 16.89 · 12.50 · 0. 교재 6.5.2절 "생성 시간은 단계 수에 직선으로 비례, 단계를 줄이면 품질이 기준 아래로 떨어질 수 있다"를 그대로 보여 줍니다. 그림을 눌러 비교하세요.', '''
+<div class="kicker">⑨-4 실제 사례 <span class="sec">교재 6.5.2 · 단계 수만 바꿔 끝까지</span></div><h2>단계를 줄이면 빨라지지만, 그림이 달라진다</h2>
+<div class="row"><div class="col w2">''' + strip('full', ['10', '15', '20', '25'], 150, on='25', ids=' id="r4F"') + '''<p class="tiny" style="margin:6px 0 0">그림을 누르면 그 단계 수가 선택돼요. 눈, 손의 컵, 문 장식을 비교해 보세요.</p></div>
+<div class="col"><div class="fig"><canvas id="r4C" width="420" height="300"></canvas></div><div class="kpis" style="--n:2" id="r4K"></div></div></div>''' + src('s03_3', 's03'), 'real4', 'step')
+
+S('sR5', '⑨-5 범인은 계산 — 숫자로 확인', '6.5 · 실제 사례', '교재: 그림 생성은 메모리 통로가 아니라 계산이 막힌다. 우리 서버로 확인: 그림 모델 6,920MB를 메모리 통로(448GB/s)로 한 번 읽는 데 약 0.015초인데, 한 단계는 1.03초 — 70배 가까이 계산 쪽이 오래 걸립니다. nvidia-smi 2초 간격 기록(43초, 22번)을 재생하면 전력이 카드 상한 180W에 붙고, 온도 78~80°C에서 클럭이 2,850 → 2,685MHz로 약 6% 내려갑니다. 손(계산)이 쉬지 않고 일하는 모습. 그래서 교재는 FP8 GEMM으로 FLOPS를 두 배로 쓰라고 해요.', app('s03_4', '7-4 한 단계 동안 GPU 안에서 ↗') + '''
+<div class="kicker">⑨-5 실제 사례 <span class="sec">교재 6.5 · 계산 병목 · nvidia-smi 기록</span></div><h2>한 단계 1초 중 읽기는 0.015초 — 나머지는 계산</h2>
+<div class="row"><div class="col"><div class="fig"><canvas id="r5A" width="460" height="300"></canvas></div></div>
+<div class="col"><div class="fig"><canvas id="r5B" width="560" height="270"></canvas></div><div class="ctrl"><button class="bt primary" id="r5Play">▶ 43초 기록 재생</button><button class="bt" data-r5="pw" aria-pressed="true">전력</button><button class="bt" data-r5="tp" aria-pressed="false">온도</button><button class="bt" data-r5="ck" aria-pressed="false">클럭</button><button class="bt" data-r5="vr" aria-pressed="false">VRAM</button></div></div></div>''' + src('s03_4', 's03_dash', 'easy3'), 'real5', 'comp,mem,vram')
+
+S('sR6', '⑨-6 16GB 작업대에 24.9GB 올리기', '6.5 · 실제 사례', '교재는 그림 모델이 최전선 LLM보다 10~20배 작다고 하지만, 우리 16GB 카드에는 그래도 큽니다. 실행 기록의 네 묶음: 글 이해 모델 8,916MB, KVCacheModel 8,381~8,473MB(요청에 따라 크기가 바뀜, 역할 확인 중), 그림 모델 6,920MB, VAE 644MB — 합계 약 24.9GB > 16GB. 그래서 ComfyUI가 필요한 묶음을 그때그때 작업대에 올리고 내립니다. nvidia-smi로 본 VRAM은 10.2~15.8GB, 거의 16GB에 붙어 있습니다. 참고 그림을 6~7장 + 큰 원본으로 붙였을 때는 16GB를 넘어 600초 시간 초과가 났고, 최대 5장 · 긴 변 1024px로 줄여 해결했습니다(실제로 일어난 일).', app('s03_5', '7-5 16GB에 다 안 들어갈 때 ↗') + '''
+<div class="kicker">⑨-6 실제 사례 <span class="sec">교재 6.5 · 5장 오프로딩 복습 · 모델 묶음 넷</span></div><h2>작업대(VRAM)보다 큰 짐은 번갈아 올린다</h2>
+<div class="row"><div class="col w2"><div class="fig"><canvas id="r6C" width="720" height="330"></canvas></div><div class="ctrl"><button class="bt primary" id="r6Play">▶ 한 장 그리는 동안</button><label>참고 그림</label><input type="range" id="r6R" min="1" max="7" value="2"><span class="val" id="r6RV"></span></div></div>
+<div class="col"><div class="kpis" style="--n:1" id="r6K"></div><div class="card"><p class="small" id="r6T"></p></div></div></div>''' + src('s03_5', 'dl01', 'w07'), 'real6', 'vram,ref')
+
+S('sR7', '⑨-7 VAE — 그림을 12분의 1로 접었다 편다', '6.5 · 6.6 · 실제 사례', '그림 모델은 그림을 그대로 다루지 않고, VAE가 접어 둔 작은 작업용 숫자 위에서 일합니다(교재: 잠재 공간, 영상에서는 VAE 풀기가 3~5%). 실제 왕복 실험: 하루 전신 그림(숫자 2,113,536개)을 VAE로 176,128개(12분의 1)로 접었다가 펼치니, 점마다 평균 차이 1.91(0~255), PSNR 38.3dB. 같은 그림을 단순히 8×8 평균으로 줄였다 늘리면 차이 9.81 — VAE는 훨씬 적은 손실로 접습니다. 가운데 막대를 끌어 원본과 되돌린 그림을 비교하세요.', app('s03_2', '7-2 작게 그리고 나중에 키우기 ↗') + '''
+<div class="kicker">⑨-7 실제 사례 <span class="sec">교재 6.5 잠재 공간 · 6.6 VAE 풀기</span></div><h2>작게 접어서 일하고, 마지막에 펼친다</h2>
+<div class="row"><div class="col" style="flex:.6;align-items:center"><div class="wipe" id="r7W" style="width:280px;height:416px"><img src="assets/real/haru_roundtrip.webp" width="280" alt="VAE로 접었다 펼친 그림"><div class="top" id="r7Top" style="width:140px;height:416px"><img src="assets/real/haru_full_local.webp" width="280" alt="원본 그림"></div><span class="lab" style="left:6px">원본</span><span class="lab" style="right:6px">접었다 펼침</span></div>
+<div class="ctrl"><label>비교 막대</label><input type="range" id="r7S" min="0" max="100" value="50"></div></div>
+<div class="col"><div class="fig"><canvas id="r7C" width="560" height="300"></canvas></div><div class="kpis" style="--n:3" id="r7K"></div></div></div>''' + src('s03_2', 's03'), 'real7', 'vae')
+
+S('sR8', '⑨-8 엔진 비교는 눈과 초시계로', '6.5 · 실제 사례', '교재: 그림 품질은 자동 평가가 어려워 사람 눈으로 고른다. 드로잉 연구실은 같은 문장 · 같은 참고 그림 · 같은 시드로 엔진만 바꿔(Qwen-Image-Edit-2511 ↔ Qwen-Image-2.1) 124쌍을 만들었습니다. 2.1은 픽셀 계단 테두리가 사라졌지만, 같은 인물 여러 번(24쌍) · 몸 잘림(9) · 소품 빠짐(7)이 생겼고, 문제없는 그림은 83장. 시간은 2511(4단계, 빠른 LoRA) 평균 47.5초, 2.1(25단계) 45.2초로 비슷 — 단계 수만으로 속도를 짐작할 수 없습니다(한 단계의 무게가 다름). 시간을 크게 바꾼 건 참고 그림 수(1장 → 2장이면 14.4초 더).', app('dl02', '드로잉 연구실 2부 ↗') + '''
+<div class="kicker">⑨-8 실제 사례 <span class="sec">교재 6.5 평가 · 몇 단계 모델 · 같은 시드 124쌍</span></div><h2>같은 조건, 엔진만 바꿔 나란히 보기</h2>
+<div class="row"><div class="col" style="flex:.75;align-items:center"><div class="wipe" id="r8W" style="width:300px;height:439px"><img id="r8B" src="assets/real/p21_m1_1a.webp" width="300" alt="Qwen-Image-2.1 결과"><div class="top" id="r8Top" style="width:150px;height:439px"><img id="r8A" src="assets/real/p2511_m1_1a.webp" width="300" alt="Qwen-Image-Edit-2511 결과"></div><span class="lab" style="left:6px">2511 · 4단계</span><span class="lab" style="right:6px">2.1 · 25단계</span></div>
+<div class="ctrl"><input type="range" id="r8S" min="0" max="100" value="50"><button class="bt" data-r8="m1_1a" aria-pressed="true">쌍 1</button><button class="bt" data-r8="d1_1a" aria-pressed="false">쌍 2</button><button class="bt" data-r8="m2_1a" aria-pressed="false">쌍 3</button><button class="bt" data-r8="m5_1a" aria-pressed="false">쌍 4</button></div></div>
+<div class="col"><div class="fig"><canvas id="r8C" width="520" height="300"></canvas></div><div class="ctrl"><button class="bt primary" id="r8Play">▶ 장당 시간 달리기</button><button class="bt" data-r8v="race" aria-pressed="true">시간</button><button class="bt" data-r8v="cnt" aria-pressed="false">문제 유형 (2.1)</button></div><p class="small" id="r8T" style="margin:4px 0 0"></p></div></div>''' + src('dl02', 'dl'), 'real8', 'seed,step,ref')
+
+S('sR9', '⑨-9 정리 · 교재와 우리 서버', '6.5 · 실제 사례', '교재 6.5절의 다섯 주장을 우리 서버 기록으로 하나씩 확인했습니다. 교재는 H100 같은 데이터센터 GPU를 기준으로 하므로 숫자 크기를 직접 비교하지 않고, 같은 원리가 작은 카드에서도 보이는지만 봅니다.', '''
+<div class="kicker">⑨-9 정리 <span class="sec">교재 6.5 ↔ RTX 5060 Ti 16GB 실측</span></div><h2>교재의 원리가 내 컴퓨터에서도 보인다</h2>
+<table class="tb"><tr><th>교재 6.5절 ''' + BOOK + '''</th><th>우리 서버에서 본 것 ''' + REAL + '''</th><th>슬라이드</th></tr>
+<tr><td>그림 생성은 단계를 반복하는 디노이저 줄</td><td>한 장 약 43초 = 25단계 반복 약 26초 + 반복 밖 약 17초</td><td><a href="#sR1" data-go="sR1">⑨-1</a></td></tr>
+<tr><td>윤곽은 앞 단계에서 정해진다 → 뒤 단계 가이던스 끄기</td><td>큰 모양 차이 5단계 만에 82% 줄어듦 · 세부는 뒤에서</td><td><a href="#sR2" data-go="sR2">⑨-2</a> · <a href="#sR3" data-go="sR3">⑨-3</a></td></tr>
+<tr><td>시간은 단계 수에 직선, 줄이면 품질 저하</td><td>3.7초 + 1.0초 × 단계 수 · 10단계 그림 차이 25.40</td><td><a href="#sR4" data-go="sR4">⑨-4</a></td></tr>
+<tr><td>메모리 통로가 아니라 계산이 막힌다</td><td>읽기 0.015초 vs 계산 1.03초 · 전력 180W 상한에 붙음</td><td><a href="#sR5" data-go="sR5">⑨-5</a></td></tr>
+<tr><td>모델은 작아도 줄(파이프라인)로 여럿이 일한다</td><td>네 묶음 24.9GB를 16GB에 번갈아 · VAE는 12분의 1로 접기</td><td><a href="#sR6" data-go="sR6">⑨-6</a> · <a href="#sR7" data-go="sR7">⑨-7</a></td></tr>
+<tr><td>품질 평가는 사람 눈 · 몇 단계 모델이 더 빠를 수 있다</td><td>124쌍 1:1 비교 · 4단계 47.5초 vs 25단계 45.2초</td><td><a href="#sR8" data-go="sR8">⑨-8</a></td></tr></table>
+<div class="row" style="margin-top:12px;flex:none">''' + say('doc', 'judge', '원리는 같고, 숫자의 크기만 장비에 따라 달라요. 측정부터!') + say('robo', 'coin', '단계 수만 보고 6배 느리다고 했는데… 초시계가 이겼네요.') + '</div>' + src('s03', 'dl'))
+
 # 16 ⑩ 영상 생성
 S('s10', '⑩ 영상 생성 — 어텐션이 70~80%', '6.6', '영상 생성은 가장 무거운 품종. 약 50단계 · 계산 병목 · GPU 8장 노드에 배치 1. 계산의 70~80%가 어텐션 → 커널, 캐싱(30~40% 빨라짐), MXFP8로 골라 양자화(앞 단계 · 첫 · 마지막 층은 FP16), 컨텍스트 병렬(무게 복사 + 링 어텐션). 어텐션만 빠르게 하면 나머지가 상한을 정한다. ▶로 링을 돌리고 슬라이더로 어텐션 속도를 바꿔 보세요. 병렬화는 5장 후반, 동작 · 영상 생성은 ahnboat.xyz 모션 AI.', app('w07', '5장 후반 · 병렬 ↗') + '''
 <div class="kicker">⑩ 영상 생성 <span class="sec">교재 6.6 · 6.6.1 · 6.6.2 · 그림 6.11</span></div><h2>배치로는 못 줄인다 — 한 편을 빠르게</h2>
@@ -232,14 +309,16 @@ input[type=range]{accent-color:var(--gfp);width:150px}
 .kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}.kpi span{font-size:13.5px;color:var(--muted)}
 table.tb{border-collapse:collapse;width:100%;font-size:17px}.tb th,.tb td{border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}.tb th{color:var(--muted);font-weight:500;background:var(--panel)}
 .tb.small{font-size:14px}.tb a{color:var(--info);word-break:break-all}
-.chip{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}.chip.book{border-color:rgba(184,110,10,.55);color:var(--amber)}
+.chip{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}.chip.book{border-color:rgba(184,110,10,.55);color:var(--amber)}.chip.real{border-color:rgba(47,111,235,.55);color:var(--info)}
+.strip{display:flex;gap:6px;align-items:flex-end}.strip figure{margin:0;text-align:center}.strip img{display:block;border:1px solid var(--rule);border-radius:6px;background:#fff}.strip figcaption{font-size:12.5px;color:var(--muted)}.strip figure.on img{outline:3px solid var(--gfp)}.strip figure.on figcaption{color:var(--gfp);font-weight:700}
+.wipe{position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:10px;background:#fff}.wipe img{display:block}.wipe .top{position:absolute;left:0;top:0;overflow:hidden;border-right:3px solid var(--gfp)}.wipe .lab{position:absolute;top:6px;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);border-radius:6px;padding:1px 7px}
 .say{display:flex;gap:10px;align-items:flex-start}.say img{width:58px;height:58px;border-radius:12px;background:var(--panel2);border:2px solid var(--rule);object-fit:contain;flex:none}
 .say div{background:var(--panel);border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:7px 12px;font-size:16px}
 .say[data-w=doc] img,.say[data-w=doc] div{border-color:var(--c-doc)}.say[data-w=asst] img,.say[data-w=asst] div{border-color:var(--c-asst)}.say[data-w=fly] img,.say[data-w=fly] div{border-color:var(--c-fly)}
 .say[data-w=robo] img,.say[data-w=robo] div{border-color:var(--c-robo)}.say[data-w=sia] img,.say[data-w=sia] div{border-color:var(--c-sia)}.say[data-w=moa] img,.say[data-w=moa] div{border-color:var(--c-moa)}
 img.flip{transform:scaleX(-1)}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}.side h4{margin:0 0 6px;font-size:16px}.side.fac h4{color:var(--amber)}.side.inf h4{color:var(--info)}
-.agenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}.agenda a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.agenda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}.agenda a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
 .agenda a b{display:block;color:var(--gfp);font-size:15px}.agenda a span{font-size:16.5px}.agenda a:hover{border-color:var(--gfp)}
 .applink{position:absolute;right:64px;top:16px;font-size:13.5px;color:var(--info);text-decoration:none;background:rgba(47,111,235,.07);border:1px solid rgba(47,111,235,.35);border-radius:999px;padding:3px 12px;z-index:3}.applink:hover{background:rgba(47,111,235,.15)}
 .src{position:absolute;left:64px;right:64px;bottom:34px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.src a{color:var(--info);text-decoration:none}.src a:hover{text-decoration:underline}
@@ -437,6 +516,83 @@ MOD.vgen=function(s){var cache=false,r=0,play=false;function sp(){var a=.75,s2=(
     T(x,'무게는 모두 복사 · 문맥 조각은 옆으로',cx,295,C.muted,12,'center');stamp(x,'예시 · 단순 모형')}
   $('#wS').oninput=u;$('#wCache').onclick=function(){cache=!cache;u()};$('#wPlay').onclick=function(){play=!play&&!REDUCE;if(REDUCE){r=(r+1)%8;draw()}};TICK=function(dt){if(play){r+=dt*1.2;draw()}};u()};
 
+/* ⑨ 실제 사례 */
+var RIMG={};function rimg(n){if(!RIMG[n]){var im=new Image();im.src='assets/real/'+n+'.webp';RIMG[n]=im}return RIMG[n]}
+MOD.real1=function(s){var t=99,play=false,STEP=1.03,LOOP=25*STEP,OUT=43.44-LOOP;
+  var ST=[['① 부탁 창','주문서'],['② ComfyUI','서버'],['③ 글 이해','요청문 → 숫자'],['④ 그림 모델','25단계 반복'],['⑤ 색 되살리기','VAE'],['⑥ 저장','그림 파일']];
+  function draw(){var x=ctx2($('#r1C')),tt=Math.min(t,43.44),inLoop=tt>OUT*0.6&&tt<OUT*0.6+LOOP,stepNo=Math.max(0,Math.min(25,Math.floor((tt-OUT*0.6)/STEP)+1)),stage=tt<OUT*0.25?1:tt<OUT*0.6?2:inLoop?3:tt<43.44?4:5;if(tt>=43.44)stage=5;
+    ST.forEach(function(q,i){var X=14+i*116,on=i<=stage,cur=i===stage&&t<43.44;RR(x,X,20,104,62,10,cur?'#e7f5ec':on?'#fff':'#f2f4f7',cur?C.gfp:on?C.info:C.rule);T(x,q[0],X+52,44,cur?C.gfp:on?C.text:C.muted,13,'center',700);T(x,q[1],X+52,66,C.muted,11,'center');if(i<5)AR(x,X+105,51,X+114,51,C.rule)});
+    var L0=20,W0=500,sc=W0/43.44;T(x,'한 장 시간 (실측 43.44초)',L0,112,C.text,14,'left',700);
+    RR(x,L0,124,OUT*0.6*sc,30,6,'#d8dde4');RR(x,L0+OUT*0.6*sc,124,LOOP*sc,30,6,C.linfo);RR(x,L0+(OUT*0.6+LOOP)*sc,124,OUT*0.4*sc,30,6,'#d8dde4');
+    for(var k=1;k<25;k++){var X2=L0+(OUT*0.6+k*STEP)*sc;x.strokeStyle='#fff';x.beginPath();x.moveTo(X2,124);x.lineTo(X2,154);x.stroke()}
+    x.fillStyle='rgba(23,138,80,.35)';x.fillRect(L0,124,tt*sc,30);x.strokeStyle=C.eye;x.lineWidth=2;x.beginPath();x.moveTo(L0+tt*sc,118);x.lineTo(L0+tt*sc,160);x.stroke();x.lineWidth=1;
+    T(x,'회색 = 반복 밖 (글 이해 · 옮겨 싣기 · VAE · 저장) 약 '+OUT.toFixed(1)+'초',L0,176,C.muted,12);T(x,'파랑 = 잡음 걷어 내기 25단계 × 1.03초 ≈ '+LOOP.toFixed(1)+'초',L0,194,C.info,12,'left',700);
+    T(x,inLoop?('단계 '+stepNo+' / 25'):tt>=43.44?'완성!':'준비 중…',L0,232,inLoop?C.info:tt>=43.44?C.gfp:C.muted,26,'left',700);T(x,'경과 '+tt.toFixed(1)+'초',L0,266,C.text,16,'left',700);
+    var im=rimg('full_25'),p=tt>=43.44?1:inLoop?Math.min(1,(tt-OUT*0.6)/LOOP):0;if(im.complete&&im.naturalWidth){x.save();x.globalAlpha=0.15+0.85*p;x.drawImage(im,560,100,140,207);x.restore()}x.strokeStyle=C.rule;x.strokeRect(560,100,140,207);T(x,'결과 그림',630,320,C.muted,11,'center');stamp(x,'실측 기록')}
+  kp($('#r1K'),[['43.44초','한 장 전체 (실측)','g'],['1.03초 × 25','잡음 걷어 내기 반복','i'],['약 17초','반복 밖 (거의 일정)','']]);
+  $('#r1Play').onclick=function(){t=0;play=!REDUCE;if(REDUCE)t=99;draw()};TICK=function(dt){if(play){t+=dt*4;if(t>=43.44){t=99;play=false}}draw()};draw()};
+
+MOD.real2=function(s){var K=['01','05','10','15','20','25'],BIG=[28.01,5.18,2.54,1.58,0.82,0],DET=[14.05,9.95,7.13,5.35,3.44,0],ALL=[29.57,10.86,7.29,5.42,3.48,0],SEC=[4.5,9.3,13.6,18.1,24.2,28.7],t=0,play=false;
+  function u(){var i=+$('#r2S').value;$('#r2SV').textContent=(+K[i])+'단계';$('#r2N').src='assets/real/noise_'+K[i]+'.webp';$('#r2G').src='assets/real/guess_'+K[i]+'.webp';
+    kp($('#r2K'),[[ALL[i].toFixed(2),'완성과의 차이 (전체)',i>=4?'g':i>=1?'a':'r'],[BIG[i].toFixed(2),'큰 모양 차이','i'],[SEC[i]+'초','여기까지 걸린 시간','']]);draw(i)}
+  function draw(i){var x=ctx2($('#r2C')),L0=46,R=500,Tp=20,B=250,mx=30,xs=function(j){return L0+(R-L0)*(+K[j]-1)/24},ys=function(v){return B-(B-Tp)*v/mx};
+    x.strokeStyle=C.rule;for(var g=0;g<=30;g+=10){x.beginPath();x.moveTo(L0,ys(g));x.lineTo(R,ys(g));x.stroke();T(x,String(g),L0-8,ys(g),C.muted,11,'right')}
+    [[BIG,C.info,'큰 모양 (구도 · 색 덩어리)'],[DET,C.amber,'세부']].forEach(function(q,k){x.strokeStyle=q[1];x.lineWidth=3;x.beginPath();q[0].forEach(function(v,j){j?x.lineTo(xs(j),ys(v)):x.moveTo(xs(j),ys(v))});x.stroke();x.lineWidth=1;q[0].forEach(function(v,j){x.fillStyle=q[1];x.beginPath();x.arc(xs(j),ys(v),j===i?7:4,0,7);x.fill()});T(x,q[2],R-4,Tp+8+k*18,q[1],12,'right',700)});
+    K.forEach(function(k,j){T(x,String(+k),xs(j),B+16,j===i?C.text:C.muted,12,'center',j===i?700:400)});T(x,'멈춘 단계',R,B+34,C.muted,11,'right');T(x,'25단계 그림과의 차이',L0,10,C.muted,11);
+    if(i===1){T(x,'5단계: 큰 모양 82% 줄어듦',xs(1)+40,ys(BIG[1])+34,C.info,12,'left',700)}stamp(x,'실측')}
+  $('#r2S').oninput=function(){play=false;u()};$('#r2Play').onclick=function(){t=0;play=!REDUCE};TICK=function(dt){if(play){t+=dt;var i=Math.min(5,Math.floor(t/0.9));if(+$('#r2S').value!==i){$('#r2S').value=i;u()}if(t>5.6)play=false}};u()};
+
+MOD.real3=function(s){var D=[6.95,1.39,0.75,0.67,0.70],L=['1→5','5→10','10→15','15→20','20→25'];
+  var x=ctx2($('#r3C')),L0=50,B=200,bw=60,mx=7.5;T(x,'단계 사이 변화량 (한 단계당, 실측)',14,16,C.text,13,'left',700);
+  D.forEach(function(v,i){var X=L0+i*72,h=(B-40)*v/mx;RR(x,X,B-h,bw,h,5,i===0?C.info:C.lgfp);T(x,v.toFixed(2),X+bw/2,B-h-10,C.text,12,'center',700);T(x,L[i],X+bw/2,B+16,C.muted,11,'center')});
+  T(x,'앞: 윤곽이 크게 바뀜',L0,B+38,C.info,12,'left',700);T(x,'뒤: 조금씩 다듬기',L0+200,B+38,C.gfp,12,'left',700);stamp(x,'실측');
+  $$('#r3F figure,#r3T figure').forEach(function(f){f.onclick=function(){var k=f.dataset.k;$$('#r3F figure,#r3T figure').forEach(function(g){g.classList.toggle('on',g.dataset.k===k)})}})};
+
+MOD.real4=function(s){var N=[10,15,20,25],TM=[10.6,15.1,18.2,22.7],DF=[25.40,16.89,12.50,0],FACE=[18.62,11.29,8.81,0],sel=3;
+  function u(){$$('#r4F figure').forEach(function(f,i){f.classList.toggle('on',i===sel)});kp($('#r4K'),[[TM[sel]+'초','걸린 시간',sel===3?'':'g'],[DF[sel].toFixed(2),'25단계 그림과 차이',sel===3?'g':DF[sel]>20?'r':'a']]);draw()}
+  function draw(){var x=ctx2($('#r4C')),L0=60,R=400;T(x,'시간 (초)',14,16,C.text,13,'left',700);N.forEach(function(n,i){var Y=30+i*28,w=(R-L0)*TM[i]/25;RR(x,L0,Y,w,20,5,i===sel?C.info:C.linfo);T(x,n+'단계',L0-8,Y+10,i===sel?C.text:C.muted,12,'right',i===sel?700:400);T(x,TM[i]+'초',L0+w+6,Y+10,C.text,12,'left')});
+    T(x,'25단계 그림과 차이 (작을수록 같음)',14,160,C.text,13,'left',700);N.forEach(function(n,i){var Y=174+i*28,w=(R-L0)*DF[i]/28;RR(x,L0,Y,Math.max(3,w),20,5,i===sel?C.amber:'#f3d9b3');T(x,n+'단계',L0-8,Y+10,i===sel?C.text:C.muted,12,'right',i===sel?700:400);T(x,DF[i].toFixed(2),L0+Math.max(3,w)+6,Y+10,C.text,12,'left')});stamp(x,'실측')}
+  $$('#r4F figure').forEach(function(f,i){f.style.cursor='pointer';f.onclick=function(){sel=i;u()}});u()};
+
+MOD.real5=function(s){var G=__GPU__,m='pw',t=1,play=false;
+  var x=ctx2($('#r5A'));T(x,'한 단계 1.03초 안에서',14,18,C.text,14,'left',700);T(x,'그림 모델 6,920MB를 한 번 읽기',14,58,C.info,13,'left',700);T(x,'6,920MB ÷ 448GB/s ≈ 0.015초',14,78,C.muted,12);RR(x,14,88,Math.max(4,420*0.015/1.03),26,4,C.info);T(x,'0.015초',30,101,C.info,12,'left',700);
+  T(x,'계산 (행렬 곱셈 등)',14,148,C.amber,13,'left',700);RR(x,14,158,420,26,4,C.org);T(x,'1.03초',224,171,'#fff',13,'center',700);T(x,'→ 읽기의 약 70배 → 계산 병목',14,214,C.text,15,'left',700);T(x,'교재: 그림 생성은 계산이 막힌다',14,244,C.muted,12);T(x,'→ FP8 GEMM · 어텐션 커널 · Torch 컴파일',14,264,C.muted,12);stamp(x,'실측 + 계산');
+  var M={pw:[2,'전력 (W)',0,200,180,'상한 180W',C.eye],tp:[1,'온도 (°C)',40,90,null,'',C.amber],ck:[5,'SM 클럭 (MHz)',2600,2900,null,'',C.robo],vr:[3,'VRAM 사용 (MiB)',8000,16500,16384,'16GB',C.info]};
+  function draw(){var x2=ctx2($('#r5B')),q=M[m],L0=60,R=540,Tp=30,B=230,n=G.length,show=play?Math.max(1,Math.floor(n*t)):n,xs=function(i){return L0+(R-L0)*i/(n-1)},ys=function(v){return B-(B-Tp)*(v-q[2])/(q[3]-q[2])};
+    T(x2,q[1]+' · nvidia-smi 2초 간격 22번 (실측)',14,14,C.text,13,'left',700);x2.strokeStyle=C.rule;for(var g=0;g<=4;g++){var v=q[2]+(q[3]-q[2])*g/4;x2.beginPath();x2.moveTo(L0,ys(v));x2.lineTo(R,ys(v));x2.stroke();T(x2,String(Math.round(v)),L0-6,ys(v),C.muted,11,'right')}
+    if(q[4]){x2.strokeStyle=C.eye;x2.setLineDash([5,4]);x2.beginPath();x2.moveTo(L0,ys(q[4]));x2.lineTo(R,ys(q[4]));x2.stroke();x2.setLineDash([]);T(x2,q[5],R,ys(q[4])-8,C.eye,11,'right',700)}
+    x2.strokeStyle=q[6];x2.lineWidth=2.5;x2.beginPath();for(var i=0;i<show;i++){var Y=ys(G[i][q[0]]);i?x2.lineTo(xs(i),Y):x2.moveTo(xs(i),Y)}x2.stroke();x2.lineWidth=1;
+    var lst=G[show-1];T(x2,lst[0]+' · '+lst[q[0]]+(m==='pw'?'W':m==='tp'?'°C':m==='ck'?'MHz':'MiB')+' · 사용률 '+lst[4]+'%',L0,B+22,C.text,12,'left',700);stamp(x2,'실측')}
+  seg('[data-r5]','r5',function(v){m=v;draw()});$('#r5Play').onclick=function(){t=0;play=!REDUCE;draw()};TICK=function(dt){if(play){t+=dt/6;if(t>=1){t=1;play=false}draw()}};draw()};
+
+MOD.real6=function(s){var B=[['글 이해 모델',8916,C.info],['KVCacheModel (역할 확인 중)',8411,C.stain],['그림 모델',6920,C.gfp],['VAE',644,C.amber]],t=9,play=false,PH=[[0,1],[2],[3]];
+  function u(){var r=+$('#r6R').value;$('#r6RV').textContent=r+'장';var over=r>5;kp($('#r6K'),[['24.9GB','네 묶음 합계 (실행 기록)','a'],['16GB','작업대 (VRAM)',''],['15.4GB 안팎','실제 사용 (nvidia-smi)','i']]);
+    $('#r6T').innerHTML=over?'<b class="r">참고 그림 '+r+'장</b>: 실제로 6~7장 + 큰 원본에서 16GB를 넘어 <b>600초 시간 초과</b>가 났어요. 최대 5장, 긴 변 1024px로 줄여 해결 '+'<span class="chip real">실측</span>':'참고 그림을 붙일수록 글 이해 쪽 짐이 커져요. 2.1에서 1장 → 2장이면 장당 <b>14.4초 더</b> 걸렸어요 <span class="chip real">실측</span>';draw()}
+  function draw(){var x=ctx2($('#r6C')),ph=play?Math.min(2,Math.floor(t)):-1,sc=300/16384;T(x,'선반 (시스템 메모리)',20,18,C.muted,13,'left',700);T(x,'작업대 VRAM 16GB',420,18,C.text,13,'left',700);
+    RR(x,420,30,280,300*16384/16384,10,'#f7f9fb',C.text);
+    var yL=34,yR=326;B.forEach(function(b,i){var h=Math.max(18,b[1]*sc*0.5),onBench=ph>=0&&PH[ph].indexOf(i)>=0;if(!onBench){RR(x,20,yL,300,h,8,'#fff',b[2]);T(x,b[0]+' '+fmt(b[1])+'MB',30,yL+h/2,b[2],12,'left',700);yL+=h+8}});
+    if(ph>=0){PH[ph].forEach(function(i){var b=B[i],h=b[1]*sc;RR(x,426,yR-h,268,h-4,8,b[2]);T(x,b[0],560,yR-h/2-8,'#fff',12,'center',700);T(x,fmt(b[1])+'MB',560,yR-h/2+10,'#fff',12,'center');yR-=h})}
+    var used=ph>=0?PH[ph].reduce(function(a,i){return a+B[i][1]},0):0;T(x,ph>=0?['① 글 이해 단계','② 25단계 반복','③ 색 되살리기'][ph]+' · 올라온 짐 '+fmt(used)+'MB':'▶를 누르면 묶음이 차례로 작업대에 올라와요',20,312,ph>=0?C.text:C.muted,13,'left',700);
+    if(ph===0&&used>16384)T(x,'※ 둘 다 한꺼번에는 안 들어가 일부는 나눠 올림 (단순화한 그림)',20,328,C.eye,11);stamp(x,'실행 기록 · 단순화')}
+  $('#r6R').oninput=u;$('#r6Play').onclick=function(){t=0;play=!REDUCE;if(REDUCE)t=0;draw()};TICK=function(dt){if(play){t+=dt/1.6;if(t>=3){t=2.99;play=false}draw()}};u()};
+
+MOD.real7=function(s){var x=ctx2($('#r7C')),R=[['VAE (12분의 1로 접기)',1.91,176128,C.gfp],['4×4 평균 (16분의 1)',7.06,132096,C.org],['8×8 평균 (64분의 1)',9.81,33024,C.eye]];
+  T(x,'접었다 편 뒤 원본과의 차이 (점마다 평균, 0~255)',14,18,C.text,13,'left',700);R.forEach(function(q,i){var Y=44+i*62,w=400*q[1]/10.5;RR(x,150,Y,w,30,6,q[3]);T(x,q[0],142,Y+15,C.text,12,'right',700);T(x,q[1].toFixed(2),150+w+8,Y+15,C.text,13,'left',700);T(x,'남긴 숫자 '+fmt(q[2])+'개',150,Y+44,C.muted,11)});
+  T(x,'VAE는 숫자를 더 많이 남기면서도 차이가 훨씬 작아요 — 접는 법을 배운 덕분',14,250,C.text,12);T(x,'원본 그림 숫자 2,113,536개 → 176,128개',14,272,C.muted,12);stamp(x,'실측');
+  kp($('#r7K'),[['12분의 1','접은 크기','i'],['1.91','평균 차이','g'],['38.3dB','PSNR (클수록 같음)','']]);
+  $('#r7S').oninput=function(){$('#r7Top').style.width=(+this.value/100*280)+'px'}};
+
+MOD.real8=function(s){var v='race',t=1,play=false,CNT=[['같은 인물 여러 번',24],['몸이 잘려 떠 있음',9],['소품 · 기호 빠짐',7],['얼굴색 이상',2],['색 견본까지 베낌',2],['위 문제 없음',83]];
+  var NOTE={m1_1a:'쌍 1: 2511은 픽셀 계단 테두리, 2.1은 깨끗하지만 같은 인물이 두 번 나왔어요.',d1_1a:'쌍 2: 참고 설정 시트를 붙였더니 2.1이 시트처럼 두 번 그렸어요.',m2_1a:'쌍 3: 2.1은 선이 깨끗하지만 자세와 소품이 지시와 조금 달라졌어요.',m5_1a:'쌍 4: 둘 다 무난 — 이런 쌍은 사람 눈으로 골라야 해요.'};
+  function pair(k){$('#r8A').src='assets/real/p2511_'+k+'.webp';$('#r8B').src='assets/real/p21_'+k+'.webp';$('#r8T').textContent=NOTE[k]}
+  function draw(){var x=ctx2($('#r8C'));if(v==='race'){var L0=130,R=480,mx=50,p=play?t:1;T(x,'장당 시간 달리기 (실측 평균, 124장씩)',14,18,C.text,13,'left',700);
+      [['2511 · 4단계',47.5,C.amber],['2.1 · 25단계',45.2,C.info]].forEach(function(q,i){var Y=50+i*70,cur=Math.min(q[1],p*50),w=(R-L0)*cur/mx;RR(x,L0,Y,R-L0,34,8,'#f2f4f7');RR(x,L0,Y,w,34,8,q[2]);T(x,q[0],L0-8,Y+17,C.text,13,'right',700);T(x,cur.toFixed(1)+'초',L0+w+6>R-40?R-44:L0+w+6,Y+17,C.text,13,'left',700)});
+      T(x,'단계는 6배 넘게 많은데 시간은 비슷 — 한 단계의 무게가 달라요',14,212,C.text,13,'left',700);T(x,'(2511은 빠른 4단계 LoRA, 2.1은 압축 int8 모델)',14,234,C.muted,12);T(x,'124장 전체: 2511 98분 · 2.1 93분',14,262,C.muted,12)}
+    else{T(x,'2.1의 문제 유형 (124쌍을 눈으로 셈)',14,18,C.text,13,'left',700);CNT.forEach(function(q,i){var Y=36+i*40,w=300*q[1]/83;RR(x,170,Y,w,26,6,i===5?C.gfp:C.org);T(x,q[0],162,Y+13,C.text,12,'right',700);T(x,q[1]+'쌍',170+w+6,Y+13,C.text,12,'left',700)});T(x,'색 견본 2쌍은 "여러 번"에도 함께 셈',14,288,C.muted,11)}
+    stamp(x,'실측')}
+  seg('[data-r8]','r8',function(k){pair(k)});seg('[data-r8v]','r8v',function(k){v=k;draw()});$('#r8S').oninput=function(){$('#r8Top').style.width=(+this.value/100*300)+'px'};
+  $('#r8Play').onclick=function(){v='race';press($$('[data-r8v]'),$$('[data-r8v]')[0]);t=0;play=!REDUCE;draw()};TICK=function(dt){if(play){t+=dt/2.5;if(t>=1){t=1;play=false}draw()}};pair('m1_1a');draw()};
+
 /* 어느 라인? */
 MOD.place=function(s){var D=__LINES__,H=['원형','막히는 곳','눈금','먼저 돌릴 다이얼','배치','GPU 배치','엔진'],cur='vlm';
   function draw(){var x=ctx2($('#pC')),d=D[cur];T(x,d[0],20,24,C.gfp,20,'left',700);for(var i=1;i<8;i++){var Y=44+(i-1)*40;RR(x,20,Y,680,34,8,i%2?'#f4f6f9':'#fff',C.rule);T(x,H[i-1],34,Y+17,C.muted,13,'left',700);T(x,d[i],200,Y+17,C.text,15)}stamp(x,'교재 간추림')}
@@ -485,6 +641,7 @@ def build(root):
     keys = ['doc_board', 'doc_judge', 'asst_smile', 'fly_point', 'robo_coin', 'robo_happy', 'sia_explain', 'moa_report', 'moa_ok']
     Sp, A, _ = sprites(body, keys)
     js = JS.replace('__LINES__', json.dumps(LINES, ensure_ascii=False))
+    js = js.replace('__GPU__', open(os.path.join(root, SLUG, 'assets', 'real', 'gpu_log.json'), encoding='utf-8').read())
     J = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
     px = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'pxfix.html'), encoding='utf-8').read()
     html = ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'

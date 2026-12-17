@@ -17,7 +17,8 @@
 ## 쉬운 슬라이드 (`slides.html`)
 
 - 양식: 3주차 발표의 [`easy_guide.html`](https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/easy_guide.html#s1) — 1280×720 무대, ← → 넘기기, N 발표자 노트, T 목차, G 용어 모음, F 전체 화면, 아래쪽 용어 띠. 연구실 스킬 방침대로 흰 배경.
-- 20장: 표지 → 오늘 만드는 것 → 대시보드 A(모든 데이터는 숫자가 된다) · B(두 원형) · C(눈금이 바뀐다) → 지도 → 복습 → ① VLM ② 영상 이해 ③ 임베딩 ④ 두 줄 ⑤ ASR 실시간 ⑥ ASR 긴 녹음 ⑦ TTS ⑧ 이어 달리기 ⑨ 그림 생성 ⑩ 영상 생성 → 어느 라인? → 한 장 정리 → 출처.
+- 29장: 표지 → 오늘 만드는 것 → 대시보드 A(모든 데이터는 숫자가 된다) · B(두 원형) · C(눈금이 바뀐다) → 지도 → 복습 → ① VLM ② 영상 이해 ③ 임베딩 ④ 두 줄 ⑤ ASR 실시간 ⑥ ASR 긴 녹음 ⑦ TTS ⑧ 이어 달리기 ⑨ 그림 생성 → **⑨-1~⑨-9 실제 그림 생성 사례** → ⑩ 영상 생성 → 어느 라인? → 한 장 정리 → 출처.
+- ⑨-1~⑨-9는 회원님 서버(RTX 5060 Ti 16GB · Qwen-Image-2.1)에서 실제로 잰 기록과 실제 그림으로 교재 6.5절을 확인합니다: 한 장 43초 타임라인, 잡음 → 그림 25단계 멈춤 보기, 단계 수와 품질, nvidia-smi 22번 기록(계산 병목 · 전력 180W 상한), 16GB 작업대와 묶음 번갈아 올리기, VAE 접기 · 펴기, 2511 vs 2.1 124쌍 비교. 그림과 기록은 `assets/real/`(WebP 38장 · `gpu_log.json`), 칩은 `실측`.
 - 모든 계기판은 직접 움직이는 애니메이션 · 대시보드(▶ 단추 · 슬라이더 · 낱말 누르기). 모션 감소 설정에서는 애니메이션 없이 결과만.
 - 관련 내용은 ahnboat.xyz 연구실 콘텐츠를 활용했고, 슬라이드마다 아래 "출처" 줄과 오른쪽 위 "더 보기" 단추, 마지막 출처 장에 주소를 적었습니다.
 
@@ -42,6 +43,15 @@
 | 인퍼런스 스터디 북 5장 후반 · 튜닝 공방 ② (캐싱 · 병렬 · 분리) | https://adminmrobo.github.io/inference_engineering_study/week_07_textbook_ch05_02/ | ① VLM · ⑩ 영상 생성 |
 | 인퍼런스 스터디 북 5장 논문 · 같은 앞부분은 한 번만 (SGLang) | https://adminmrobo.github.io/inference_engineering_study/week_07_article_01/ | ① VLM |
 | 인퍼런스 스터디 북 부록 A · CPU와 GPU는 실제로 어떻게 일할까 | https://adminmrobo.github.io/inference_engineering_study/appendix/a01_cpu_gpu_process/ | 복습 |
+| 생성형 AI 시리즈 03 · 그림 한 장이 GPU를 지나가는 1분 (목차) | https://adminmrobo.github.io/ai_series_03/ | ⑨-1 ~ ⑨-7 |
+| 생성형 AI 시리즈 03 · 7-3 잡음에서 그림으로 | https://adminmrobo.github.io/ai_series_03/7-3_noise_to_image.html | ⑨-2 · ⑨-3 · ⑨-4 |
+| 생성형 AI 시리즈 03 · 7-4 한 단계 동안 GPU 안에서 | https://adminmrobo.github.io/ai_series_03/7-4_one_step_gpu.html | ⑨-1 · ⑨-5 |
+| 생성형 AI 시리즈 03 · 7-5 16GB에 다 안 들어갈 때 | https://adminmrobo.github.io/ai_series_03/7-5_fit_16gb.html | ⑨-6 |
+| 생성형 AI 시리즈 03 · 7-2 작게 그리고 나중에 키우기 (VAE) | https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html | ⑨-7 |
+| 생성형 AI 시리즈 03 · 그림 한 장 계기판 (실측 43초 재생) | https://adminmrobo.github.io/ai_series_03/dashboard.html | ⑨-1 · ⑨-5 |
+| 드로잉 연구실 · 로컬 그림편 1부 · 로컬로 그리기 | https://adminmrobo.github.io/drawing_lab_local_qwen21/01_local.html | ⑨-1 · ⑨-6 |
+| 드로잉 연구실 · 로컬 그림편 2부 · 2511과 2.1 나란히 보기 | https://adminmrobo.github.io/drawing_lab_local_qwen21/02_compare.html | ⑨-8 |
+| 드로잉 연구실 · 로컬 그림편 (목차) | https://adminmrobo.github.io/drawing_lab_local_qwen21/ | ⑨-8 |
 | 인퍼런스 스터디 북 8주차 교재편 · 다품종 라인 (연구실 해설) | https://adminmrobo.github.io/inference_engineering_study/week_08_textbook_ch06/ | 전체 |
 
 ## 정확성 표시
@@ -69,7 +79,8 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 해설 페이지 |
-| `slides.html` | 초보자용 발표 슬라이드 (움직이는 계기판 20장) |
+| `assets/real/` | 실제 그림 생성 사례 그림(WebP 38장)과 GPU 기록 — 생성형 AI 시리즈 03 · 드로잉 연구실 로컬 그림편에서 가져옴 |
+| `slides.html` | 초보자용 발표 슬라이드 (움직이는 계기판 29장, 실제 그림 생성 사례 9장 포함) |
 | `thumb.jpg` | 목록 카드 썸네일 (1200×630, 8F 다품종 라인 3D 층) |
 | `COVER_ch06.md` | 글 표지 그림 지시문 (고해상도 16비트 RPG 픽셀아트) |
 | `IMG_ch06.md` | 이미지 제작 명세서 |
