@@ -151,7 +151,7 @@ CSS = '''.wk{margin:20px 0 28px}.wkh{display:flex;gap:12px;align-items:center;ma
 code{font-size:.92em;background:var(--panel2);border-radius:5px;padding:0 5px}'''
 
 spec = {'meta': META, 'kg': KG, 'refs': REFS, 'body': body, 'css': CSS, 'js': JS,
-        'nav': nav([('factory', '공장'), ('map', '10주 지도'), ('weeks', '주차별 목차'), ('special', '부록'), ('book', '책 지도'), ('how', '읽는 법'), ('kg', '지식 색인'), ('export', '꾸러미')], home='#top', home_label='인퍼런스 스터디 북'),
+        'nav': nav([('factory', '공장'), ('map', '10주 지도'), ('weeks', '주차별 목차'), ('talks', '발표장'), ('special', '부록'), ('book', '책 지도'), ('how', '읽는 법'), ('kg', '지식 색인'), ('export', '꾸러미')], home='#top', home_label='인퍼런스 스터디 북'),
         'gl': {'추론': ['추론 (inference)', '개념', '이미 학습을 마친 모델에 입력을 넣어 결과를 얻는 일. 학습(training)과 구분한다.'],
                '지연시간': ['지연시간 (latency)', '지표', '요청 하나가 답을 받기까지 걸리는 시간.'],
                '처리량': ['처리량 (throughput)', '지표', '일정 시간 동안 처리하는 요청·토큰의 양.'],

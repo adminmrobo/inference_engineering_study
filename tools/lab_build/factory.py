@@ -232,6 +232,40 @@ def _scripts(cfg):
             '<script type="application/json" id="gf-data">%s</script><script type="module">%s</script>') % (THREE_VER, THREE_VER, J, _asset('factory3d.js'))
 
 
+# 별관 · 발표장 — 안상선이 실제 스터디 날 발표한 슬라이드 (해설 페이지와 따로 묶음). 새 발표는 여기에 한 줄 추가.
+TALK3 = 'https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/'
+TALKS = [
+    {'week': 3, 'kind': '교재', 'range': '2장 2.3–2.5', 'col': '#5ee39c',
+     'title': '병목을 찾아라 — AI 공장은 어디서 막히는가',
+     'desc': '속도 · 품질 · 비용의 균형으로 본 병목 찾기. 본편 46장 + 부록 17장, 2.1–2.2 복습 포함.',
+     'links': [('슬라이드 열기', TALK3), ('“캐릭터 춤춰” GPU 시뮬레이터', TALK3 + 'gpu_dance_simulator.html')],
+     'read': 'week_03_textbook_ch02_p3_to_end/'},
+    {'week': 8, 'kind': '교재', 'range': '6장 입출력 유형', 'col': '#ff86b8',
+     'title': '다품종 라인 · 쉬운 슬라이드',
+     'desc': '그림 읽기(VLM) · 임베딩 · 음성 인식 · 음성 합성 · 그림 · 영상 생성을 움직이는 계기판으로.',
+     'links': [('슬라이드 열기', 'week_08_textbook_ch06/slides.html')],
+     'read': 'week_08_textbook_ch06/'},
+    {'week': 9, 'kind': '논문', 'range': 'AgentDojo (NeurIPS 2024)', 'col': '#ef5b5b',
+     'title': 'AgentDojo · 쉬운 슬라이드 — 남이 쓴 글은 명령이 아니다',
+     'desc': '도구를 쓰는 AI가 남이 쓴 글 속 숨은 명령에 속는지, 세 점수와 방어 넷을 계기판으로.',
+     'links': [('슬라이드 열기', 'week_09_article_01/slide/')],
+     'read': 'week_09_article_01/'},
+]
+
+
+def talks_hall():
+    """건물 바로 옆 별관 — 실제 발표 슬라이드만 모은 곳."""
+    cards = ''.join(
+        '<article class="gf-talk" style="--c:%s"><p class="gf-talk-tag"><b>%d주차</b> %s · %s</p><h4>%s</h4><p>%s</p>'
+        '<div class="gf-talk-go">%s<a class="sub" href="%s">해설 페이지 ↗</a></div></article>'
+        % (t['col'], t['week'], t['kind'], t['range'], t['title'], t['desc'],
+           ''.join('<a class="%s" href="%s">%s</a>' % ('main' if k == 0 else 'sub', u, lb) for k, (lb, u) in enumerate(t['links'])), t['read'])
+        for t in TALKS)
+    return ('<div class="gf-hallw"><div class="gf-hall" id="talks" aria-label="별관 · 발표장"><div class="gf-hall-head"><p class="gf-eye">ANNEX · 별관 발표장</p>'
+            '<h3>실제 스터디 발표 자료</h3><p>공장 옆 별관입니다. 읽는 해설 페이지와 따로, <b>안상선이 스터디 날 화면에 띄워 직접 발표한 슬라이드</b>만 발표 순서대로 모았습니다. '
+            '슬라이드는 ← → 로 넘깁니다.</p></div><div class="gf-hall-row">%s</div></div>' % cards)
+
+
 def index_section(root):
     """목차 첫 화면 — 건물 전체."""
     W = world(root)
@@ -244,13 +278,14 @@ def index_section(root):
             '아래층부터 올라가면 주문 접수 → 모델 조립 → 병목 진단 → GPU 기계실 → … → 출하장 순서로 책을 다 읽게 됩니다.</p></div>'
             '<div class="gf-grid"><div class="gf-stage"><div class="gf-cv" id="gf-cv" role="img" aria-label="인퍼런스 공장 3D 건물. 층을 누르면 그 층의 공정이 열립니다."></div><div class="gf-labels" id="gf-labels" aria-hidden="true"></div>'
             '<div class="gf-err" id="gf-err">3D 건물을 불러오지 못했습니다 (three.js 연결이나 WebGL 지원 확인). 오른쪽 층 목록으로 그대로 둘러볼 수 있어요.</div>'
-            '<div class="gf-tools"><button type="button" class="gf-bt" id="gf-all">건물 전체</button><span class="gf-hint" id="gf-hint">끌어서 돌리기 · 휠로 확대 · 층을 누르면 열림</span></div></div>'
+            '<div class="gf-tools"><button type="button" class="gf-bt" id="gf-all">건물 전체</button><a class="gf-bt gf-bt-hall" href="#talks">별관 · 발표장 →</a><span class="gf-hint" id="gf-hint">끌어서 돌리기 · 휠로 확대 · 층을 누르면 열림</span></div></div>'
             '<aside class="gf-side"><div class="gf-guide"><img alt="" aria-hidden="true" src="%s"><div><b>인턴 시아 · 층 안내</b><p id="gf-say">어서 오세요. 엘리베이터 버튼으로 층을 고르면 그 층에서 일어나는 공정과 해설을 안내해 드려요. 불이 켜진 층은 지금 읽을 수 있는 층이고, 회색 층은 공사 중이에요.</p></div></div>'
+            '<a class="gf-hall-link" href="#talks"><b>별관 · 발표장</b><span>실제 스터디에서 발표한 슬라이드 %d편</span><i>→</i></a>'
             '<div class="gf-lift" id="gf-lift" role="group" aria-label="층 고르기 (엘리베이터)"></div><div class="gf-info" id="gf-info" aria-live="polite"></div>'
             '<div class="gf-legend"><span><i style="background:#5ee39c"></i>연구실판 완성</span><span><i style="background:#82b8ff"></i>원본 그대로</span><span><i style="background:#f1b646"></i>다시 만드는 중</span><span><i style="background:#4a4e6a"></i>공사 중(준비 중)</span></div>'
-            '</aside></div>%s'
+            '</aside></div>%s%s'
             '<p class="gf-note">설명용 가상 공장입니다. 층과 기계는 책의 장·절과 해설 단계를 공정에 빗댄 것이며 실제 설비 배치가 아닙니다.</p>'
-            '</section>' % (img, control_box())) + _scripts(cfg)
+            '</section>' % (img, len(TALKS), talks_hall(), control_box())) + _scripts(cfg)
 
 
 def floor_block(root, folder):

@@ -88,3 +88,19 @@ a.gf-pg:hover{border-color:var(--gf-g)}
 .gf-ctl .dials li .k{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gf-a);margin-left:6px}
 .gf-ctl .dials li .w{display:block;margin-top:3px}
 .gf-ctl .note{margin:8px 0 0;font-size:12.5px;color:var(--gf-m)}
+
+/* 별관 · 발표장 */
+.gf-bt-hall{border-color:var(--gf-a);color:#ffd892}
+.gf-hall-link{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;text-decoration:none;color:var(--gf-t);border:1px solid var(--gf-a);background:rgba(241,182,70,.10);border-radius:11px;padding:8px 11px;margin-bottom:10px}
+.gf-hall-link b{font-size:14px;color:#a35c00}.gf-hall-link span{grid-column:1;font-size:12.5px;color:var(--gf-m)}.gf-hall-link i{grid-row:1/3;grid-column:2;font-style:normal;font-size:18px;color:#a35c00}
+.gf-hall-link:hover{background:rgba(241,182,70,.18)}
+.gf-hallw{max-width:1180px;margin:16px auto 0;padding:0 20px}
+.gf-hall{background:var(--gf-p);border:1px solid var(--gf-r);border-top:4px solid var(--gf-a);border-radius:16px;padding:16px;scroll-margin-top:70px}
+.gf-hall-head h3{margin:2px 0 4px;font-size:20px;color:var(--gf-t)}.gf-hall-head p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--gf-m)}.gf-hall-head p b{color:var(--gf-t)}
+.gf-hall-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gf-talk{background:var(--gf-p2);border:1px solid var(--gf-r);border-left:4px solid var(--c);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column}
+.gf-talk-tag{margin:0;font-size:12.5px;color:var(--gf-m)}.gf-talk-tag b{color:color-mix(in srgb,var(--c) 55%,#000);margin-right:4px}
+.gf-talk h4{margin:6px 0 4px;font-size:16px;line-height:1.35;color:var(--gf-t)}.gf-talk p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--gf-m)}
+.gf-talk-go{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.gf-talk-go a{font-size:13px;text-decoration:none;border-radius:8px;padding:5px 10px;border:1px solid var(--gf-r);color:var(--gf-t)}
+.gf-talk-go a.main{background:var(--c);border-color:var(--c);color:#10121c;font-weight:700}.gf-talk-go a.sub:hover{border-color:var(--c)}
