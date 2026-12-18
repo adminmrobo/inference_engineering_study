@@ -88,14 +88,21 @@ def S(sid, title, sec, note, body, mod='', terms='', cls=''):
         (' ' + cls) if cls else '', (' id="%s"' % sid) if sid else '', title, sec, (' data-mod="%s"' % mod) if mod else '', (' data-terms="%s"' % terms) if terms else '', note.replace('"', '&quot;'), body))
 
 # 0 표지
-S('s0', '표지', '', '오늘 약 45분: 도입 5장 → 복습 1장 → ①~⑩ 품종별 계기판(품종마다 -2 · -3 세부 장 포함) → 어느 라인인가 → 한 장 정리 → 출처. ← → 넘기기, N 노트, T 목차, G 용어, F 전체 화면.', '''
-<div class="kicker">인퍼런스러닝 · 8주차 <span class="sec">『Inference Engineering』 6장 Modalities · 6.1–6.6</span></div>
-<div class="row" style="align-items:center">
- <div class="col w2"><h1>다품종 라인</h1><p class="lead">그림 · 숫자 좌표 · 소리 · 영상 — 글 공장 요령은 어디까지 통할까?</p>
-  <p class="small muted" style="margin-top:22px">글 · 안상선 ((주)M-Robo 대표) · 처음 오신 분을 위한 쉬운 슬라이드<br>원전 Philip Kiely, 『Inference Engineering』(Baseten Books, 2026)</p>
-  <p class="tiny" style="margin-top:14px">← → 넘기기 · N 발표자 노트 · T 목차 · G 용어 모음 · F 전체 화면 · 그림을 누르고 끌어 보세요</p></div>
- <div class="col" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">''' + say('doc', 'board', '<b>박사</b><br><span class="tiny">품종마다 질문 하나, 한 줄 정리</span>') + say('asst', 'smile', '<b>조수 하루</b><br><span class="tiny">교재 용어를 쉬운 말로</span>')
- + say('fly', 'point', '<b>초파리 연구원</b><br><span class="tiny">"글 공장 요령이면 되지?"</span>', True) + say('robo', 'coin', '<b>주판봇</b><br><span class="tiny">속도 · 비용 숫자 담당</span>') + say('sia', 'explain', '<b>인턴 시아</b><br><span class="tiny">순서 안내</span>') + say('moa', 'report', '<b>인턴 모아</b><br><span class="tiny">기록장 · 용어 카드</span>') + '''</div></div>''' + src('home', 'ch06'))
+S('s0', '표지', '', '오늘 약 50분: 오프닝(학습 목표 · 지도) → PART 1 다품종 라인 입문 → PART 2 읽고 찾는 AI → PART 3 듣고 말하는 AI → PART 4 그리는 AI(실제 서버 사례 포함) → 마무리(어느 라인 · 한 장 정리 · 3줄 요약). ← → 넘기기, N 노트, T 목차, G 용어, F 전체 화면.', """
+<div class="cover"><div class="cv-l"><div class="cv-k">인퍼런스러닝 × 8주차</div><h1>다품종 라인</h1>
+<p class="cv-sub">그림 · 숫자 좌표 · 소리 · 영상 — 글 공장 요령은 어디까지 통할까</p><p class="cv-tags">VLM · 임베딩 · 음성 인식 · 음성 합성 · 그림 생성 · 영상 생성 · 실제 서버 사례</p>
+<div class="cv-rule"></div><p class="cv-parts">PART 1 다품종 라인 입문 · PART 2 읽고 찾는 AI · PART 3 듣고 말하는 AI · PART 4 그리는 AI</p>
+<p class="cv-by">글 · 안상선 ((주)M-Robo 대표) · 처음 오신 분을 위한 쉬운 슬라이드<br>원전 Philip Kiely, 『Inference Engineering』 6장 Modalities (Baseten Books, 2026)</p></div>
+<div class="cv-r"><div class="cv-img"><img src="thumb.jpg" alt="다품종 라인 표지 그림" width="420"></div><div class="cv-cast">""" + ''.join('<span><img data-who="%s" data-mood="%s" alt="">%s</span>' % (w, m, n) for w, m, n in [('doc', 'board', '박사'), ('asst', 'smile', '하루'), ('fly', 'point', '초파리'), ('robo', 'coin', '주판봇'), ('sia', 'explain', '시아'), ('moa', 'report', '모아')]) + """</div></div></div>""" + src('home', 'ch06'))
+
+# 오프닝 · 학습 목표와 여정
+S('sGoal', '오늘의 학습 목표와 여정', '오프닝', '이 수업이 끝나면 할 수 있는 것 세 가지. ① 원형 두 가지로 품종을 나누고 ② 품종마다 먼저 돌릴 다이얼을 고르고 ③ 실제 서버 기록으로 교재의 원리를 확인한다. 오른쪽은 오늘의 여정: 네 파트, 각 파트는 계기판 → 세부 장 → 실제 사례 순서.', """
+<div class="kicker">오프닝 <span class="sec">학습 목표</span></div><h2>오늘의 학습 목표와 여정</h2>
+<div class="row"><div class="col w2"><p class="lab">이 수업이 끝나면 할 수 있는 것 세 가지</p>
+<div class="goal"><b>1</b><div><h4>그림 · 소리 · 영상 AI가 글 AI(LLM)와 무엇이 같고 다른지 자기 말로 설명한다</h4><p>원형 두 가지(토큰 이어 쓰기 · 판 여러 번 닦기) · 눈금 · 막히는 곳을 비교한다</p></div></div>
+<div class="goal"><b>2</b><div><h4>품종마다 먼저 돌릴 다이얼을 고른다</h4><p>다운샘플링 · 두 줄 · 스트리밍 · 가이던스 끄기 · 컨텍스트 병렬 — 막힌 곳에 맞춰</p></div></div>
+<div class="goal"><b>3</b><div><h4>실제 서버 기록으로 교재의 원리를 확인한다</h4><p>RTX 5060 Ti에서 그림 한 장 43초 — 단계 · 전력 · 메모리 숫자를 읽는다</p></div></div></div>
+<div class="col" style="flex:.62"><div class="journey"><p class="lab o">오늘의 여정</p><div><b>PART 1</b><span>다품종 라인 입문</span></div><div><b>PART 2</b><span>읽고 찾는 AI · VLM · 임베딩</span></div><div><b>PART 3</b><span>듣고 말하는 AI · ASR · TTS</span></div><div><b>PART 4</b><span>그리는 AI · 그림 · 영상</span></div><p class="tiny" style="border-top:1px solid var(--rule);padding-top:8px;margin-top:6px">계기판 → 세부 장 → 실제 사례 → 정리</p></div></div></div>""" + src('ch06'))
 
 # 1 오늘 만드는 것
 S('sIntro', '오늘 우리가 직접 만드는 것', '도입', '이번 주는 글만이 아니라 그림을 읽고, 말을 받아 적고, 목소리를 만들고, 그림 · 영상을 그리는 AI를 직접 돌려 보는 주간. 카드를 눌러 각 품종이 무엇을 받고 무엇을 내는지 보여 주세요. 핵심: 같은 GPU 위에서 돌지만 일하는 방식이 다르다.', '''
@@ -416,6 +423,28 @@ S_after('s10b', 's10c', '⑩-3 컨텍스트 병렬 — 무게는 복사, 영상 
 <div class="ctrl"><button class="bt" data-cp="tp" aria-pressed="false">텐서 병렬 (무게 나누기)</button><button class="bt" data-cp="cp" aria-pressed="true">컨텍스트 병렬 (덩어리 나누기)</button><button class="bt primary" id="cpP">▶ 링 돌리기</button></div></div>
 <div class="col"><div class="kpis" style="--n:1" id="cpK"></div>''' + say('fly', 'point', '무게를 8번이나 복사하면 메모리 낭비 아냐?', True) + say('doc', 'judge', '메모리는 좀 쓰지만 B200이면 감당돼요. 대신 GPU 사이로 <b>무게 조각을 주고받을 일이 없어요</b> ' + BOOK) + '</div></div>' + src('w07', 'motion', 'ch06'), 'cp', 'cp,ring,tp,head')
 
+
+# ===== 레퍼런스 형식: 파트 표지 · 3줄 요약 · 순서 =====
+def divider(after, sid, num, title, sub, items, note):
+    S_after(after, sid, 'PART %d · %s' % (num, title), 'PART %d' % num, note, '<div class="dv"><div class="dv-l"><div class="dv-k">PART %d · 섹션</div><div class="bignum">%02d</div><h2 class="dv-t">%s</h2><p class="dv-s">%s</p></div><div class="dv-r"><p class="lab o">이 섹션에서 다룰 것</p><ul>%s</ul></div></div>' % (num, num, title, sub, ''.join('<li>%s</li>' % i for i in items)), cls='divider')
+
+def move_after(sid, after):
+    i = [k for k, x in enumerate(SLIDES) if ('id="%s"' % sid) in x[:200]][0]; x = SLIDES.pop(i)
+    j = [k for k, y in enumerate(SLIDES) if ('id="%s"' % after) in y[:200]][0]; SLIDES.insert(j + 1, x)
+
+S('sClose', '오늘의 3줄 요약', '마무리', '세 줄로 닫는다. ① 원형은 둘 ② 눈금과 병목은 품종마다 ③ 막힌 곳에 맞는 다이얼부터. 메시지와 판단 질문을 읽고, 청중이 자기 일 하나를 골라 적어 보게 하세요.', """
+<div class="kicker">마무리 <span class="sec">6장 전체</span></div><h2>오늘의 3줄 요약</h2>
+<div class="three"><div><p class="lab">① 원형은 둘</p><h4>토큰을 이어 쓰거나,<br>판 전체를 여러 번 닦거나</h4></div><div class="o"><p class="lab o">② 눈금과 병목은 품종마다</p><h4>TTFT · 200ms 왕복 · RTF ·<br>한 장 시간 — 막히는 곳도 다르다</h4></div><div><p class="lab">③ 다이얼은 막힌 곳에 맞춰</p><h4>통로면 메모리를 덜, 계산이면<br>계산을 덜 — 배치 1까지</h4></div></div>
+<div class="msg"><p class="lab">메시지</p><p class="big">같은 GPU라도 품종이 다르면 다이얼도 다르다 — 오늘 본 계기판이 그 지도다</p></div>
+<div class="judge"><p class="lab">판단 질문</p><p>내가 만들 AI 하나를 골라 — 재야 할 눈금 하나와 먼저 돌릴 다이얼 하나를 적는다면 무엇일까?</p></div>""" + src('ch06'))
+move_after('sClose', 'sSum')
+move_after('sMap', 'sGoal')
+divider('sMap', 'sP1', 1, '다품종 라인 입문', '글 공장의 요령은 어디까지 통할까 — 원형 · 눈금 · 품종 표부터', ['오늘 직접 돌려 볼 AI 네 가지', '모든 데이터는 숫자 조각이 된다', '두 원형 · 품종마다 다른 눈금', '모달리티 표 · 복습'], 'PART 1: 같은 GPU 위의 다른 품종을 한 장의 지도로. 원형 두 가지와 눈금을 먼저 잡고 들어갑니다.')
+divider('sRev', 'sP2', 2, '읽고 찾는 AI', '사진과 영상을 읽고, 뜻을 좌표로 바꿔 찾는다 — VLM · 영상 이해 · 임베딩', ['그림 한 장 = 토큰 약 1,000개', '처방 다섯 가지와 다운샘플링', '옴니 모델 vs 전문 모델 줄', '임베딩 두 가족 · 두 줄 · 서빙'], 'PART 2: 교재 6.1–6.2. 입력이 길어지는 품종과, 처리량과 지연이 갈리는 품종.')
+divider('s4b', 'sP3', 3, '듣고 말하는 AI', '말을 받아 적고, 글을 목소리로 — ASR · TTS · 이어 달리기', ['Whisper 속 · 실시간 200ms', '긴 녹음 1시간을 4초에 · 환각 · 화자 분리', '목소리는 실시간이면 충분', '이어 달리기 vs 목소리 대 목소리'], 'PART 3: 교재 6.3–6.4. 눈금이 시간(200ms · RTF · TTFB)으로 바뀌는 품종.')
+divider('s8', 'sP4', 4, '그리는 AI', '판 전체를 여러 번 닦는다 — 그림 · 영상 생성과 실제 서버 사례', ['그림 공장 · 커널 고르기 · 가이던스 끄기', '실제 사례 ⑨-1~⑨-9 (RTX 5060 Ti)', '영상: 어텐션 70~80% · 8비트 골라 쓰기', '컨텍스트 병렬 · 배치 1'], 'PART 4: 교재 6.5–6.6. 통로가 아니라 계산이 막히는 품종. 중간에 회원님 서버의 실제 기록이 들어갑니다.')
+divider('s10c', 'sP5', 5, '마무리', '내 일은 어느 라인인가 — 한 장 정리와 3줄 요약', ['내 작업은 어느 라인?', '품종마다 눈금 · 병목 · 다이얼', '오늘의 3줄 요약 · 판단 질문', '출처'], '마무리: 고르고, 정리하고, 질문 하나를 들고 나갑니다.')
+
 CSS = r'''
 :root{--bg:#EEF1F5;--stage:#FFFFFF;--panel:#F4F6F9;--panel2:#E7EBF1;--rule:#D5DAE2;--text:#1F2533;--muted:#5B6474;--stain:#A23FB0;--gfp:#178A50;--eye:#D33F2A;--amber:#B86E0A;--info:#2F6FEB;
  --c-doc:#7B4FD6;--c-asst:#D24A86;--c-fly:#C93A3A;--c-robo:#1C8C99;--c-sia:#5a5a6e;--c-moa:#93651a;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color-scheme:light}
@@ -471,6 +500,49 @@ img.flip{transform:scaleX(-1)}
 .mtab tr.dim{opacity:.32}.mtab tr.hl td{background:rgba(23,138,80,.08)}.mtab td,.mtab th{padding:4px 10px}
 #hT tr.bad td{background:#fdecea}#hT tr.fixd td{background:#e7f5ec}#hT .tb td{padding:4px 8px}
 .bt:disabled{opacity:.4;cursor:default}
+
+/* ===== 레퍼런스 형식 (흰 바탕 · 남색 · 주황 · 명조 제목) ===== */
+:root{--bg:#ECEDEF;--stage:#FFFFFF;--panel:#F9F7F2;--panel2:#EEEBE5;--rule:#E5E1D8;--text:#1F2937;--muted:#5F6673;--navy:#1E3A8A;--org2:#C2501C;--amber:#C2501C;--info:#1E3A8A;--serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif}
+body{font-family:var(--font)}
+.slide{padding:34px 64px 70px}
+.kicker{font-size:12.5px;letter-spacing:.18em;color:var(--navy);font-weight:700;gap:8px}.kicker .sec{letter-spacing:.04em;color:var(--muted);font-weight:500}.kicker .pn{color:var(--navy)}
+h1,h2,.bignum,.dv-t{font-family:var(--serif);font-weight:900;color:#141B2D}
+h2{font-size:33px;margin:.18em 0 .55em;padding-bottom:12px;position:relative}h2::after{content:"";position:absolute;left:0;bottom:0;width:58%;height:2px;background:var(--navy)}
+.card{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--navy);border-radius:2px}
+.card h4{color:var(--navy)}
+.fig{background:#fff;border:1px solid var(--rule);border-radius:3px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:2px}
+.tb th{background:var(--navy);color:#fff;font-weight:700}.tb td{border-bottom:1px solid var(--rule)}.tb tr:nth-child(odd) td{background:#FBFAF7}
+.bt{border-radius:3px;border-color:#D8D4CA}.bt[aria-pressed="true"]{background:rgba(30,58,138,.08);border-color:var(--navy);color:var(--navy)}.bt.primary{background:var(--navy);border-color:var(--navy)}
+input[type=range]{accent-color:var(--navy)}
+.chip{border-radius:3px}.chip.book{border-color:rgba(194,80,28,.55);color:var(--org2)}
+.side{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--navy);border-radius:2px}.side.fac{border-top-color:var(--org2)}.side.fac h4{color:var(--org2)}.side.inf h4{color:var(--navy)}
+.agenda a{border-radius:2px;background:var(--panel)}.agenda a b{color:var(--navy)}.agenda a:hover{border-color:var(--navy)}
+.applink{color:var(--navy);background:#fff;border-color:rgba(30,58,138,.35);border-radius:3px}
+.say div{background:var(--panel);border-radius:2px 10px 10px 10px;font-size:15.5px}.say img{border-radius:6px}
+.strip figure.on img{outline-color:var(--navy)}.strip figure.on figcaption{color:var(--navy)}
+#bar{background:var(--navy)}
+.lab{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 8px}.lab.o{color:var(--org2);letter-spacing:.06em}
+/* 표지 */
+.cover{display:flex;gap:40px;align-items:center;flex:1}.cv-l{flex:1.35}.cv-r{flex:1;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cv-k{font-size:13px;letter-spacing:.2em;color:var(--navy);font-weight:700;padding-top:14px;border-top:3px solid var(--navy);display:inline-block}
+.cover h1{font-size:74px;margin:.28em 0 .2em;line-height:1.1}.cv-sub{font-size:21px;font-weight:700;margin:.2em 0}.cv-tags{font-size:15px;color:var(--muted);margin:.2em 0}
+.cv-rule{height:1px;background:var(--rule);margin:22px 0 14px}.cv-parts{font-size:14px;color:var(--muted);margin:0}.cv-by{font-size:13.5px;color:var(--muted);margin-top:16px}
+.cv-img{background:var(--panel);border:1px solid var(--rule);padding:12px}.cv-img img{display:block;width:420px;height:auto}
+.cv-cast{display:flex;gap:10px}.cv-cast span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted)}.cv-cast img{width:46px;height:46px;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+/* 학습 목표 */
+.goal{display:flex;gap:14px;background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin-bottom:10px}.goal>b{flex:none;width:30px;height:30px;background:var(--navy);color:#fff;font-family:var(--serif);font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.goal h4{margin:0 0 4px;font-size:17px}.goal p{margin:0;font-size:14px;color:var(--muted)}
+.journey{border:1px solid var(--rule);padding:16px 18px}.journey>div{margin:10px 0}.journey>div b{display:block;font-size:14px}.journey>div span{font-size:13.5px;color:var(--muted)}
+/* 파트 표지 */
+.slide.divider .foot,.slide.divider .src{display:none}
+.dv{display:flex;gap:40px;flex:1;align-items:stretch}.dv-l{flex:1.6;display:flex;flex-direction:column;justify-content:center}.dv-k{font-size:13px;letter-spacing:.2em;color:var(--navy);font-weight:700;padding-top:14px;border-top:3px solid var(--navy);align-self:flex-start}
+.bignum{font-size:168px;line-height:1;color:var(--navy);margin:40px 0 30px}.dv-t{font-size:40px;margin:0 0 10px;padding:0}.dv-t::after{display:none}.dv-s{font-size:17px;color:var(--muted);margin:0}
+.dv-r{flex:.75;background:var(--panel);border:1px solid var(--rule);padding:22px 20px;margin:24px 0}.dv-r ul{margin:10px 0 0;padding-left:0;list-style:none}.dv-r li{font-size:15px;margin:9px 0}.dv-r li::before{content:"· ";color:var(--muted)}
+/* 3줄 요약 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.three>div{border:1px solid var(--rule);border-top:3px solid var(--navy);padding:14px 16px;min-height:120px}.three>div.o{border-top-color:var(--org2)}.three h4{font-family:var(--serif);font-size:19px;margin:6px 0 0;line-height:1.45}
+.msg{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--org2);padding:14px 18px;margin-top:18px}.msg .big{font-size:20px;font-weight:700;color:var(--navy);margin:0}
+.judge{border:1px solid var(--rule);padding:12px 18px;margin-top:12px}.judge p:last-child{margin:0;font-size:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 '''
 
@@ -481,7 +553,7 @@ function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
 function fmt(x,n){return Number(x).toLocaleString('ko-KR',{minimumFractionDigits:n||0,maximumFractionDigits:n||0})}
 var FONT='"IBM Plex Sans KR",system-ui,sans-serif',SCALE=1;
-var C={bg:'#FAFBFC',panel:'#F4F6F9',rule:'#D5DAE2',text:'#1F2533',muted:'#5B6474',gfp:'#178A50',eye:'#D33F2A',amber:'#B86E0A',info:'#2F6FEB',stain:'#A23FB0',robo:'#1C8C99',org:'#F0A64A',lgfp:'#A8D5B5',linfo:'#BFD3FA'};
+var C={bg:'#FFFFFF',panel:'#F9F7F2',rule:'#E5E1D8',text:'#1F2937',muted:'#5F6673',gfp:'#178A50',eye:'#C8372A',amber:'#C2501C',info:'#1E3A8A',stain:'#A23FB0',robo:'#1C8C99',org:'#E08A4E',lgfp:'#A8D5B5',linfo:'#C7D2EA'};
 function ctx2(cv){var w=+cv.getAttribute('width'),h=+cv.getAttribute('height');if(!cv.dataset.w){cv.dataset.w=w;cv.dataset.h=h;cv.style.width='100%';cv.style.maxWidth=w+'px';cv.style.height='auto';cv.style.aspectRatio=w+'/'+h}
   w=+cv.dataset.w;h=+cv.dataset.h;var k=Math.min(3,(window.devicePixelRatio||1)*Math.max(1,SCALE));if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
   var x=cv.getContext('2d');x.setTransform(k,0,0,k,0,0);x.W=w;x.H=h;x.fillStyle=C.bg;x.fillRect(0,0,w,h);return x}
@@ -876,6 +948,7 @@ MOD.cp=function(s){var m='cp',r=0,play=false;
 
 /* ===== 슬라이드 엔진 ===== */
 var SL=$$('.slide'),cur=0,noteOn=false;
+(function(){var part=0;SL.forEach(function(sl,i){if(sl.classList.contains('divider')){var n=sl.querySelector('.bignum');part=n?+n.textContent:part;return}var k=sl.querySelector('.kicker');if(!k)return;var no=('0'+(i+1)).slice(-2);k.insertAdjacentHTML('afterbegin','<span class="pn">'+(part&&part<5?'PART '+part+' · ':'')+no+' ·</span>')})})();
 SL.forEach(function(s,i){var keys=(s.dataset.terms||'').split(',').filter(function(k){return TERM[k]});
   if(keys.length){s.classList.add('hasterms');var d=document.createElement('div');d.className='terms';d.innerHTML=keys.map(function(k){var t=TERM[k];return '<span class="term"><b>'+t[0]+'</b> <i>'+t[1]+'</i> · '+t[2]+'</span>'}).join('');s.appendChild(d)}
   var f=document.createElement('div');f.className='foot';f.innerHTML='<span>'+(s.dataset.sec?s.dataset.sec+' · ':'')+'『Inference Engineering』 6장 · 인퍼런스러닝 8주차</span><span>'+(i+1)+' / '+SL.length+'</span>';s.appendChild(f)});
@@ -925,7 +998,7 @@ def build(root):
             '<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta name="author" content="안상선">'
             '<meta property="og:type" content="article"><meta property="og:title" content="다품종 라인 · 쉬운 슬라이드"><meta property="og:url" content="%s"><meta property="og:image" content="%s">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>%s</style>%s</head><body>'
+            '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet"><style>%s</style>%s</head><body>'
             '<div id="viewport"><div id="stage">%s<div id="bar"></div></div></div>'
             '<div id="nav"><button class="bt" id="prev" aria-label="이전 슬라이드">←</button><span id="num"></span><button class="bt" id="next" aria-label="다음 슬라이드">→</button><button class="bt" id="tocBtn">목차</button><button class="bt" id="glBtn">용어</button><button class="bt" id="noteBtn" aria-pressed="false">노트</button><button class="bt" id="fsBtn">전체 화면</button><a class="bt" href="index.html" style="text-decoration:none">해설 페이지</a></div>'
             '<div id="notes" hidden></div><div id="toc" hidden><h2>목차 — 슬라이드를 고르세요</h2><div class="grid" id="tocGrid"></div></div>'
