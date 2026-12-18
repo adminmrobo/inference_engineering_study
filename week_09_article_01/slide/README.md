@@ -1,10 +1,10 @@
 # AgentDojo · 쉬운 슬라이드 — 남이 쓴 글은 명령이 아니다
 
-> 인퍼런스 스터디 북 9주차 논문(Debenedetti 외, NeurIPS 2024 · AgentDojo) 발표 슬라이드 · 처음 오신 분 전용 · 3주차 쉬운 가이드(easy_guide) 양식
+> 인퍼런스 스터디 북 9주차 논문(Debenedetti 외, NeurIPS 2024 · AgentDojo) 발표 슬라이드 · 처음 오신 분 전용 · 「AI로 하는 제조업 데이터 분석」 슬라이드 양식(흰 바탕 · 남색 · 주황 · 크림 상자, PART 구분 장). 연구실 식구는 꼭 필요한 설명 두 장에만 나온다
 
 - **바로 보기:** https://adminmrobo.github.io/inference_engineering_study/week_09_article_01/slide/
 - **해설 페이지(자세히):** https://adminmrobo.github.io/inference_engineering_study/week_09_article_01/
-- 구성: 도입(왜 듣나 · 공장 비유 · 계기판 A · B · C · ahnboat.xyz 사례 둘 · 오늘의 지도) → 복습 2장 → 키워드 12개(장마다 움직이는 그림) → 한 장 정리 → 지식 색인 · 꾸러미, 부록 4장(공격 문구 원문 · 표 3 · 표 5 · 출처)
+- 구성: 표지(PART 목록) → PART 1 도입(왜 듣나 · 공장 비유 · 계기판 A · B · C · ahnboat.xyz 사례 둘 · 학습 목표와 여정) → PART 2 복습 2장 → PART 3 키워드 12개(장마다 움직이는 그림) → 한 장 정리 → 지식 색인 · 꾸러미, 부록 4장(공격 문구 원문 · 표 3 · 표 5 · 출처)
 - 조작: ← → 넘기기 · N 발표자 노트 · T 목차 · G 용어 · V 음성 · F 전체 화면 · 색인 단추(지식 색인 · 꾸러미 창)
 
 ## ahnboat.xyz 콘텐츠 출처 (슬라이드에도 주소 표기)
@@ -26,6 +26,6 @@
 - 논문 수치는 원문 그대로이며 그림에 `표 3` · `표 5` 같은 번호 도장을 찍었습니다. `설명용` 도장은 이해를 돕는 가정입니다(넘어갈 확률 q, 속음 × 실행, 위치 곡선 모양 등).
 - 원문 안에서 값이 다른 곳(표 3 vs 표 4 · 5의 GPT-4o, 도구 필터 7.5% vs 6.84%, 도구 74 vs 70)은 그대로 밝혔습니다.
 
-다시 만들기: `tools/lab_build/pages/s_agentdojo.py` (엔진 `slide_engine.js` · 모양 `slide_easy.css`)
+다시 만들기: `tools/lab_build/pages/s_agentdojo.py` (엔진 `slide_engine.js` · 모양 `slide_easy.css` + 스크립트 안 제조업 양식 덧칠)
 
 글 · 안상선 ((주)M-Robo 대표) · 논문의 요약 · 해설이며 원문을 대신하지 않습니다. 캐릭터 설정 · 그림은 저작권자 허락 없이 사용할 수 없습니다.
