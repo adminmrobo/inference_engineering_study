@@ -270,6 +270,8 @@ def index_section(root):
     """목차 첫 화면 — 건물 전체."""
     W = world(root)
     cfg = {'mode': 'building', 'focus': -1, 'page': None, 'base': '', **W}
+    from annex_patch import annex_data  # 별관 · 발표장 3D 건물 (annex3d.js)
+    cfg['annex'] = annex_data('ko')
     img = _guide_img()
     return ('<style>' + _asset('factory.css') + '</style>'
             '<section class="gf gf-building" id="factory" aria-label="인퍼런스 공장 — 건물 전체">'
