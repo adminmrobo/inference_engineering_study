@@ -45,8 +45,11 @@ def src(*keys):
     return '<div class="src">출처 · ' + ' · '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (SRC[k][1], SRC[k][0]) for k in keys) + '</div>'
 def app(key, label='ahnboat.xyz에서 더 보기 ↗'):
     return '<a class="applink" href="%s" target="_blank" rel="noopener">%s</a>' % (SRC[key][1], label)
+NAME = {'doc': '박사', 'asst': '조수 하루', 'fly': '초파리 연구원', 'robo': '주판봇', 'sia': '인턴 시아', 'moa': '인턴 모아'}
 def say(who, mood, text, flip=False):
-    return '<div class="say" data-w="%s"><img %sdata-who="%s" data-mood="%s" alt=""><div>%s</div></div>' % (who, 'class="flip" ' if flip else '', who, mood, text)
+    return '<div class="say" data-w="%s"><img %sdata-who="%s" data-mood="%s" alt=""><div><span class="nm">%s</span>%s</div></div>' % (who, 'class="flip" ' if flip else '', who, mood, NAME[who], text)
+def note(label, text, o=True):
+    return '<div class="note%s"><p class="lab%s">%s</p><p>%s</p></div>' % (' o' if o else '', ' o' if o else '', label, text)
 
 TERM = {
  'modal': ['모달리티', 'modality', '모델이 받는 것과 내는 것의 종류 (글 · 그림 · 소리 · 영상 · 숫자 좌표)'],
@@ -93,7 +96,7 @@ S('s0', '표지', '', '오늘 약 50분: 오프닝(학습 목표 · 지도) → 
 <p class="cv-sub">그림 · 숫자 좌표 · 소리 · 영상 — 글 공장 요령은 어디까지 통할까</p><p class="cv-tags">VLM · 임베딩 · 음성 인식 · 음성 합성 · 그림 생성 · 영상 생성 · 실제 서버 사례</p>
 <div class="cv-rule"></div><p class="cv-parts">PART 1 다품종 라인 입문 · PART 2 읽고 찾는 AI · PART 3 듣고 말하는 AI · PART 4 그리는 AI</p>
 <p class="cv-by">글 · 안상선 ((주)M-Robo 대표) · 처음 오신 분을 위한 쉬운 슬라이드<br>원전 Philip Kiely, 『Inference Engineering』 6장 Modalities (Baseten Books, 2026)</p></div>
-<div class="cv-r"><div class="cv-img"><img src="thumb.jpg" alt="다품종 라인 표지 그림" width="420"></div><div class="cv-cast">""" + ''.join('<span><img data-who="%s" data-mood="%s" alt="">%s</span>' % (w, m, n) for w, m, n in [('doc', 'board', '박사'), ('asst', 'smile', '하루'), ('fly', 'point', '초파리'), ('robo', 'coin', '주판봇'), ('sia', 'explain', '시아'), ('moa', 'report', '모아')]) + """</div></div></div>""" + src('home', 'ch06'))
+<div class="cv-r"><div class="cv-img"><img src="thumb.jpg" alt="다품종 라인 표지 그림" width="420"></div></div></div>""" + src('home', 'ch06'))
 
 # 오프닝 · 학습 목표와 여정
 S('sGoal', '오늘의 학습 목표와 여정', '오프닝', '이 수업이 끝나면 할 수 있는 것 세 가지. ① 원형 두 가지로 품종을 나누고 ② 품종마다 먼저 돌릴 다이얼을 고르고 ③ 실제 서버 기록으로 교재의 원리를 확인한다. 오른쪽은 오늘의 여정: 네 파트, 각 파트는 계기판 → 세부 장 → 실제 사례 순서.', """
@@ -269,7 +272,7 @@ S('s10', '⑩ 영상 생성 — 어텐션이 70~80%', '6.6', '영상 생성은 �
 S('sLine', '내 작업은 어느 라인?', '정리', '내가 만들 AI를 고르면 원형 · 막히는 곳 · 눈금 · 먼저 돌릴 다이얼 · 배치 · GPU 배치가 카드로 나온다. 청중에게 자기 일을 하나씩 골라 보게 하세요. 음성 상담 = ASR + LLM + TTS.', '''
 <div class="kicker">정리 <span class="sec">6장 전체</span></div><h2>내가 만들 AI를 고르면 공장 배치가 나온다</h2>
 <div class="row"><div class="col w2"><div class="fig"><canvas id="pC" width="720" height="330"></canvas></div><div class="ctrl" id="pB"><button class="bt" data-p="vlm" aria-pressed="true">사진 읽기</button><button class="bt" data-p="emb" aria-pressed="false">검색 · 추천</button><button class="bt" data-p="asr" aria-pressed="false">받아 적기</button><button class="bt" data-p="tts" aria-pressed="false">목소리</button><button class="bt" data-p="img" aria-pressed="false">그림</button><button class="bt" data-p="vid" aria-pressed="false">영상</button></div></div>
-<div class="col">''' + say('doc', 'judge', '같은 GPU라도 <b>막힌 곳이 다르면 다이얼도 반대로</b> 돌려요.') + say('fly', 'point', '임베딩은 배치를 크게, 영상은 배치 1. 같은 풀에 섞지 말자.', True) + '</div></div>' + src('ch06'), 'place', 'comp,mem,mig')
+<div class="col">''' + note('한 줄 정리', '같은 GPU라도 <b>막힌 곳이 다르면 다이얼도 반대로</b> 돌린다', False) + note('주의', '임베딩은 배치를 크게, 영상은 배치 1 — 같은 GPU 풀에 섞지 않는다') + '</div></div>' + src('ch06'), 'place', 'comp,mem,mig')
 
 # 18 한 장 정리
 S('sSum', '한 장 정리', '정리', '6장의 요지: 원형은 둘, 품종마다 눈금과 막힌 곳이 다르다. 글 공장 요령이 통하는 곳(VLM · 임베딩 · ASR · TTS 엔진)과 바뀌는 곳(계산 병목 · 실시간 상한 · 배치 1).', '''
@@ -281,7 +284,7 @@ S('sSum', '한 장 정리', '정리', '6장의 요지: 원형은 둘, 품종마�
 <tr><td>TTS</td><td>TTFB 150ms · 동시 사용자</td><td>실시간 흐름 수</td><td>FP8 · 스트리밍 · MIG</td></tr>
 <tr><td>그림 생성</td><td>한 장 시간 · 사람 눈</td><td>계산</td><td>어텐션 커널 · FP8 GEMM · 가이던스 끄기</td></tr>
 <tr><td>영상 생성</td><td>한 편 시간</td><td>계산 (어텐션 70~80%)</td><td>캐싱 · MXFP8 골라서 · 컨텍스트 병렬</td></tr></table>
-<div class="row" style="margin-top:12px;flex:none">''' + say('moa', 'ok', '원형은 둘 · 눈금은 품종마다 · 막힌 곳에 맞는 다이얼. 기록 완료!') + say('robo', 'happy', '목소리는 초당 1,000토큰이 쓸모없다는 건 인정할게…') + '</div>' + src('ch06'))
+''' + note('한 줄 정리', '원형은 둘 · 눈금은 품종마다 · 막힌 곳에 맞는 다이얼부터 — 목소리는 실시간(초당 80~100토큰)이면 충분하다') + src('ch06'))
 
 # 19 출처
 rows = ''.join('<tr><td>%s</td><td><a href="%s" target="_blank" rel="noopener">%s</a></td><td>%s</td></tr>' % (v[0], v[1], v[1].replace('https://', ''), v[2]) for k, v in SRC.items())
@@ -334,7 +337,7 @@ S_after('sC', 'sMod', '모달리티 표 — 받는 것 · 내는 것', '도입 �
 <div class="kicker">도입 <span class="sec">6장 도입 · 모달리티 표</span></div><h2>받는 것과 내는 것으로 나눈 AI 열한 가지</h2>
 <div class="row"><div class="col w2"><table class="tb small mtab" id="mT"><tr><th>받는 것</th><th>내는 것</th><th>품종</th><th>교재 절</th></tr>''' + mt + '''</table>
 <div class="ctrl"><button class="bt" data-mt="all" aria-pressed="true">전체</button><button class="bt" data-mt="ar" aria-pressed="false">토큰 이어 쓰기</button><button class="bt" data-mt="dn" aria-pressed="false">판 여러 번 닦기</button><button class="bt" data-mt="x" aria-pressed="false">교재 범위 밖</button></div></div>
-<div class="col"><div class="kpis" style="--n:1" id="mK"></div>''' + say('asst', 'smile', '종류는 열한 가지가 넘어도 <b>일하는 방식은 두 가지</b>예요. 그래서 글 공장 요령이 반쯤은 그대로 통해요.') + say('fly', 'point', '그럼 눈금도 같겠지? TTFT 하나로 다 재면 되잖아.', True) + say('doc', 'judge', '목소리는 토큰 하나가 안 들려요. <b>첫 낱말 · 첫 문장 시간</b>으로 재요 ' + BOOK) + '</div></div>' + src('d2n', 'ch06'), 'modtab', 'modal,ar,dn')
+<div class="col"><div class="kpis" style="--n:1" id="mK"></div>''' + note('한 줄 정리', '종류는 열한 가지가 넘어도 <b>일하는 방식은 두 가지</b> — 그래서 글 공장 요령이 반쯤은 그대로 통한다', False) + note('주의', '눈금은 같지 않다 — 목소리는 토큰 하나가 안 들리니 <b>첫 낱말 · 첫 문장 시간</b>으로 잰다 ' + BOOK) + '</div></div>' + src('d2n', 'ch06'), 'modtab', 'modal,ar,dn')
 
 # --- ①-2 VLM 처방 ---
 S_after('s1', 's1b', '①-2 VLM — 긴 입력에 쓰는 처방 다섯 가지', '6.1', 'VLM의 숙제는 길어진 입력과 커진 KV 캐시(책). 프리필에서는 그림이 조각 → 임베딩 → 토큰이 되어 같이 들어가고, 디코드는 LLM과 같되 문맥이 길다. 5장에서 배운 다섯 가지가 다 쓰인다: KV 양자화 · 추측 디코딩(EAGLE) · 접두사 캐싱(같은 그림으로 여러 번 묻기) · 텐서 병렬 · 프리필 분리. 여기에 새 저울 하나: 다운샘플링 — 고해상도는 저해상도보다 토큰이 약 4배(책). 한 장이면 대개 필요 없고, 여러 장 · 영상일 때 쓴다. KV 크기는 짝 논문 LLaVA-13B 기준 토큰당 0.78MiB(일반 계산).', app('w06', '5장 전반 · 양자화 ↗') + '''
@@ -398,7 +401,7 @@ S_after('s8', 'sImg0', '⑨-0a 그림 공장은 무엇이 다른가', '6.5', '�
 <div class="kicker">⑨-0a 그림 생성 <span class="sec">교재 6.5 · 그림 6.8</span></div><h2>하나의 큰 머리가 아니라, 작은 부품 여러 개의 줄</h2>
 <div class="row"><div class="col w2"><div class="fig"><canvas id="i0C" width="720" height="320"></canvas></div>
 <div class="ctrl"><button class="bt" data-i0="llm" aria-pressed="false">LLM 공장</button><button class="bt" data-i0="img" aria-pressed="true">그림 공장</button></div></div>
-<div class="col"><table class="tb small"><tr><th></th><th>LLM</th><th>그림 모델</th></tr><tr><td>크기</td><td>최전선</td><td><b>10~20배 작음</b> ''' + BOOK + '''</td></tr><tr><td>막히는 곳</td><td>통로 (디코드)</td><td><b class="a">계산</b> ''' + BOOK + '''</td></tr><tr><td>도구</td><td>vLLM · SGLang</td><td>PyTorch · TensorRT ''' + BOOK + '''</td></tr><tr><td>품질 재기</td><td>자동 점수</td><td>사람 눈으로 고르기 ''' + BOOK + '''</td></tr></table>''' + say('robo', 'coin', '작은데 계산이 막힌다니, 그럼 손(계산)을 늘리는 쪽에 돈을 써야겠네.') + '</div></div>' + src('s03', 'dl01', 'ch06'), 'img0', 'dn,comp,vae')
+<div class="col"><table class="tb small"><tr><th></th><th>LLM</th><th>그림 모델</th></tr><tr><td>크기</td><td>최전선</td><td><b>10~20배 작음</b> ''' + BOOK + '''</td></tr><tr><td>막히는 곳</td><td>통로 (디코드)</td><td><b class="a">계산</b> ''' + BOOK + '''</td></tr><tr><td>도구</td><td>vLLM · SGLang</td><td>PyTorch · TensorRT ''' + BOOK + '''</td></tr><tr><td>품질 재기</td><td>자동 점수</td><td>사람 눈으로 고르기 ''' + BOOK + '''</td></tr></table>''' + note('한 줄 정리', '작지만 계산이 막힌다 — 그래서 메모리보다 <b>계산을 줄이는</b> 다이얼부터 돌린다', False) + '</div></div>' + src('s03', 'dl01', 'ch06'), 'img0', 'dn,comp,vae')
 
 # --- ⑨-0b 커널 고르기 ---
 S_after('sImg0', 'sKer', '⑨-0b 커널 고르기 — 예제 코드 그대로는 느리다', '6.5.1', '모델 카드의 예제는 대개 diffusers로 최적화를 거의 안 한 코드(책). 이론상 계산 병목인데도, 메모리를 아끼는 커널을 고르고 합쳐야 겨우 그 병목에 닿는다. 길은 셋: SGLang Diffusion(인기 구조용 빠른 엔진) · TensorRT(NVIDIA 자체 커널의 완성품) · PyTorch(직접 고르고 합치기, 가장 깊게 손댈 수 있음). 가장 중요한 건 어텐션 커널 — 기본은 FlashAttention 2, Hopper는 3, Blackwell은 4가 빠르다. RMSNorm 같은 작은 커널은 합치기 좋은 후보. 선형 층 GEMM은 8비트로 바꿔 Tensor Core FLOPS 2배. Torch 컴파일은 몇 분 걸리니 결과를 저장해 두고, 돌릴 GPU에서 직접 컴파일(책). 단추를 하나씩 켜 보세요. 시간 나눔(어텐션 40 · GEMM 40 · 작은 커널 20)과 줄어드는 비율은 예시.', app('a01', '부록 A · GPU 손과 통로 ↗') + '''
@@ -539,6 +542,8 @@ input[type=range]{accent-color:var(--navy)}
 .dv{display:flex;gap:40px;flex:1;align-items:stretch}.dv-l{flex:1.6;display:flex;flex-direction:column;justify-content:center}.dv-k{font-size:13px;letter-spacing:.2em;color:var(--navy);font-weight:700;padding-top:14px;border-top:3px solid var(--navy);align-self:flex-start}
 .bignum{font-size:168px;line-height:1;color:var(--navy);margin:40px 0 30px}.dv-t{font-size:40px;margin:0 0 10px;padding:0}.dv-t::after{display:none}.dv-s{font-size:17px;color:var(--muted);margin:0}
 .dv-r{flex:.75;background:var(--panel);border:1px solid var(--rule);padding:22px 20px;margin:24px 0}.dv-r ul{margin:10px 0 0;padding-left:0;list-style:none}.dv-r li{font-size:15px;margin:9px 0}.dv-r li::before{content:"· ";color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--navy);padding:10px 14px}.note.o{border-left-color:var(--org2)}.note p{margin:0;font-size:15.5px}.note p.lab{font-size:12.5px;margin-bottom:4px}
+.say .nm{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
 /* 3줄 요약 */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.three>div{border:1px solid var(--rule);border-top:3px solid var(--navy);padding:14px 16px;min-height:120px}.three>div.o{border-top-color:var(--org2)}.three h4{font-family:var(--serif);font-size:19px;margin:6px 0 0;line-height:1.45}
 .msg{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--org2);padding:14px 18px;margin-top:18px}.msg .big{font-size:20px;font-weight:700;color:var(--navy);margin:0}
