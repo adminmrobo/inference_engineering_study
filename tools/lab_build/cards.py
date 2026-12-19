@@ -62,6 +62,15 @@ RELATED = [
     {'repo': 'inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide', 'kind': 'slide', 'chap': '2장', 'title': '2장 후반 발표 · 병목을 찾아라',
      'summary': '이 자료로 2장 후반(2.3–2.5)의 병목 진단을 약 30분 발표 흐름으로 따라갈 수 있습니다.',
      'eyebrow': '인퍼런스 스터디 · 3주차 발표 자료 · 부록', 'col': '#5b6874', 'langs': ['ko']},
+    # 이 저장소 안에 있는 발표 자료 — path 가 있으면 site_url · repo_url 을 이 저장소 기준으로 만든다
+    {'repo': 'inference_engineering_study', 'id': 'week_08_textbook_ch06_slides', 'path': 'week_08_textbook_ch06/slides.html',
+     'kind': 'slide', 'chap': '6장', 'title': '6장 발표 · 다품종 라인 쉬운 슬라이드',
+     'summary': '이 자료로 6장 입출력 유형(그림 읽기 · 임베딩 · 음성 인식 · 음성 합성 · 그림 · 영상 생성)이 어디서 막히고 무엇으로 재는지 움직이는 계기판으로 따라갈 수 있습니다.',
+     'eyebrow': '인퍼런스 스터디 · 8주차 발표 자료 · 부록', 'col': '#5b6874', 'langs': ['ko']},
+    {'repo': 'inference_engineering_study', 'id': 'week_09_article_01_slide', 'path': 'week_09_article_01/slide/',
+     'kind': 'slide', 'chap': '7장', 'title': '7장 논문 발표 · AgentDojo 쉬운 슬라이드',
+     'summary': '이 자료로 도구를 쓰는 AI가 남이 쓴 글 속 숨은 명령에 속는지, 세 점수와 방어 넷을 계기판으로 따라갈 수 있습니다.',
+     'eyebrow': '인퍼런스 스터디 · 9주차 발표 자료 · 부록', 'col': '#5b6874', 'langs': ['ko']},
 ]
 
 
@@ -69,9 +78,14 @@ def related():
     out = []
     for r in RELATED:
         e = dict(r)
-        e['site_url'] = 'https://adminmrobo.github.io/%s/' % r['repo']
-        e['repo_url'] = 'https://github.com/adminmrobo/%s' % r['repo']
-        e['thumb'] = BASE + 'cards/%s.jpg' % r['repo']
+        if r.get('path'):
+            e['site_url'] = BASE + r['path']
+            e['repo_url'] = REPO + '/tree/main/' + (r['path'].rstrip('/') if r['path'].endswith('/') else os.path.dirname(r['path']))
+            e['thumb'] = BASE + 'cards/%s.jpg' % r['id']
+        else:
+            e['site_url'] = 'https://adminmrobo.github.io/%s/' % r['repo']
+            e['repo_url'] = 'https://github.com/adminmrobo/%s' % r['repo']
+            e['thumb'] = BASE + 'cards/%s.jpg' % r['repo']
         out.append(e)
     return out
 
@@ -89,14 +103,17 @@ def extra_shots(root, src_dir):
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
             for e in related():
+                src = os.path.join(root, e['path'] + ('index.html' if e['path'].endswith('/') else '')) if e.get('path') else os.path.join(src_dir, e['repo'], 'index.html')
+                if not os.path.exists(src):
+                    print('건너뜀 (사본 없음)', e['repo']); continue
                 pg = await b.new_page(viewport={'width': 1280, 'height': 720}, device_scale_factor=1.5, locale='ko-KR')
                 await pg.route('**/*', route)
-                await pg.goto('file://' + os.path.abspath(os.path.join(src_dir, e['repo'], 'index.html')))
+                await pg.goto('file://' + os.path.abspath(src))
                 await pg.wait_for_timeout(2500)
                 tmp = os.path.join(root, 'cards', '_render.png')
                 await pg.screenshot(path=tmp)
                 await pg.close()
-                compose(tmp, e, os.path.join(root, 'cards', e['repo'] + '.jpg'))
+                compose(tmp, e, os.path.join(root, 'cards', e.get('id', e['repo']) + '.jpg'))
                 os.remove(tmp)
                 print('카드 그림', e['repo'])
             await b.close()
@@ -209,5 +226,5 @@ if __name__ == '__main__':
     keep = ['folder', 'kind', 'chap', 'order', 'title', 'summary', 'langs', 'site_url', 'repo_url', 'thumb']
     json.dump({'series': '인퍼런스 스터디 북', 'rule': '목록은 책의 장(chap) 순서, 같은 장 안에서는 order 순서. 제목·소개·썸네일은 이 파일이 기준.',
                'items': [{k: e[k] for k in keep} for e in es],
-               'related': [{k: e[k] for k in ['repo', 'kind', 'chap', 'title', 'summary', 'langs', 'site_url', 'repo_url', 'thumb']} for e in related()]}, open(os.path.join(root, 'catalog_cards.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+               'related': [{k: e[k] for k in ['repo', 'path', 'kind', 'chap', 'title', 'summary', 'langs', 'site_url', 'repo_url', 'thumb'] if k in e} for e in related()]}, open(os.path.join(root, 'catalog_cards.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('catalog_cards.json', len(es), '편')
