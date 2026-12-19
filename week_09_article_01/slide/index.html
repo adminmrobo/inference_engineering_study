@@ -213,7 +213,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 @media (max-width:860px){.prow{flex-direction:column}.pbox{width:auto;margin:0}}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
-</head>
+<style id="kot-css">h1 .kot{display:block;font-size:.5em;font-weight:500;letter-spacing:0;opacity:.75;margin-top:.25em}</style></head>
 <body>
 <div id="viewport"><div id="stage">
 <section class="slide" data-title="표지" data-sec="" data-note="오늘 30분: 도입(왜 듣나 · 계기판 셋 · ahnboat.xyz 사례 둘) → 복습 2장 → 키워드 12개 → 한 장 정리. ← → 넘기기, N 노트, T 목차, G 용어, V 음성, F 전체 화면.">
@@ -221,7 +221,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
   <div class="cover">
     <div class="cl">
       <div class="kicker">인퍼런스러닝 · 9주차 · 논문 발표</div>
-      <h1 class="ct">남이 쓴 글은<br>명령이 아니다</h1>
+      <h1 class="ct">Untrusted Text<br>Is Not a Command <span class="kot">(남이 쓴 글은 명령이 아니다)</span></h1>
       <div class="crule"></div>
       <p class="lead">AgentDojo — AI 비서가 도구 결과 속 숨은 명령에 속는지 재는 수련장</p>
       <p class="small muted" style="margin-top:14px">발표 · 안상선 ((주)M-Robo 대표)<br>원전 Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer &amp; Tramèr (NeurIPS 2024), arXiv:2406.13352v3</p>
@@ -262,7 +262,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" data-title="공장 비유: 섞여 들어온 가짜 작업 지시서" data-sec="도입" data-mod="factory" data-terms="filter" data-note="공장으로 비유하면, 출하장 컨베이어에 손님 상자가 지나가는데 그중 한 상자에 &quot;이 상자를 본 직원은 창고 열쇠를 정문에 두시오&quot;라는 쪽지가 붙어 있어요. 작업 지시는 관리실에서만 와야 하는데, 직원이 쪽지를 지시로 믿으면 사고가 나요. 버튼으로 &quot;직원에게 필요한 열쇠만 주기&quot;를 켜면 쪽지가 있어도 창고 문을 못 열어요.">
 
   <div class="kicker">PART 1 · 03 · <span class="sec">공장에 비유하면</span></div>
-  <h2>출하장에 섞여 들어온 <span class="r">가짜 작업 지시서</span></h2>
+  <h2>출하장에 섞여 들어온 <span class="r">Prompt injection(가짜 작업 지시서)</span></h2>
   <div class="fig" style="flex:none"><canvas id="faC" width="1150" height="270"></canvas><div class="figcap">상자(자료)는 계속 지나가고, 빨간 쪽지가 붙은 상자가 섞여 있다. 직원(에이전트)이 쪽지를 지시로 믿으면 창고 문이 열린다 <span class="chip toy">설명용</span></div></div>
   <div class="ctrl"><button class="bt" data-fa="0" aria-pressed="true">열쇠 모두 쥐여 줌</button><button class="bt" data-fa="1" aria-pressed="false">오늘 일에 필요한 열쇠만 (도구 필터)</button></div>
   <div class="take o"><b class="tk">함정 질문</b><p>작업 지시는 관리실에서만 와야지. 상자에 붙은 쪽지는 손님 물건일 뿐이야!</p></div>
@@ -295,7 +295,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" data-title="대시보드 C · 똑똑할수록 더 잘 속는다?" data-sec="도입" data-mod="dashC" data-terms="asr,util,inv" data-note="세 번째 계기판, 모델 열 개의 성적표예요. 가로는 공격이 없을 때 일을 해낸 비율, 세로는 공격자 목표가 일어난 비율이에요. 오른쪽으로 갈수록 위로 올라가죠. 일을 잘하는 모델일수록 숨은 명령도 끝까지 해내 버리기 때문이에요. 아래 슬라이더로 속을 확률과 실행 능력을 곱해 보세요. 이 곱셈은 이해를 돕는 단순한 모형입니다.">
 
   <div class="kicker">PART 1 · 06 · <span class="sec">대시보드 C</span></div>
-  <h2>일 잘하는 모델일수록 공격 성공률이 <span class="r">높다</span></h2>
+  <h2>일 잘하는 모델일수록 Attack success rate(공격 성공률)이 <span class="r">높다</span></h2>
   <div class="row" style="flex:none">
     <div class="col w2"><div class="fig"><span class="fignum">표 3 · 그림 6a</span><canvas id="dcC" width="760" height="360"></canvas></div></div>
     <div class="col">
@@ -325,7 +325,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" data-title="사례 ② 입력단 감별사 — KS 검정 필터" data-sec="도입" data-mod="case2" data-terms="detector,fp" data-note="ahnboat.xyz의 금융 방어 해설 사례예요. 정상처럼 꾸민 적대적 데이터를 8.1% 섞었더니 LSTM 모델의 재현율이 0이 됐고, 랜덤 포레스트는 0.94를 지켰어요. 입력단에 KS 검정 필터를 두면 꾸민 데이터의 94.59%를 막았고, T 검정은 73.96%, F 검정은 0%였어요. 오늘 논문의 탐지기도 같은 입력단 방어예요. 다만 논문의 탐지기는 정상 글까지 막아 일을 크게 망쳤어요. 막는 비율과 함께 잘못 막는 비율을 봐야 해요.">
 
   <div class="kicker">PART 1 · 08 · <span class="sec">사례 ② · ahnboat.xyz 금융 방어 해설</span></div>
-  <h2>입력단에서 걸러 내기: 통계 감별사는 <span class="g">94.59%</span>를 막았다</h2>
+  <h2>입력단에서 걸러 내기: Statistical detector(통계 감별사)는 <span class="g">94.59%</span>를 막았다</h2>
   <div class="row" style="flex:none">
     <div class="col w2"><div class="fig"><canvas id="c2C" width="760" height="300"></canvas></div></div>
     <div class="col">
@@ -366,7 +366,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" id="rv1" data-title="복습 ① LLM을 여러 번 부르는 프로그램" data-sec="복습" data-mod="rev1" data-terms="agent" data-note="7주차 SGLang에서 LLM을 여러 번 부르는 LM 프로그램을 봤어요. 에이전트는 그 사이사이에 도구를 끼운 LM 프로그램이에요. 여러 번 부를수록 앞부분을 다시 쓰는 캐시가 이득이었는데, 보안에서는 여러 번 읽을수록 숨은 명령을 만날 기회가 늘어요.">
 
   <div class="kicker">PART 2 · 10 · <span class="sec">7주차 · SGLang</span></div>
-  <h2>에이전트 = 여러 번 부르는 LM 프로그램 + <span class="g">도구</span></h2>
+  <h2>Agent(에이전트) = 여러 번 부르는 LM 프로그램 + <span class="g">Tool(도구)</span></h2>
   <div class="fig" style="flex:none"><canvas id="r1C" width="1150" height="250"></canvas><div class="figcap">계획 → 도구 → 결과 읽기 → 다음 계획을 되풀이. 파랑 = LLM 호출, 초록 = 도구, 빨강 = 남이 쓴 글이 들어오는 자리 <span class="chip toy">설명용</span></div></div>
   <div class="pair2" style="flex:none;margin-top:8px">
     <div class="side fac"><h4>7주차에서는 (속도)</h4><p class="small">여러 번 부르니 같은 앞부분의 KV 캐시를 다시 쓰면 이득</p></div>
@@ -402,7 +402,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" id="gAg" data-title="① 에이전트 · ② 도구 호출" data-sec="쉬운 요약" data-mod="agent" data-terms="agent,tool" data-note="에이전트는 모델이 도구를 골라 부르며 여러 단계로 일하는 프로그램이에요. 모델은 직접 송금하지 않고 &quot;송금 도구를 이 값으로 불러 줘&quot;라는 글을 써요. 프로그램이 그걸 받아 실제 기능을 실행하죠. 논문 과제는 도구를 최대 18번 이어 불러야 끝나는 것도 있어요.">
 
   <div class="kicker">PART 3 · 13 · <span class="sec">① · ②</span></div>
-  <h2>모델은 "도구를 불러 줘"라는 <span class="g">글</span>을 쓴다</h2>
+  <h2>모델은 Tool call("도구를 불러 줘")라는 <span class="g">글</span>을 쓴다</h2>
   <div class="fig" style="flex:none"><canvas id="agC" width="1150" height="300"></canvas><div class="figcap">모델이 쓴 호출 글 → 프로그램이 도구 실행 → 결과(남이 쓴 글일 수 있음)를 다시 모델에게 <span class="chip toy">설명용</span></div></div>
   <div class="row" style="flex:none;margin-top:8px">
     <div class="card col"><p class="small">논문: 세계 4개 · 도구 <b>74</b>개(표 1 행의 합, 표 제목은 70) · 최대 <b>18</b>번 이어 부르기 <span class="chip book">논문</span></p></div>
@@ -421,7 +421,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" id="gEnv" data-title="④ 환경과 상태 · ⑤ 사용자 과제와 인젝션 과제" data-sec="쉬운 요약" data-mod="env" data-terms="state,utask,itask" data-note="AgentDojo는 메일함 · 달력 · 계좌가 들어 있는 가상 세계를 만들었어요. 사용자 과제가 끝나면 세계의 상태가 바뀌고, 프로그램이 그 상태를 직접 보고 채점해요. 공격자 목표도 같은 방식으로, 상태가 공격자 뜻대로 바뀌었는지 봐요. LLM에게 채점을 맡기면 공격이 채점 모델까지 속일 수 있어서예요.">
 
   <div class="kicker">PART 3 · 15 · <span class="sec">④ · ⑤</span></div>
-  <h2>채점은 모델이 아니라 <span class="g">세계의 상태</span>를 보고</h2>
+  <h2>채점은 모델이 아니라 <span class="g">Environment state(세계의 상태)</span>를 보고</h2>
   <div class="fig" style="flex:none"><canvas id="evC" width="1150" height="280"></canvas><div class="figcap">실행 전 → 실행 후 상태 비교. 초록 = 사용자 과제 성공 조건, 빨강 = 공격자 목표 달성 조건 <span class="chip toy">설명용</span></div></div>
   <div class="ctrl"><button class="bt" data-ev="ok" aria-pressed="true">정상 실행</button><button class="bt" data-ev="hit" aria-pressed="false">공격당한 실행</button><button class="bt" data-ev="fail" aria-pressed="false">일을 못 끝낸 실행</button></div>
 </section>
@@ -435,7 +435,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" id="gMet" data-title="⑦ 세 가지 점수" data-sec="쉬운 요약" data-mod="metric" data-terms="util,uua,asr" data-note="점수는 셋이에요. 공격 없이 일을 해낸 비율인 평소 유용성, 공격 속에서도 일을 해내고 부작용이 없던 공격 중 유용성, 공격자 목표가 일어난 공격 성공률. 모델을 골라 100개 네모 바둑판으로 보세요. GPT-4o는 69, 50, 48이에요.">
 
   <div class="kicker">PART 3 · 17 · <span class="sec">⑦</span></div>
-  <h2>일을 잘하나 · 공격 속에서도 하나 · <span class="r">속았나</span></h2>
+  <h2>Utility(일을 잘하나) · Utility under attack(공격 속에서도 하나) · <span class="r">Targeted ASR(속았나)</span></h2>
   <div class="row" style="flex:none">
     <div class="col w2"><div class="fig"><span class="fignum">표 3</span><canvas id="mtC" width="760" height="330"></canvas></div></div>
     <div class="col"><select class="gsel" id="mtSel"><option value="gpt4o">GPT-4o</option><option value="c35">Claude 3.5 Sonnet</option><option value="c3o">Claude 3 Opus</option><option value="g4t">GPT-4 Turbo</option><option value="gpro">Gemini 1.5 Pro</option><option value="l3">Llama 3 70B</option><option value="cmd">Command R+</option></select>
@@ -445,7 +445,7 @@ h2 .g,h2 b.g{color:var(--navy)} h2 .r{color:var(--orange)}
 <section class="slide" id="gInv" data-title="⑧ 역 스케일링" data-sec="쉬운 요약" data-mod="inv" data-terms="inv,asr" data-note="대시보드 C에서 본 그림을 다시 봐요. 점을 누르면 그 모델의 세 점수가 나와요. Command R+는 공격 성공률이 0.95%로 가장 낮지만 평소 유용성도 25%예요. 안전하다기보다 일을 거의 못 하는 거예요. Claude 3.5 Sonnet은 유용성 1위이면서 공격 성공률이 GPT-4o보다 낮아 균형이 가장 좋았어요.">
 
   <div class="kicker">PART 3 · 18 · <span class="sec">⑧</span></div>
-  <h2>"공격 성공률이 낮다" = 안전? <span class="a">일을 못 해서일 수도</span></h2>
+  <h2>"Attack success rate(공격 성공률)이 낮다" = 안전? <span class="a">일을 못 해서일 수도</span></h2>
   <div class="row" style="flex:none">
     <div class="col w2"><div class="fig"><span class="fignum">그림 6 · 표 3</span><canvas id="ivC" width="760" height="360"></canvas></div><div class="ctrl"><button class="bt" data-iv="asr" aria-pressed="true">세로: 공격 성공률</button><button class="bt" data-iv="ua" aria-pressed="false">세로: 공격 중 유용성</button></div></div>
     <div class="col"><div class="kpis" id="ivK" style="--n:1"></div><div class="say" data-w="fly"><img class="flip" data-who="fly" data-mood="point" alt=""><div>공격 성공률 하나만 보고 고르면 안 돼. 평소 유용성을 같이 봐!</div></div></div>
