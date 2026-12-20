@@ -251,7 +251,7 @@ input[type=range]{accent-color:var(--navy)}
 <div class="col"><div class="pair2" style="grid-template-columns:1fr 1fr"><div class="side inf"><h4>BERT식</h4><p class="small">인코더만 · 대개 <b>10억 미만</b> · 빠른 분류 <span class="chip book">책</span></p></div><div class="side fac"><h4>LLM 기반</h4><p class="small">대개 <b>80억 이하</b> · 훨씬 유능 <span class="chip book">책</span></p></div></div><div class="kpis" style="--n:1" id="e2K"></div></div></div><div class="src">출처 · <a href="https://adminmrobo.github.io/vector_db_lab/03_vector_store.html" target="_blank" rel="noopener">벡터 DB 연구실 3장 · 벡터 창고 (저장 · 색인 · 검색)</a> · <a href="https://adminmrobo.github.io/vector_db_lab/02_embedding.html" target="_blank" rel="noopener">벡터 DB 연구실 2장 · 말을 좌표로 (임베딩과 유사도)</a> · <a href="https://adminmrobo.github.io/nlp20_five_floor_map/" target="_blank" rel="noopener">말을 숫자로 바꾸는 20가지 방법 — NLP 치트시트를 5층 지도로 다시 읽기</a></div></section>
 <section class="slide" id="sMrl1" data-title="③-3 어? 왜 갑자기 마트료시카(матрёшка)?" data-sec="6.2.1" data-note="앞 장 제목에 갑자기 마트료시카라는 러시아 말이 나왔습니다. 왜 여기서 나올까요? 문장 하나를 숫자 1,024개로 적는다고 해 봅시다. 문서가 100만 개면 숫자가 10억 2,400만 개, 숫자 하나에 4바이트면 약 4.1GB입니다. 검색할 때마다 이 숫자를 다 비교해야 하니 무겁습니다. 앞 256개만 쓰면 약 1GB, 비교 계산도 4분의 1입니다. 그런데 보통 모델은 잘라 쓰면 뜻이 망가집니다. 그래서 처음부터 중요한 뜻을 앞쪽 숫자에 몰아 담도록 학습시킵니다. 그러면 긴 숫자 줄 안에 짧은 숫자 줄이 들어 있고, 짧은 쪽도 원래 뜻을 닮습니다. 큰 인형 안에 똑 닮은 작은 인형이 든 마트료시카와 같아서 이 이름이 붙었습니다."><a class="applink" href="matryoshka.html" target="_blank" rel="noopener">별지 · 하루 마트료시카 ↗</a>
 <div class="kicker">③-3 질문 <span class="sec">교재 6.2.1 · 앞 장 제목에 나온 낯선 낱말</span></div><h2>어? 임베딩 이야기에 왜 갑자기 <span class="g">마트료시카(матрёшка, Matryoshka)</span>가?</h2>
-<div class="row"><div class="col" style="flex:.95"><div class="fig"><canvas id="mrlDolls" width="560" height="330"></canvas></div><div class="tiny" style="text-align:center">마트료시카 = 큰 인형 안에 <b>똑 닮은 작은 인형</b>이 겹겹이 든 러시아 나무 인형 (하루 버전)</div></div>
+<div class="row"><div class="col" style="flex:.95"><div class="fig"><canvas id="mrlDolls" width="560" height="330"></canvas></div><div class="tiny" style="text-align:center">마트료시카 = 큰 인형 안에 <b>똑 닮은 작은 인형</b>이 겹겹이 든 러시아 나무 인형 — 여기서는 <b>하루봇</b>: 화면 안에 더 작은 하루봇</div></div>
 <div class="col" style="gap:7px">
 <div class="mx-step"><span class="h"><b class="n">1</b>문장 하나 = 숫자 1,024개</span><p>임베딩은 뜻을 숫자 줄로 적은 것 (③에서 봄)</p></div>
 <div class="mx-step"><span class="h"><b class="n">2</b>문서 100만 개면?</span><p>1,024 × 100만 = 숫자 10억 2,400만 개 × 4바이트 ≈ <span class="k">4.1GB</span>, 검색마다 전부 비교</p></div>
@@ -259,19 +259,35 @@ input[type=range]{accent-color:var(--navy)}
 <div class="mx-step"><span class="h"><b class="n">4</b>그래서 학습을 바꿈</span><p>중요한 뜻을 <b>앞쪽 숫자에 몰아</b> 담게 → 앞부분만 써도 원래 뜻을 닮음</p></div>
 <div class="mx-step"><span class="h"><b class="n">5</b>그래서 이 이름</span><p>긴 숫자 줄 안에 짧은 숫자 줄 = <b>인형 안에 똑 닮은 인형</b></p></div>
 </div></div>
-<div class="src">출처 · 교재 6.2.1 (Kiely, 2026) — 차원은 저장 · 검색 · 유사도 계산 시간에 영향 · 계산 예시는 문서 수 × 차원 × 4바이트</div></section>
-<section class="slide" id="sMrl2" data-title="③-4 좌표평면에서 보기 — 하루 인형을 숫자로 줄이기" data-sec="6.2.1" data-note="하루 인형의 윤곽을 좌표평면 위 숫자 256개로 적었습니다. 마트료시카 순서는 앞쪽 숫자에 큰 모양을, 뒤쪽 숫자에 세부를 담습니다. 바깥 인형은 숫자 256개를 다 쓰고, 가운데 인형은 앞 64개, 가장 안쪽 인형은 슬라이더로 고른 개수만 씁니다. 마트료시카 순서에서는 숫자를 16개만 남겨도 하루를 닮지만, 섞인 순서에서는 같은 개수로도 모양이 망가집니다. 임베딩도 같습니다. 앞쪽에 큰 뜻을 모아 두면 잘라 써도 비슷한 문서를 찾습니다. 이 그림은 원리를 보이려는 도형 예시이고, 실제 임베딩 숫자는 윤곽이 아니라 뜻을 담습니다.">
-<div class="kicker">③-4 좌표평면 <span class="sec">마트료시카를 도형으로 보기</span></div><h2>하루 인형 윤곽을 <span class="g">숫자 256개</span>로 적고, 앞에서부터 잘라 쓰기</h2>
-<div class="row"><div class="col" style="flex:1.1"><div class="fig"><canvas id="mrlPlane" width="600" height="400"></canvas></div></div>
+<div class="src">출처 · 교재 6.2.1 (Kiely, 2026) — 차원은 저장 · 검색 · 유사도 계산 시간에 영향 · 계산 예시는 문서 수 × 차원 × 4바이트 · 하루봇 모습 · 얼굴 그림: <a href="https://adminmrobo.github.io/deep_learning_class_lab/" target="_blank" rel="noopener">하루봇 2 · 두뇌 편 (deep_learning_class_lab)</a></div></section>
+<section class="slide" id="sMrl2" data-title="③-4 좌표평면에서 보기 — 하루 인형을 숫자로 줄이기" data-sec="6.2.1" data-note="하루봇의 윤곽(모니터와 받침)을 좌표평면 위 숫자 256개로 적었습니다. 마트료시카 순서는 앞쪽 숫자에 큰 모양을, 뒤쪽 숫자에 세부를 담습니다. 바깥 윤곽은 숫자 256개를 다 쓰고, 가운데 윤곽은 앞 64개, 가장 안쪽 윤곽은 슬라이더로 고른 개수만 씁니다. 마트료시카 순서에서는 숫자를 16개만 남겨도 하루봇을 닮지만, 섞인 순서에서는 같은 개수로도 모양이 망가집니다. 임베딩도 같습니다. 앞쪽에 큰 뜻을 모아 두면 잘라 써도 비슷한 문서를 찾습니다. 이 그림은 원리를 보이려는 도형 예시이고, 실제 임베딩 숫자는 윤곽이 아니라 뜻을 담습니다.">
+<div class="kicker">③-4 좌표평면 <span class="sec">마트료시카를 도형으로 보기</span></div><h2>하루봇 윤곽을 <span class="g">숫자 256개</span>로 적고, 앞에서부터 잘라 쓰기</h2>
+<div class="row"><div class="col" style="flex:1.1"><div class="fig"><canvas id="mrlPlane" width="600" height="400" style="width:100%"></canvas></div></div>
 <div class="col" style="gap:10px">
 <div class="mx-calc"><b>숫자를 담는 순서</b><div style="margin:6px 0 2px;display:flex;gap:8px"><button class="bt primary" id="mrlOrdM">마트료시카 순서</button><button class="bt" id="mrlOrdS">섞인 순서 (보통 모델)</button></div>
 <div class="tiny">마트료시카 순서 = 앞쪽 숫자에 큰 모양, 뒤쪽 숫자에 세부</div>
-<div class="ctrl"><label>가장 안쪽 인형</label><input type="range" id="mrlK" min="1" max="32" value="8"><span class="val" id="mrlKV"></span></div></div>
+<div class="ctrl"><label>가장 안쪽 윤곽</label><input type="range" id="mrlK" min="1" max="32" value="8"><span class="val" id="mrlKV"></span></div></div>
 <table class="tb mx-tb" id="mrlTb"></table>
 <div class="tiny">닮은 정도 = 원래 윤곽과 얼마나 가까운지 (100%면 똑같음)</div>
 </div></div>
 <div class="mx-take"><b class="l">임베딩도 같아요</b>앞쪽에 큰 뜻을 모아 두면 <b>잘라 써도 비슷한 문서</b>를 찾아요. 섞인 순서는 같은 개수로도 모양(뜻)이 망가져요. <span class="tiny">※ 원리를 보이려는 도형 예시 — 실제 임베딩 숫자는 윤곽이 아니라 뜻을 담아요.</span></div>
 </section>
+<section class="slide" id="sWv" data-title="③-5 실제 워드벡터로 해 보기 — 원핫에서 앞 몇 개만" data-sec="6.2.1" data-note="하루봇 그림으로 본 것을 실제 워드벡터로 해 봅니다. 낱말 29개, 예문 400개로 직접 계산했습니다. 먼저 원핫 인코딩: 낱말마다 숫자 29개 중 하나만 1이고 나머지는 0입니다. 낱말이 5만 개면 숫자도 5만 개이고, 어떤 두 낱말도 서로 닮았다는 정보가 없습니다. 그래서 같은 문장에 함께 나온 횟수를 세고, 특잇값 분해로 중요한 방향부터 줄 세워 낱말마다 숫자 16개로 줄였습니다. 앞 4개 숫자가 전체 정보의 약 81%를 담습니다. 슬라이더로 앞 몇 개 숫자만 쓸지 고르면, 그 숫자만으로 가장 가까운 낱말 셋을 찾습니다. 숫자 1개로는 주제를 못 가르지만, 앞 2~4개면 같은 주제 낱말이 이웃으로 나옵니다. 16개를 다 쓰면 오히려 정말 같은 흔한 낱말이 끼어들기도 합니다. 실제 임베딩 모델은 신경망으로 학습하지만, 앞쪽 숫자에 큰 뜻을 모은다는 생각은 같습니다.">
+<div class="kicker">③-5 실제로 <span class="sec">하루봇 그림 → 실제 워드벡터 계산</span></div><h2>실제 워드벡터로 해 보기 — <span class="g">원핫 29개 → 숫자 16개 → 앞 몇 개만</span></h2>
+<div class="row"><div class="col" style="flex:.95;gap:7px">
+<div class="mx-step"><span class="h"><b class="n">1</b>원핫 인코딩</span><p>“고양이” = [1, 0, 0, …, 0] — 숫자 29개 중 하나만 1. 낱말 5만 개면 숫자 <span class="k">5만 개</span>, 그런데 “고양이 ≈ 강아지”라는 정보는 <b>0</b></p></div>
+<div class="mx-step"><span class="h"><b class="n">2</b>함께 나온 횟수 세기</span><p>예문 400개에서 같은 문장에 함께 나온 낱말을 셈 — “우연보다 얼마나 자주” 함께 나오나</p></div>
+<div class="mx-step"><span class="h"><b class="n">3</b>중요한 방향부터 줄 세워 16개로</span><p>특잇값 분해(SVD) = 정보가 큰 방향부터 차례로 뽑기. 막대 = 숫자 하나가 담은 정보 몫</p><canvas id="wvBar" width="470" height="70" style="width:100%"></canvas></div>
+<div class="mx-step"><span class="h"><b class="n">4</b>앞 몇 개만 써서 이웃 찾기</span><p>오른쪽 슬라이더 — 하루봇 화면 속으로 들어가는 것과 같아요</p></div>
+</div><div class="col" style="gap:8px">
+<div class="fig" style="padding:4px"><canvas id="wvScat" width="600" height="240" style="width:100%"></canvas><div class="tiny" style="padding:0 6px">실제 워드벡터 표 — 가로줄 = 낱말, 세로줄 = 1~16번 숫자 · <span style="color:#D7301F">빨강 +</span> / <span style="color:#2B6CB0">파랑 −</span>, 진할수록 큰 값</div></div>
+<div class="mx-calc" style="padding:8px 12px"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="tiny">낱말</span><button class="bt primary wv-w">고양이</button><button class="bt wv-w">라면</button><button class="bt wv-w">주가</button><button class="bt wv-w">비</button>
+<span class="ctrl" style="margin:0 0 0 8px"><label>앞</label><input type="range" id="wvK" min="1" max="16" value="2"><span class="val" id="wvKV"></span></span></div>
+<div id="wvOut" style="margin-top:6px;font-size:15.5px;line-height:1.6"></div></div>
+</div></div>
+<div class="mx-take" style="font-size:15.5px"><b class="l">하루봇과 같은 점</b>앞쪽 숫자 = 큰 뜻(주제), 뒤쪽 숫자 = 세부 · 잡음. <span class="tiny">※ 작은 예문 400개로 직접 계산한 워드벡터예요. 실제 임베딩 모델(숫자 1,024개 등)은 신경망으로 학습하지만, 앞쪽에 큰 뜻을 모은다는 생각은 같아요.</span></div>
+</section>
+
 <section class="slide ez" id="ez6" data-title="쉬운 말 ⑥ 처리량 · 지연 · 배치 · 복제본 · 큐 · FP8" data-sec="6.2" data-note="이 장은 다음 슬라이드에 나오는 어려운 말을 먼저 쉬운 말로 풀어 둡니다. 처리량. 정해진 시간 동안 끝낸 일의 양 비유하면 식당이 한 시간에 받은 손님 수 숫자로는 1초에 문서 500개 (예시). 지연. 한 사람이 요청하고 답을 받기까지 기다린 시간 비유하면 주문하고 음식이 나올 때까지 숫자로는 검색 한 번 0.05초 (예시). 배치. 여러 요청을 묶어 한 번에 처리 비유하면 택시 대신 버스 — 많이 태우지만 다 탈 때까지 기다림 숫자로는 64개를 한 번에 → 처리량↑, 한 사람의 기다림↑. 복제본. 같은 모델을 GPU마다 한 벌씩 올려 두기 비유하면 계산대를 여러 개 열기 숫자로는 GPU 4장 = 계산대 4개. 큐. 몰린 요청을 번호표 줄로 세워 차례로 넘기기 비유하면 은행 번호표 숫자로는 1초에 600개가 오는데 500개만 처리 → 100개는 줄에서 기다림. FP8. 모델 속 숫자를 8비트(짧은 숫자)로 적기 비유하면 소수점 아래를 조금 덜 적는 어림셈 숫자로는 16비트 → 8비트, 무게 절반 · 계산이 빨라짐. 밤샘 대량 작업은 &lt;b&gt;버스(큰 배치)&lt;/b&gt;, 손님 조회는 &lt;b&gt;택시(빠른 응답)&lt;/b&gt; — 그래서 줄을 둘로 나눠요.">
 <div class="kicker">쉬운 말로 먼저 <span class="sec">④ 두 줄 앞 · 용어 풀이</span></div>
 <h2>서빙(손님에게 AI를 내주는 일)의 낱말 — <span class="g">식당으로 바꾸면 쉬워요</span></h2>
@@ -974,64 +990,109 @@ document.addEventListener('change',function(e){if(e.target.name==='mxEng')calc()
 window.addEventListener('load',calc);})();
 </script>
 
-<script>/* ③-3 · ③-4 마트료시카 하루 인형 (2026-12 추가) */
-(function(){
-var SH=[['e',0,-0.30,0.60,0.72],['c',0,0.52,0.40],['c',-0.33,0.90,0.17],['c',0.33,0.90,0.17],['c',-0.43,0.48,0.12],['c',0.43,0.48,0.12]];
-function inside(x,y){for(var i=0;i<SH.length;i++){var s=SH[i];if(s[0]==='c'){var dx=x-s[1],dy=y-s[2];if(dx*dx+dy*dy<=s[3]*s[3])return true;}else{var ex=(x-s[1])/s[3],ey=(y-s[2])/s[4];if(ex*ex+ey*ey<=1)return true;}}return false;}
-var N=128,OX=0,OY=0.15,Z=[],R=[];
+<script>/* ③-3 · ③-4 하루봇 마트료시카 (2026-12 · 하루봇 2 모습) */
+/* 하루봇 마트료시카 — 그리기 도구 (하루봇 2 · 두뇌 편 deep_learning_class_lab 모습을 따름) */
+var HB=(function(){
+var IM={},cbs=[],names=['smile','spark','shock','think','proud'];
+names.forEach(function(n){var im=new Image();im.onload=function(){cbs.forEach(function(f){try{f();}catch(e){}});};im.src='assets/harubot/haru_'+n+'.webp';IM[n]=im;});
+var RHO=0.30,FH=0.72,SCR=[0.085,0.085,0.83,0.55];
+var CW=RHO,CH=RHO*0.84,CX=SCR[0]+SCR[3]+(SCR[2]-SCR[3]-CW)/2,CY=SCR[1]+(SCR[3]-RHO*FH)/2;
+function q(v){return Math.round(v);}
+function bot(g,x,y,w,o,depth){o=o||{};depth=depth||0;var max=o.max==null?6:o.max;
+ if(w<3)return;var a=o.alpha?o.alpha(depth):1;
+ if(a>0.01){g.save();g.globalAlpha=a;g.imageSmoothingEnabled=false;
+  var d=Math.max(1,q(w*0.02)),col=o.color?o.color(depth):'#ea580c';
+  g.fillStyle='#2b2118';g.fillRect(q(x+w*0.44),q(y+w*FH),Math.max(1,q(w*0.12)),Math.max(1,q(w*0.075)));
+  g.fillStyle='#64748b';g.fillRect(q(x+w*0.29),q(y+w*0.79),Math.max(2,q(w*0.42)),Math.max(2,q(w*0.045)));
+  g.fillStyle='#2b2118';g.fillRect(q(x-d),q(y-d),q(w+2*d),q(w*FH+2*d));
+  g.fillStyle=col;g.fillRect(q(x),q(y),q(w),q(w*FH));
+  g.fillStyle='rgba(255,255,255,.38)';g.fillRect(q(x),q(y),q(w),Math.max(1,q(w*0.014)));g.fillRect(q(x),q(y),Math.max(1,q(w*0.014)),q(w*FH));
+  g.fillStyle='#2b2118';g.fillRect(q(x+w*0.48),q(y),Math.max(1,q(w*0.04)),Math.max(1,q(w*0.03)));
+  g.fillStyle='#ec4899';g.fillRect(q(x+w*0.88),q(y+w*0.66),Math.max(1,q(w*0.05)),Math.max(1,q(w*0.03)));
+  var sx=x+SCR[0]*w,sy=y+SCR[1]*w,sw=SCR[2]*w,sh=SCR[3]*w;
+  g.fillStyle='#2b2118';g.fillRect(q(sx-d),q(sy-d),q(sw+2*d),q(sh+2*d));
+  g.fillStyle='#cfd8e3';g.fillRect(q(sx),q(sy),q(sw),q(sh));
+  var fc=IM[o.faces?o.faces[depth%o.faces.length]:'smile'],ok=fc&&fc.complete&&fc.naturalWidth;
+  if(depth>=max||w*RHO<5){if(ok){var ch=128*sh/sw;g.drawImage(fc,0,6,128,ch,q(sx),q(sy),q(sw),q(sh));}}
+  else{if(ok)g.drawImage(fc,0,0,128,128,q(sx),q(sy),q(sh),q(sh));
+   g.fillStyle='rgba(43,33,24,.18)';g.fillRect(q(sx+sh),q(sy),q(sw-sh),q(sh));}
+  if(o.tint){g.fillStyle=o.tint(depth);g.fillRect(q(sx),q(sy),q(sw),q(sh));}
+  g.restore();}
+ if(depth<max&&w*RHO>=5)bot(g,x+CX*w,y+CY*w,w*RHO,o,depth+1);}
+/* 화면 안으로 계속 다가가기: T=0이면 바깥 하루봇, T=1이면 한 겹 안쪽이 같은 크기 */
+function zoom(g,X0,Y0,W0,T,o){var fx=X0+CX*W0/(1-RHO),fy=Y0+CY*W0/(1-RHO),S=Math.pow(1/RHO,T);
+ bot(g,fx+S*(X0-fx),fy+S*(Y0-fy),S*W0,o,0);}
+function ready(f){cbs.push(f);}
+return {bot:bot,zoom:zoom,ready:ready,RHO:RHO,H:0.84,FH:FH};
+})();
+/* 하루봇 윤곽(모니터 + 목 + 받침)을 숫자로 적기 — 좌표평면 장 */
+var HBF=(function(){
+function inside(x,y){if(x>=-0.65&&x<=0.65&&y>=0&&y<=0.936)return true;if(x>=-0.078&&x<=0.078&&y>=-0.10&&y<=0)return true;if(x>=-0.273&&x<=0.273&&y>=-0.16&&y<=-0.10)return true;return false;}
+var N=128,OX=0,OY=0.40,Z=[],R=[];
 for(var n=0;n<N;n++){var th=2*Math.PI*n/N,cx=Math.cos(th),sy=Math.sin(th),r=0;for(var t=0;t<1.6;t+=0.001){if(inside(OX+t*cx,OY+t*sy))r=t;}R.push(r);}
-for(var pass=0;pass<3;pass++){var R2=[];for(var n=0;n<N;n++)R2.push((R[(n+N-1)%N]+2*R[n]+R[(n+1)%N])/4);R=R2;}
+for(var p=0;p<2;p++){var R2=[];for(var n=0;n<N;n++)R2.push((R[(n+N-1)%N]+2*R[n]+R[(n+1)%N])/4);R=R2;}
 for(var n=0;n<N;n++){var th=2*Math.PI*n/N;Z.push([OX+R[n]*Math.cos(th),OY+R[n]*Math.sin(th)]);}
 var C={};for(var k=-N/2+1;k<=N/2;k++){var re=0,im=0;for(var n=0;n<N;n++){var a=-2*Math.PI*k*n/N;re+=Z[n][0]*Math.cos(a)-Z[n][1]*Math.sin(a);im+=Z[n][0]*Math.sin(a)+Z[n][1]*Math.cos(a);}C[k]=[re/N,im/N];}
-var ORD_M=[0];for(var k=1;k<N/2;k++){ORD_M.push(k);ORD_M.push(-k);}ORD_M.push(N/2);
-var rest=ORD_M.slice(1),seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+var OM=[0];for(var k=1;k<N/2;k++){OM.push(k);OM.push(-k);}OM.push(N/2);
+var rest=OM.slice(1),seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
 for(var i=rest.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}
-var ORD_S=[0].concat(rest);
+var OS=[0].concat(rest);
 function recon(order,m,M){var P=[];for(var n=0;n<M;n++){var t=n/M,x=0,y=0;for(var i=0;i<m;i++){var k=order[i],c=C[k],a=2*Math.PI*k*t;x+=c[0]*Math.cos(a)-c[1]*Math.sin(a);y+=c[0]*Math.sin(a)+c[1]*Math.cos(a);}P.push([x,y]);}return P;}
 function sim(order,m){var P=recon(order,m,N),e=0,b=0,c0=C[0];for(var n=0;n<N;n++){e+=Math.hypot(P[n][0]-Z[n][0],P[n][1]-Z[n][1]);b+=Math.hypot(Z[n][0]-c0[0],Z[n][1]-c0[1]);}return Math.max(0,1-e/b)*100;}
-var HAIR1='#F472B6',HAIR2='#2B3A8C',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937';
-function doll(g,cx,cy,sc){ // 하루 인형 (원래 모양)
- function X(x){return cx+x*sc;}function Y(y){return cy-y*sc;}
- g.save();g.lineWidth=Math.max(1,sc/90);g.strokeStyle=INK;
- g.fillStyle=DRESS;g.beginPath();g.ellipse(X(0),Y(-0.30),0.60*sc,0.72*sc,0,0,7);g.fill();g.stroke();
- g.fillStyle='#FCE7F3';g.beginPath();g.ellipse(X(0),Y(-0.42),0.34*sc,0.40*sc,0,0,7);g.fill();
- g.fillStyle='#EC4899';for(var i=-1;i<=1;i++){g.beginPath();g.arc(X(i*0.14),Y(-0.40+Math.abs(i)*0.05),0.07*sc,0,7);g.fill();}
- g.fillStyle=HAIR1;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
- g.fillStyle=HAIR1;g.beginPath();g.arc(X(0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
- g.fillStyle=HAIR1;g.beginPath();g.ellipse(X(-0.34),Y(0.12),0.12*sc,0.40*sc,0.12,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(X(0.34),Y(0.12),0.12*sc,0.40*sc,-0.12,0,7);g.fill();g.stroke();g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
- g.fillStyle=SKIN;g.beginPath();g.ellipse(X(0),Y(0.45),0.30*sc,0.27*sc,0,0,7);g.fill();
- g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.10),Y(0.70),0.07*sc,0.16*sc,0.5,0,7);g.fill();
- g.fillStyle='#334155';g.beginPath();g.arc(X(-0.43),Y(0.48),0.12*sc,0,7);g.fill();g.beginPath();g.arc(X(0.43),Y(0.48),0.12*sc,0,7);g.fill();
- g.strokeStyle='#334155';g.lineWidth=Math.max(1.5,sc/40);g.beginPath();g.arc(X(0),Y(0.52),0.44*sc,Math.PI*1.08,Math.PI*1.92);g.stroke();
- g.fillStyle=INK;g.beginPath();g.ellipse(X(-0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();g.beginPath();g.ellipse(X(0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();
- g.fillStyle='rgba(244,114,182,.45)';g.beginPath();g.arc(X(-0.19),Y(0.37),0.05*sc,0,7);g.fill();g.beginPath();g.arc(X(0.19),Y(0.37),0.05*sc,0,7);g.fill();
- g.strokeStyle=INK;g.lineWidth=Math.max(1,sc/120);g.beginPath();g.arc(X(0),Y(0.36),0.06*sc,0.15*Math.PI,0.85*Math.PI);g.stroke();
- g.restore();}
-function drawDolls(){var cv=document.getElementById('mrlDolls');if(!cv)return;var g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
- var B=282,L=[[130,128,'숫자 1,024개'],[318,88,'앞 256개'],[455,58,'앞 64개']];
- L.forEach(function(d){doll(g,d[0],B-1.02*d[1],d[1]);g.fillStyle='#1E3A8A';g.font='700 15px Pretendard, sans-serif';g.textAlign='center';g.fillText(d[2],d[0],B+26);});
- g.fillStyle='#64748B';g.font='700 26px sans-serif';g.fillText('›',236,B-80);g.fillText('›',395,B-55);
- g.font='14px Pretendard, sans-serif';g.fillText('작아져도 똑 닮은 하루',300,32);}
-var ord='m';
-function drawPlane(){var cv=document.getElementById('mrlPlane');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,Hh=cv.height;g.clearRect(0,0,W,Hh);
- var O=[W/2,Hh/2+20],U=150;
- g.strokeStyle='#E5E7EB';g.lineWidth=1;for(var i=-2;i<=2;i++){g.beginPath();g.moveTo(O[0]+i*U*0.9,8);g.lineTo(O[0]+i*U*0.9,Hh-8);g.stroke();}for(var i=-1;i<=1;i++){g.beginPath();g.moveTo(8,O[1]+i*U*0.9);g.lineTo(W-8,O[1]+i*U*0.9);g.stroke();}
+function plane(id,ord,k,tb){var cv=document.getElementById(id);if(!cv)return;var g=cv.getContext('2d'),W=cv.width,Hh=cv.height;g.clearRect(0,0,W,Hh);g.fillStyle='#fff';g.fillRect(0,0,W,Hh);
+ var U=215,O=[W/2,Hh/2+0.39*U];
+ g.strokeStyle='#E5E7EB';g.lineWidth=1;for(var i=-3;i<=3;i++){g.beginPath();g.moveTo(O[0]+i*U*0.5,8);g.lineTo(O[0]+i*U*0.5,Hh-8);g.stroke();}for(var i=-2;i<=3;i++){g.beginPath();g.moveTo(8,O[1]-i*U*0.5);g.lineTo(W-8,O[1]-i*U*0.5);g.stroke();}
  g.strokeStyle='#94A3B8';g.beginPath();g.moveTo(8,O[1]);g.lineTo(W-8,O[1]);g.moveTo(O[0],8);g.lineTo(O[0],Hh-8);g.stroke();
  g.fillStyle='#94A3B8';g.font='12px sans-serif';g.fillText('x',W-18,O[1]-6);g.fillText('y',O[0]+6,16);
- var order=ord==='m'?ORD_M:ORD_S,k=+document.getElementById('mrlK').value;
- g.save();g.globalAlpha=.22;doll(g,O[0],O[1]-OY*0,U);g.restore();
- var L=[[N,1.0,'#1E3A8A','rgba(249,168,212,.18)'],[32,0.66,'#C2410C','rgba(96,165,250,.28)'],[k,0.38,'#178A50','rgba(244,114,182,.35)']];
- L.forEach(function(l){var P=recon(order,l[0],240),c0=C[0];g.beginPath();P.forEach(function(p,i){var x=O[0]+(c0[0]+(p[0]-c0[0])*l[1])*U,y=O[1]-(c0[1]+(p[1]-c0[1])*l[1]-OY*0)*U;i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();g.fillStyle=l[3];g.fill();g.strokeStyle=l[2];g.lineWidth=2.2;g.stroke();});
- document.getElementById('mrlKV').textContent='앞 '+(2*k)+'개';
- var rows=[['바깥',2*N,'#1E3A8A',N],['가운데',64,'#C2410C',32],['가장 안쪽',2*k,'#178A50',k]];
- var h='<tr><th>인형</th><th>쓴 숫자</th><th>저장</th><th>닮은 정도</th></tr>';
- rows.forEach(function(r){h+='<tr><td><span style="color:'+r[2]+';font-weight:700">■</span> '+r[0]+'</td><td class="v">'+r[1]+'개</td><td class="v">'+(r[1]/(2*N)*100).toFixed(r[1]<8?1:0)+'%</td><td class="v">'+sim(order,r[3]).toFixed(0)+'%</td></tr>';});
- document.getElementById('mrlTb').innerHTML=h;
- document.getElementById('mrlOrdM').className='bt'+(ord==='m'?' primary':'');document.getElementById('mrlOrdS').className='bt'+(ord==='s'?' primary':'');}
-document.addEventListener('click',function(e){if(e.target.id==='mrlOrdM'){ord='m';drawPlane();}if(e.target.id==='mrlOrdS'){ord='s';drawPlane();}});
-document.addEventListener('input',function(e){if(e.target.id==='mrlK')drawPlane();});
-function init(){drawDolls();drawPlane();}
-if(document.readyState==='complete')init();else window.addEventListener('load',init);
+ HB.bot(g,O[0]-0.65*U,O[1]-0.936*U,1.3*U,{max:0,alpha:function(){return .28;}});
+ var order=ord==='m'?OM:OS,c0=C[0];
+ var L=[[N,1.0,'#1E3A8A','rgba(234,88,12,.10)'],[32,0.66,'#C2410C','rgba(234,88,12,.20)'],[k,0.38,'#178A50','rgba(236,72,153,.30)']];
+ L.forEach(function(l){var P=recon(order,l[0],260);g.beginPath();P.forEach(function(p,i){var x=O[0]+(c0[0]+(p[0]-c0[0])*l[1])*U,y=O[1]-(c0[1]+(p[1]-c0[1])*l[1])*U;i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();g.fillStyle=l[3];g.fill();g.strokeStyle=l[2];g.lineWidth=2.4;g.stroke();});
+ if(tb){var rows=[['바깥',2*N,'#1E3A8A',N],['가운데',64,'#C2410C',32],['가장 안쪽',2*k,'#178A50',k]];
+  var h='<tr><th>하루봇</th><th>쓴 숫자</th><th>저장</th><th>닮은 정도</th></tr>';
+  rows.forEach(function(r){h+='<tr><td><span style="color:'+r[2]+';font-weight:700">■</span> '+r[0]+'</td><td class="v">'+r[1]+'개</td><td class="v">'+(r[1]/(2*N)*100).toFixed(r[1]<8?1:0)+'%</td><td class="v">'+sim(order,r[3]).toFixed(0)+'%</td></tr>';});
+  tb.innerHTML=h;}}
+return {plane:plane,N:N};
 })();
+function hbRow(id,list,labelY){var cv=document.getElementById(id);if(!cv)return;var g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ list.forEach(function(d){HB.bot(g,d[0],d[1],d[2],{max:d[4]==null?2:d[4],faces:['smile','spark','proud','think']});if(d[3]){g.fillStyle='#1E3A8A';g.font='700 15px Pretendard, sans-serif';g.textAlign='center';g.fillText(d[3],d[0]+d[2]/2,labelY);}});}
+
+(function(){var ord='m';
+function pl(){var r=document.getElementById('mrlK');if(!r)return;var k=+r.value;document.getElementById('mrlKV').textContent='앞 '+(2*k)+'개';HBF.plane('mrlPlane',ord,k,document.getElementById('mrlTb'));
+ document.getElementById('mrlOrdM').className='bt'+(ord==='m'?' primary':'');document.getElementById('mrlOrdS').className='bt'+(ord==='s'?' primary':'');}
+document.addEventListener('click',function(e){if(e.target.id==='mrlOrdM'){ord='m';pl();}if(e.target.id==='mrlOrdS'){ord='s';pl();}});
+document.addEventListener('input',function(e){if(e.target.id==='mrlK')pl();});
+function all(){hbRow('mrlDolls',[[16,74,230,'숫자 1,024개',2],[272,150,140,'앞 256개',2],[440,205,84,'앞 64개',1]],300);(function(){var cv=document.getElementById('mrlDolls');if(!cv)return;var g=cv.getContext('2d');g.fillStyle='#64748B';g.font='700 26px sans-serif';g.textAlign='center';g.fillText('›',260,225);g.fillText('›',427,252);g.font='14px Pretendard, sans-serif';g.fillText('작아져도 똑 닮은 하루봇',300,28);})();pl();}
+HB.ready(all);if(document.readyState==='complete')all();else window.addEventListener('load',all);})();
 </script>
-</body></html>
+<script>/* ③-5 실제 워드벡터 (예문 400개로 직접 계산 · PPMI + SVD) */
+(function(){var D={"V": ["강아지", "고양이", "꼬리", "사료", "산책", "토끼", "국물", "김밥", "라면", "맛집", "배달", "젓가락", "매수", "주가", "차트", "코스피", "투자", "폭락", "기온", "맑음", "비", "우산", "장마", "태풍", "많이", "보다", "오늘", "정말", "좋다"], "topic": {"강아지": "동물", "고양이": "동물", "꼬리": "동물", "사료": "동물", "산책": "동물", "토끼": "동물", "국물": "음식", "김밥": "음식", "라면": "음식", "맛집": "음식", "배달": "음식", "젓가락": "음식", "매수": "주식", "주가": "주식", "차트": "주식", "코스피": "주식", "투자": "주식", "폭락": "주식", "기온": "날씨", "맑음": "날씨", "비": "날씨", "우산": "날씨", "장마": "날씨", "태풍": "날씨", "많이": "공통", "보다": "공통", "오늘": "공통", "정말": "공통", "좋다": "공통"}, "E": [[-1.0953, -0.3091, -0.0179, 0.0204, 0.1495, -0.3481, 0.0954, 0.0502, -0.24, 0.0701, 0.4594, 0.0144, -0.4229, -0.6468, 0.3329, 0.2837], [-1.1377, -0.3366, -0.0265, 0.0241, 0.0608, -0.3033, 0.953, 0.174, -0.0481, -0.0602, 0.0036, -0.0062, 0.4962, 0.2773, 0.0101, -0.0379], [-1.063, -0.2948, -0.0213, 0.0252, -0.3927, 0.591, 0.0227, 0.0471, 0.3421, -0.0315, -0.0487, -0.0676, 0.0686, -0.2499, -0.0174, 0.1175], [-1.1202, -0.3192, -0.0215, 0.0277, 0.3951, -0.0417, -0.693, -0.2435, -0.0297, -0.0879, -0.4278, 0.0344, 0.3584, 0.2954, 0.37, 0.2547], [-1.0989, -0.3046, -0.0184, 0.0174, 0.0301, -0.2531, -0.5463, -0.0615, -0.231, 0.0599, 0.4396, -0.0499, 0.117, 0.0442, -0.6356, -0.3752], [-1.0986, -0.3094, -0.0165, 0.0214, -0.2857, 0.4032, 0.0827, 0.0541, 0.2617, 0.0488, -0.3559, 0.0493, -0.6426, 0.2286, -0.0485, -0.2726], [-0.2057, 0.7883, -0.7886, 0.068, -0.367, 0.1199, 0.0088, -0.1358, -0.4861, 0.7751, -0.1753, -0.4061, 0.1421, -0.0464, 0.0475, 0.0653], [-0.1951, 0.7287, -0.7434, 0.0598, 0.1437, -0.19, -0.015, 0.0872, 0.0471, 0.0307, 0.0216, -0.2215, -0.2185, 0.2979, 0.2862, -0.316], [-0.1862, 0.7263, -0.7173, 0.0669, -0.0804, -0.0257, 0.0301, -0.1912, -0.1291, 0.064, -0.0754, 0.7204, 0.1011, -0.0957, 0.0302, -0.04], [-0.1927, 0.7467, -0.7529, 0.0696, 0.3088, -0.1041, 0.046, -0.0212, 0.1562, -0.3782, -0.2317, -0.0628, -0.3463, -0.1587, -0.2336, 0.1846], [-0.2052, 0.7543, -0.7632, 0.0645, 0.1325, -0.0109, -0.0409, 0.1087, 0.3836, -0.3109, 0.0475, -0.5795, 0.2264, -0.2373, -0.1591, 0.0316], [-0.1974, 0.7238, -0.7329, 0.0595, -0.1683, 0.1981, -0.0866, 0.1314, 0.1221, -0.2336, 0.458, 0.6054, 0.1296, 0.179, 0.0568, 0.0097], [-0.1624, 0.506, 0.4834, -0.817, 0.5169, 0.3733, 0.2369, -0.5912, -0.091, 0.1316, 0.0624, 0.0703, -0.0776, -0.0944, -0.0444, -0.1622], [-0.1634, 0.4857, 0.4631, -0.8027, -0.2824, -0.1083, -0.1204, 0.3171, -0.0571, -0.0126, 0.1066, -0.0452, -0.1439, 0.3622, 0.0186, 0.5299], [-0.1751, 0.4944, 0.4579, -0.8005, 0.1097, 0.2062, -0.0222, -0.0828, 0.1071, 0.0352, 0.5202, -0.2234, -0.0712, 0.3047, 0.3694, -0.1599], [-0.1727, 0.5051, 0.4629, -0.8049, -0.1787, -0.1018, -0.1044, 0.149, 0.1038, -0.0891, -0.2196, 0.0516, 0.2814, -0.4758, 0.2569, -0.5595], [-0.1657, 0.5002, 0.4659, -0.8108, -0.3535, -0.4604, -0.1552, 0.3693, -0.0462, -0.0684, -0.3543, 0.1181, -0.0509, -0.1188, -0.004, 0.0098], [-0.1647, 0.4942, 0.4626, -0.8061, 0.1108, 0.07, 0.0927, -0.1537, 0.0096, 0.0114, -0.0634, 0.0237, 0.05, -0.0146, -0.5764, 0.3048], [-0.1411, 0.5006, 0.602, 0.6893, 0.3527, 0.2048, -0.0647, 0.3931, 0.1358, 0.333, 0.0206, 0.1157, 0.0984, -0.1465, 0.0662, 0.2137], [-0.1472, 0.5181, 0.5982, 0.6914, 0.1935, -0.2697, -0.0232, 0.0092, 0.6213, 0.5299, -0.027, 0.1429, -0.0152, -0.0013, -0.0614, -0.038], [-0.1472, 0.5111, 0.5867, 0.6738, -0.3637, 0.1807, -0.0246, -0.3425, -0.1538, -0.3845, 0.1141, -0.1295, 0.1925, -0.1582, 0.154, 0.1731], [-0.1478, 0.5257, 0.6243, 0.714, 0.1577, 0.287, -0.0438, 0.5084, -0.3002, 0.0258, 0.0116, 0.0228, 0.0298, -0.0057, -0.1667, -0.1854], [-0.1401, 0.5191, 0.6232, 0.7151, 0.0809, 0.0813, 0.0647, 0.0155, -0.559, -0.4501, -0.1905, -0.0791, -0.1853, 0.0948, 0.0351, -0.1781], [-0.1422, 0.5207, 0.6121, 0.6967, -0.4469, -0.4422, 0.0402, -0.6472, 0.2881, -0.038, 0.0763, -0.0478, -0.1009, 0.1231, -0.0007, 0.0112], [-0.2448, 0.2595, 0.0264, 0.0156, 0.3644, -0.399, 0.1318, -0.0438, -0.1281, 0.0174, -0.2064, 0.0574, -0.194, 0.1102, -0.0144, -0.0078], [-0.222, 0.177, 0.0863, -0.1531, 0.2541, 0.2049, 0.1501, -0.0875, 0.0681, -0.0775, -0.2019, 0.0147, 0.1912, -0.0678, 0.0109, 0.0948], [-0.1822, 0.1923, 0.1627, 0.0883, -0.3225, -0.143, 0.0957, 0.0513, 0.0558, -0.0264, 0.033, -0.0656, 0.1028, 0.1118, -0.0831, -0.0197], [-0.2619, 0.2392, -0.1194, -0.041, -0.1896, 0.1606, 0.0955, -0.0756, -0.2832, 0.1032, -0.0855, 0.1388, -0.0924, 0.036, -0.0953, 0.1401], [-0.1004, 0.3905, 0.0424, 0.0548, 0.1293, 0.1313, -0.0159, 0.2605, 0.0297, -0.0412, 0.2041, -0.1337, -0.024, 0.2079, 0.0367, 0.0667]], "share": [0.2455, 0.2049, 0.1834, 0.1801, 0.0172, 0.0153, 0.0137, 0.0132, 0.0123, 0.0112, 0.0106, 0.0101, 0.0092, 0.0089, 0.0079, 0.0078], "n": 29, "sents": 400, "ex": ["꼬리 산책 강아지 보다", "배달 젓가락 라면 국물", "매수 투자 코스피 주가 보다 좋다"]};var V=D.V,E=D.E,ix={};V.forEach(function(w,i){ix[w]=i;});
+var COL={'동물':'#C2410C','음식':'#178A50','주식':'#1E3A8A','날씨':'#7C3AED','공통':'#94A3B8'},q='고양이';
+function nb(w,k){var a=E[ix[w]].slice(0,k),na=Math.hypot.apply(null,a)||1e-9,o=[];V.forEach(function(v,j){if(v===w)return;var b=E[j].slice(0,k),nb=Math.hypot.apply(null,b)||1e-9,s=0;for(var i=0;i<k;i++)s+=a[i]*b[i];o.push([v,s/na/nb]);});o.sort(function(x,y){return y[1]-x[1];});return o.slice(0,3);}
+function bars(){var cv=document.getElementById('wvBar');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,k=+document.getElementById('wvK').value;g.clearRect(0,0,W,H);
+ var n=D.share.length,bw=(W-10)/n,mx=Math.max.apply(null,D.share);
+ D.share.forEach(function(v,i){var h=(H-20)*v/mx;g.fillStyle=i<k?'#C2410C':'#CBD5E1';g.fillRect(5+i*bw+2,H-14-h,bw-4,h);});
+ g.fillStyle='#64748B';g.font='11px sans-serif';g.textAlign='left';g.fillText('1번',5,H-2);g.textAlign='right';g.fillText('16번 숫자',W-4,H-2);
+ var cum=0;for(var i=0;i<k;i++)cum+=D.share[i];g.textAlign='right';g.fillStyle='#A6390C';g.font='700 12px sans-serif';g.fillText('앞 '+k+'개 = 정보의 '+Math.round(cum*100)+'%',W-4,11);}
+function scat(){var cv=document.getElementById('wvScat');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,k=+document.getElementById('wvK').value;g.clearRect(0,0,W,H);
+ var rows=[];['동물','음식','주식','날씨'].forEach(function(t){V.filter(function(w){return D.topic[w]===t;}).slice(0,4).forEach(function(w){rows.push(w);});});
+ if(rows.indexOf(q)<0)rows.unshift(q);
+ var near=nb(q,k).map(function(x){return x[0];});near.forEach(function(w){if(rows.indexOf(w)<0)rows.push(w);});rows=rows.slice(0,19);
+ var L=64,T=18,cw=(W-L-8)/16,rh=(H-T-4)/rows.length,mx=0;E.forEach(function(e){e.forEach(function(v){mx=Math.max(mx,Math.abs(v));});});
+ g.font='11px sans-serif';g.fillStyle='#64748B';g.textAlign='center';for(var j=0;j<16;j++)g.fillText(j+1,L+j*cw+cw/2,12);
+ rows.forEach(function(w,r){var e=E[ix[w]],y=T+r*rh;
+  for(var j=0;j<16;j++){var v=e[j]/mx,a=Math.min(1,Math.abs(v)*1.6);g.fillStyle=v>=0?'rgba(215,48,31,'+a+')':'rgba(43,108,176,'+a+')';g.fillRect(L+j*cw+1,y+1,cw-2,rh-2);}
+  g.fillStyle=COL[D.topic[w]];g.font=(w===q?'700 ':'')+'12px Pretendard, sans-serif';g.textAlign='right';g.fillText(w,L-6,y+rh*0.72);
+  if(w===q||near.indexOf(w)>=0){g.strokeStyle=w===q?'#111':'#F59E0B';g.lineWidth=2;g.strokeRect(L,y+0.5,cw*k,rh-1);}});
+ g.fillStyle='rgba(241,245,249,.82)';g.fillRect(L+k*cw,T,W-L-k*cw,H-T);
+ if(k<16){g.fillStyle='#64748B';g.font='700 12px sans-serif';g.textAlign='center';g.fillText('잘라 냄 (안 씀)',L+k*cw+(W-L-k*cw)/2,T+(H-T)/2);}
+ g.strokeStyle='#C2410C';g.lineWidth=2;g.beginPath();g.moveTo(L+k*cw,T-4);g.lineTo(L+k*cw,H);g.stroke();}
+function out(){var k=+document.getElementById('wvK').value;document.getElementById('wvKV').textContent=k+'개';
+ var a=nb(q,k),full=nb(q,16),t=D.topic[q],good=a.filter(function(x){return D.topic[x[0]]===t;}).length;
+ document.getElementById('wvOut').innerHTML='“<b>'+q+'</b>”과 가까운 낱말 (숫자 앞 '+k+'개): '+a.map(function(x){return '<b style="color:'+COL[D.topic[x[0]]]+'">'+x[0]+'</b> '+x[1].toFixed(2);}).join(' · ')+
+  '<br><span class="tiny">같은 주제 '+good+'/3 · 원핫이면 어떤 두 낱말도 0(닮음 정보 없음) · 16개 다 쓰면: '+full.map(function(x){return x[0];}).join(' · ')+'</span>';
+ [].forEach.call(document.querySelectorAll('.wv-w'),function(b){b.className='bt wv-w'+(b.textContent===q?' primary':'');});bars();scat();}
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('wv-w')){q=e.target.textContent;out();}});
+document.addEventListener('input',function(e){if(e.target.id==='wvK')out();});
+if(document.readyState==='complete')out();else window.addEventListener('load',out);})();
+</script></body></html>
