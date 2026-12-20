@@ -31,7 +31,7 @@ def patch_js(js):
 def annex_data(lang):
     T = factory.TALKS
     if lang == 'ko':
-        return {'name': '별관 · 발표장', 'sub': '실제 발표 슬라이드 %d편 · 누르면 이동' % len(T), 'href': '#talks',
+        return {'name': '별관 · 발표장', 'sub': '실제 발표 자료 %d편 · 누르면 이동' % len(T), 'href': '#talks',
                 'talks': [{'wk': '%d주차' % t['week'], 'col': t['col'], 'title': t['title']} for t in T]}
     d = I18N[lang]
     return {'name': d['lt'], 'sub': d['ls'] % len(T), 'href': '#talks',

@@ -232,7 +232,7 @@ def _scripts(cfg):
             '<script type="application/json" id="gf-data">%s</script><script type="module">%s</script>') % (THREE_VER, THREE_VER, J, _asset('factory3d.js'))
 
 
-# 별관 · 발표장 — 안상선이 실제 스터디 날 발표한 슬라이드 (해설 페이지와 따로 묶음). 새 발표는 여기에 한 줄 추가.
+# 별관 · 발표장 — 안상선이 실제 스터디 날 발표한 슬라이드와 함께 띄운 별지 · 연습 페이지 (해설 페이지와 따로 묶음). 새 발표는 여기에 한 줄 추가.
 TALK3 = 'https://adminmrobo.github.io/inference_engineering_study_week_02_textbook_ch02_p3_to_end_slide/'
 TALKS = [
     {'week': 3, 'kind': '교재', 'range': '2장 2.3–2.5', 'col': '#5ee39c',
@@ -245,10 +245,20 @@ TALKS = [
      'desc': '그림 읽기(VLM) · 임베딩 · 음성 인식 · 음성 합성 · 그림 · 영상 생성을 움직이는 계기판으로.',
      'links': [('슬라이드 열기', 'week_08_textbook_ch06/slides.html')],
      'read': 'week_08_textbook_ch06/'},
+    {'week': 8, 'kind': '교재', 'range': '6장 별지 · 임베딩', 'col': '#ffb3d1',
+     'title': '별지 · 하루 마트료시카로 보는 임베딩 줄이기',
+     'desc': '하루 그림을 점 1,024 → 256 → 64 → 16개로 줄이며 보는 마트료시카 임베딩 — 인형 열기 · 열지도 · 좌표평면 · 실제 워드벡터.',
+     'links': [('별지 열기', 'week_08_textbook_ch06/matryoshka.html')],
+     'read': 'week_08_textbook_ch06/'},
     {'week': 9, 'kind': '논문', 'range': 'AgentDojo (NeurIPS 2024)', 'col': '#ef5b5b',
      'title': 'AgentDojo · 쉬운 슬라이드 — 남이 쓴 글은 명령이 아니다',
      'desc': '도구를 쓰는 AI가 남이 쓴 글 속 숨은 명령에 속는지, 세 점수와 방어 넷을 계기판으로.',
      'links': [('슬라이드 열기', 'week_09_article_01/slide/')],
+     'read': 'week_09_article_01/'},
+    {'week': 9, 'kind': '논문', 'range': 'AgentDojo 연습 도장', 'col': '#f59a6b',
+     'title': 'AgentDojo 연습 도장 — 숨은 명령으로 AI 속여 보고, 막아 보기',
+     'desc': '레포트 흰 글씨 · 과제 함정 문구 · 시험지 특수 잉크 · 서명한 메일로 AI 비서를 100번 돌려 보고, 방어를 켜 봅니다.',
+     'links': [('연습 도장 열기', 'week_09_article_01/dojo/')],
      'read': 'week_09_article_01/'},
 ]
 
@@ -262,7 +272,7 @@ def talks_hall():
            ''.join('<a class="%s" href="%s">%s</a>' % ('main' if k == 0 else 'sub', u, lb) for k, (lb, u) in enumerate(t['links'])), t['read'])
         for t in TALKS)
     return ('<div class="gf-hallw"><div class="gf-hall" id="talks" aria-label="별관 · 발표장"><div class="gf-hall-head"><p class="gf-eye">ANNEX · 별관 발표장</p>'
-            '<h3>실제 스터디 발표 자료</h3><p>공장 옆 별관입니다. 읽는 해설 페이지와 따로, <b>안상선이 스터디 날 화면에 띄워 직접 발표한 슬라이드</b>만 발표 순서대로 모았습니다. '
+            '<h3>실제 스터디 발표 자료</h3><p>공장 옆 별관입니다. 읽는 해설 페이지와 따로, <b>안상선이 스터디 날 화면에 띄워 직접 발표한 슬라이드</b>와 함께 띄운 별지 · 연습 페이지를 발표 순서대로 모았습니다. '
             '슬라이드는 ← → 로 넘깁니다.</p></div><div class="gf-hall-row">%s</div></div>' % cards)
 
 
@@ -282,7 +292,7 @@ def index_section(root):
             '<div class="gf-err" id="gf-err">3D 건물을 불러오지 못했습니다 (three.js 연결이나 WebGL 지원 확인). 오른쪽 층 목록으로 그대로 둘러볼 수 있어요.</div>'
             '<div class="gf-tools"><button type="button" class="gf-bt" id="gf-all">건물 전체</button><a class="gf-bt gf-bt-hall" href="#talks">별관 · 발표장 →</a><span class="gf-hint" id="gf-hint">끌어서 돌리기 · 휠로 확대 · 층을 누르면 열림</span></div></div>'
             '<aside class="gf-side"><div class="gf-guide"><img alt="" aria-hidden="true" src="%s"><div><b>인턴 시아 · 층 안내</b><p id="gf-say">어서 오세요. 엘리베이터 버튼으로 층을 고르면 그 층에서 일어나는 공정과 해설을 안내해 드려요. 불이 켜진 층은 지금 읽을 수 있는 층이고, 회색 층은 공사 중이에요.</p></div></div>'
-            '<a class="gf-hall-link" href="#talks"><b>별관 · 발표장</b><span>실제 스터디에서 발표한 슬라이드 %d편</span><i>→</i></a>'
+            '<a class="gf-hall-link" href="#talks"><b>별관 · 발표장</b><span>실제 스터디 발표 자료 %d편</span><i>→</i></a>'
             '<div class="gf-lift" id="gf-lift" role="group" aria-label="층 고르기 (엘리베이터)"></div><div class="gf-info" id="gf-info" aria-live="polite"></div>'
             '<div class="gf-legend"><span><i style="background:#5ee39c"></i>연구실판 완성</span><span><i style="background:#82b8ff"></i>원본 그대로</span><span><i style="background:#f1b646"></i>다시 만드는 중</span><span><i style="background:#4a4e6a"></i>공사 중(준비 중)</span></div>'
             '</aside></div>%s%s'
