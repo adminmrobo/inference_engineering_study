@@ -989,18 +989,18 @@ for(var i=rest.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var tmp=rest[i];r
 var ORD_S=[0].concat(rest);
 function recon(order,m,M){var P=[];for(var n=0;n<M;n++){var t=n/M,x=0,y=0;for(var i=0;i<m;i++){var k=order[i],c=C[k],a=2*Math.PI*k*t;x+=c[0]*Math.cos(a)-c[1]*Math.sin(a);y+=c[0]*Math.sin(a)+c[1]*Math.cos(a);}P.push([x,y]);}return P;}
 function sim(order,m){var P=recon(order,m,N),e=0,b=0,c0=C[0];for(var n=0;n<N;n++){e+=Math.hypot(P[n][0]-Z[n][0],P[n][1]-Z[n][1]);b+=Math.hypot(Z[n][0]-c0[0],Z[n][1]-c0[1]);}return Math.max(0,1-e/b)*100;}
-var HAIR1='#F472B6',HAIR2='#60A5FA',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937';
+var HAIR1='#F472B6',HAIR2='#2B3A8C',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937';
 function doll(g,cx,cy,sc){ // 하루 인형 (원래 모양)
  function X(x){return cx+x*sc;}function Y(y){return cy-y*sc;}
  g.save();g.lineWidth=Math.max(1,sc/90);g.strokeStyle=INK;
  g.fillStyle=DRESS;g.beginPath();g.ellipse(X(0),Y(-0.30),0.60*sc,0.72*sc,0,0,7);g.fill();g.stroke();
  g.fillStyle='#FCE7F3';g.beginPath();g.ellipse(X(0),Y(-0.42),0.34*sc,0.40*sc,0,0,7);g.fill();
  g.fillStyle='#EC4899';for(var i=-1;i<=1;i++){g.beginPath();g.arc(X(i*0.14),Y(-0.40+Math.abs(i)*0.05),0.07*sc,0,7);g.fill();}
- g.fillStyle=HAIR2;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR1;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
  g.fillStyle=HAIR1;g.beginPath();g.arc(X(0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
- g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR1;g.beginPath();g.ellipse(X(-0.34),Y(0.12),0.12*sc,0.40*sc,0.12,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(X(0.34),Y(0.12),0.12*sc,0.40*sc,-0.12,0,7);g.fill();g.stroke();g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
  g.fillStyle=SKIN;g.beginPath();g.ellipse(X(0),Y(0.45),0.30*sc,0.27*sc,0,0,7);g.fill();
- g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.12),Y(0.70),0.20*sc,0.09*sc,-0.3,0,7);g.fill();
+ g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.10),Y(0.70),0.07*sc,0.16*sc,0.5,0,7);g.fill();
  g.fillStyle='#334155';g.beginPath();g.arc(X(-0.43),Y(0.48),0.12*sc,0,7);g.fill();g.beginPath();g.arc(X(0.43),Y(0.48),0.12*sc,0,7);g.fill();
  g.strokeStyle='#334155';g.lineWidth=Math.max(1.5,sc/40);g.beginPath();g.arc(X(0),Y(0.52),0.44*sc,Math.PI*1.08,Math.PI*1.92);g.stroke();
  g.fillStyle=INK;g.beginPath();g.ellipse(X(-0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();g.beginPath();g.ellipse(X(0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();

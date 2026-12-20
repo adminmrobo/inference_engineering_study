@@ -148,7 +148,7 @@ input[type=range]{accent-color:var(--navy)}
 <h1 style="font-size:54px;margin:.3em 0 .2em">하루 <span class="g">마트료시카</span><br><span style="font-size:32px;color:var(--muted)">матрёшка · Matryoshka — 인형 안에 똑 닮은 인형</span></h1>
 <p class="lead" style="max-width:780px">임베딩 숫자를 잘라 써도 뜻이 남는 까닭을, 하루 인형을 열고 줄여 보며 알아봐요.</p>
 <div style="display:flex;gap:28px;align-items:flex-end;margin-top:14px"><canvas id="mrlCover" width="520" height="250"></canvas>
-<div class="tiny" style="line-height:1.9">① 어? 왜 갑자기 마트료시카?<br>② 인형을 열어 보세요<br>③ 좌표평면에서 잘라 쓰기<br><br>← → 넘기기 · 본 슬라이드: <a href="slides.html" target="_blank" rel="noopener">Modalities (다품종 라인)</a><br>글 · 안상선 ((주)M-Robo 대표)</div></div>
+<div class="tiny" style="line-height:1.9">① 어? 왜 갑자기 마트료시카?<br>② 인형을 열어 보세요<br>③ 끝없이 나오는 하루 (열지도)<br>④ 좌표평면에서 잘라 쓰기<br><br>← → 넘기기 · 본 슬라이드: <a href="slides.html" target="_blank" rel="noopener">Modalities (다품종 라인)</a><br>글 · 안상선 ((주)M-Robo 대표)</div></div>
 </section><section class="slide" id="sMrl1" data-title="③-3 어? 왜 갑자기 마트료시카(матрёшка)?" data-sec="6.2.1" data-note="앞 장 제목에 갑자기 마트료시카라는 러시아 말이 나왔습니다. 왜 여기서 나올까요? 문장 하나를 숫자 1,024개로 적는다고 해 봅시다. 문서가 100만 개면 숫자가 10억 2,400만 개, 숫자 하나에 4바이트면 약 4.1GB입니다. 검색할 때마다 이 숫자를 다 비교해야 하니 무겁습니다. 앞 256개만 쓰면 약 1GB, 비교 계산도 4분의 1입니다. 그런데 보통 모델은 잘라 쓰면 뜻이 망가집니다. 그래서 처음부터 중요한 뜻을 앞쪽 숫자에 몰아 담도록 학습시킵니다. 그러면 긴 숫자 줄 안에 짧은 숫자 줄이 들어 있고, 짧은 쪽도 원래 뜻을 닮습니다. 큰 인형 안에 똑 닮은 작은 인형이 든 마트료시카와 같아서 이 이름이 붙었습니다.">
 <div class="kicker">질문 <span class="sec">교재 6.2.1 · 슬라이드 ③-2 제목에 나온 낯선 낱말</span></div><h2>어? 임베딩 이야기에 왜 갑자기 <span class="g">마트료시카(матрёшка, Matryoshka)</span>가?</h2>
 <div class="row"><div class="col" style="flex:.95"><div class="fig"><canvas id="mrlDolls" width="560" height="330"></canvas></div><div class="tiny" style="text-align:center">마트료시카 = 큰 인형 안에 <b>똑 닮은 작은 인형</b>이 겹겹이 든 러시아 나무 인형 (하루 버전)</div></div>
@@ -170,6 +170,17 @@ input[type=range]{accent-color:var(--navy)}
 <div class="mx-step"><span class="h">너무 작으면?</span><p>16개쯤이면 세부가 흐려져요. 그래서 실제로는 저장 · 속도와 정확도를 저울질해 길이를 골라요</p></div>
 </div></div>
 <div class="mx-take"><b class="l">한 줄로</b>마트료시카 임베딩 = 안에서 꺼낸 작은 인형도 <b>바깥 인형을 닮게</b> 만든 숫자 줄</div>
+</section><section class="slide" id="m3">
+<div class="kicker">놀이 <span class="sec">열지도로 보는 끝없는 하루</span></div><h2>인형 안에 인형이 <span class="g">계속</span> — 색은 그 숫자가 얼마나 중요한지</h2>
+<div class="row"><div class="col" style="flex:1.5"><div class="fig" style="padding:0;overflow:hidden"><canvas id="mrlHeat" width="760" height="440"></canvas></div></div>
+<div class="col" style="gap:10px">
+<div class="mx-calc"><div style="display:flex;gap:8px"><button class="bt primary" id="mrlHeatBt">❚❚ 멈추기</button></div>
+<div id="mrlHeatTxt" style="margin-top:10px;line-height:1.7"></div></div>
+<div class="mx-step"><span class="h">색 읽는 법</span><p><span style="color:#D7301F;font-weight:700">빨강</span> = 앞쪽 숫자 · 큰 뜻(중요) → <span style="color:#2B6CB0;font-weight:700">파랑</span> = 뒤쪽 숫자 · 세부</p></div>
+<div class="mx-step"><span class="h">화살표</span><p>뒤쪽 숫자부터 잘라 내는 방향. 바깥(파랑)을 벗겨도 안쪽(빨강) 하루가 남아요</p></div>
+<div class="mx-step"><span class="h">한 겹마다</span><p>숫자 ¼ · 1,024 → 256 → 64 → 16 → …</p></div>
+</div></div>
+<div class="mx-take"><b class="l">한 줄로</b>중요한 뜻일수록 <b>안쪽(앞쪽 숫자)</b>에 — 그래서 바깥을 잘라 내도 하루가 남아요.</div>
 </section><section class="slide" id="sMrl2" data-title="③-4 좌표평면에서 보기 — 하루 인형을 숫자로 줄이기" data-sec="6.2.1" data-note="하루 인형의 윤곽을 좌표평면 위 숫자 256개로 적었습니다. 마트료시카 순서는 앞쪽 숫자에 큰 모양을, 뒤쪽 숫자에 세부를 담습니다. 바깥 인형은 숫자 256개를 다 쓰고, 가운데 인형은 앞 64개, 가장 안쪽 인형은 슬라이더로 고른 개수만 씁니다. 마트료시카 순서에서는 숫자를 16개만 남겨도 하루를 닮지만, 섞인 순서에서는 같은 개수로도 모양이 망가집니다. 임베딩도 같습니다. 앞쪽에 큰 뜻을 모아 두면 잘라 써도 비슷한 문서를 찾습니다. 이 그림은 원리를 보이려는 도형 예시이고, 실제 임베딩 숫자는 윤곽이 아니라 뜻을 담습니다.">
 <div class="kicker">좌표평면 <span class="sec">마트료시카를 도형으로 보기</span></div><h2>하루 인형 윤곽을 <span class="g">숫자 256개</span>로 적고, 앞에서부터 잘라 쓰기</h2>
 <div class="row"><div class="col" style="flex:1.1"><div class="fig"><canvas id="mrlPlane" width="600" height="400"></canvas></div></div>
@@ -197,18 +208,18 @@ for(var i=rest.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var tmp=rest[i];r
 var ORD_S=[0].concat(rest);
 function recon(order,m,M){var P=[];for(var n=0;n<M;n++){var t=n/M,x=0,y=0;for(var i=0;i<m;i++){var k=order[i],c=C[k],a=2*Math.PI*k*t;x+=c[0]*Math.cos(a)-c[1]*Math.sin(a);y+=c[0]*Math.sin(a)+c[1]*Math.cos(a);}P.push([x,y]);}return P;}
 function sim(order,m){var P=recon(order,m,N),e=0,b=0,c0=C[0];for(var n=0;n<N;n++){e+=Math.hypot(P[n][0]-Z[n][0],P[n][1]-Z[n][1]);b+=Math.hypot(Z[n][0]-c0[0],Z[n][1]-c0[1]);}return Math.max(0,1-e/b)*100;}
-var HAIR1='#F472B6',HAIR2='#60A5FA',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937';
+var HAIR1='#F472B6',HAIR2='#2B3A8C',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937';
 function doll(g,cx,cy,sc){ // 하루 인형 (원래 모양)
  function X(x){return cx+x*sc;}function Y(y){return cy-y*sc;}
  g.save();g.lineWidth=Math.max(1,sc/90);g.strokeStyle=INK;
  g.fillStyle=DRESS;g.beginPath();g.ellipse(X(0),Y(-0.30),0.60*sc,0.72*sc,0,0,7);g.fill();g.stroke();
  g.fillStyle='#FCE7F3';g.beginPath();g.ellipse(X(0),Y(-0.42),0.34*sc,0.40*sc,0,0,7);g.fill();
  g.fillStyle='#EC4899';for(var i=-1;i<=1;i++){g.beginPath();g.arc(X(i*0.14),Y(-0.40+Math.abs(i)*0.05),0.07*sc,0,7);g.fill();}
- g.fillStyle=HAIR2;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR1;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
  g.fillStyle=HAIR1;g.beginPath();g.arc(X(0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
- g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR1;g.beginPath();g.ellipse(X(-0.34),Y(0.12),0.12*sc,0.40*sc,0.12,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(X(0.34),Y(0.12),0.12*sc,0.40*sc,-0.12,0,7);g.fill();g.stroke();g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
  g.fillStyle=SKIN;g.beginPath();g.ellipse(X(0),Y(0.45),0.30*sc,0.27*sc,0,0,7);g.fill();
- g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.12),Y(0.70),0.20*sc,0.09*sc,-0.3,0,7);g.fill();
+ g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.10),Y(0.70),0.07*sc,0.16*sc,0.5,0,7);g.fill();
  g.fillStyle='#334155';g.beginPath();g.arc(X(-0.43),Y(0.48),0.12*sc,0,7);g.fill();g.beginPath();g.arc(X(0.43),Y(0.48),0.12*sc,0,7);g.fill();
  g.strokeStyle='#334155';g.lineWidth=Math.max(1.5,sc/40);g.beginPath();g.arc(X(0),Y(0.52),0.44*sc,Math.PI*1.08,Math.PI*1.92);g.stroke();
  g.fillStyle=INK;g.beginPath();g.ellipse(X(-0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();g.beginPath();g.ellipse(X(0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();
@@ -243,17 +254,17 @@ if(document.readyState==='complete')init();else window.addEventListener('load',i
 })();
 </script><script>/* 별지: 표지 · 인형 열기 */
 (function(){
-var HAIR1='#F472B6',HAIR2='#60A5FA',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937',DR=['#F9A8D4','#93C5FD','#FDBA74','#86EFAC'];
+var HAIR1='#F472B6',HAIR2='#2B3A8C',SKIN='#FDE7D7',DRESS='#F9A8D4',INK='#1F2937',DR=['#F9A8D4','#93C5FD','#FDBA74','#86EFAC'];
 function doll(g,cx,cy,sc,dress,detail){function X(x){return cx+x*sc;}function Y(y){return cy-y*sc;}
  g.save();g.lineWidth=Math.max(1,sc/90);g.strokeStyle=INK;
  g.fillStyle=dress||DRESS;g.beginPath();g.ellipse(X(0),Y(-0.30),0.60*sc,0.72*sc,0,0,7);g.fill();g.stroke();
  if(detail!==0){g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(X(0),Y(-0.42),0.34*sc,0.40*sc,0,0,7);g.fill();
  g.fillStyle='#EC4899';for(var i=-1;i<=1;i++){g.beginPath();g.arc(X(i*0.14),Y(-0.40+Math.abs(i)*0.05),0.07*sc,0,7);g.fill();}}
- g.fillStyle=HAIR2;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR1;g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
  g.fillStyle=HAIR1;g.beginPath();g.arc(X(0.33),Y(0.90),0.17*sc,0,7);g.fill();g.stroke();
- g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
+ g.fillStyle=HAIR1;g.beginPath();g.ellipse(X(-0.34),Y(0.12),0.12*sc,0.40*sc,0.12,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(X(0.34),Y(0.12),0.12*sc,0.40*sc,-0.12,0,7);g.fill();g.stroke();g.fillStyle=HAIR1;g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.fill();g.stroke();
  g.fillStyle=SKIN;g.beginPath();g.ellipse(X(0),Y(0.45),0.30*sc,0.27*sc,0,0,7);g.fill();
- g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.12),Y(0.70),0.20*sc,0.09*sc,-0.3,0,7);g.fill();
+ g.fillStyle=HAIR2;g.beginPath();g.ellipse(X(-0.10),Y(0.70),0.07*sc,0.16*sc,0.5,0,7);g.fill();
  g.fillStyle='#334155';g.beginPath();g.arc(X(-0.43),Y(0.48),0.12*sc,0,7);g.fill();g.beginPath();g.arc(X(0.43),Y(0.48),0.12*sc,0,7);g.fill();
  g.strokeStyle='#334155';g.lineWidth=Math.max(1.5,sc/40);g.beginPath();g.arc(X(0),Y(0.52),0.44*sc,Math.PI*1.08,Math.PI*1.92);g.stroke();
  g.fillStyle=INK;g.beginPath();g.ellipse(X(-0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();g.beginPath();g.ellipse(X(0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();
@@ -290,4 +301,43 @@ window.show=show;
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);});
 document.getElementById('mPrev').onclick=function(){show(cur-1);};document.getElementById('mNext').onclick=function(){show(cur+1);};
 addEventListener('resize',fit);fit();show(0);})();
+</script><script>/* 별지: 열지도 끝없는 하루 */
+(function(){
+var cv=document.getElementById('mrlHeat');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height;
+function jet(v){v=Math.max(0,Math.min(1,v));var r=Math.max(0,Math.min(1,1.5-Math.abs(4*v-3))),gg=Math.max(0,Math.min(1,1.5-Math.abs(4*v-2))),b=Math.max(0,Math.min(1,1.5-Math.abs(4*v-1)));return [Math.round(r*255),Math.round(gg*235),Math.round(b*255)];}
+function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+var AX=0,AY=-0.12,R=0.62,K=12,NUM=[1024,256,64,16,4,1];
+function sil(X,Y,sc){g.beginPath();g.ellipse(X(0),Y(-0.30),0.60*sc,0.72*sc,0,0,7);g.moveTo(X(0.40),Y(0.52));g.arc(X(0),Y(0.52),0.40*sc,0,7);
+ g.moveTo(X(-0.16),Y(0.90));g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.moveTo(X(0.50),Y(0.90));g.arc(X(0.33),Y(0.90),0.17*sc,0,7);}
+function layer(cx,cy,sc,v,alpha){function X(x){return cx+(x-AX)*sc;}function Y(y){return cy-(y-AY)*sc;}
+ var c=jet(v),c2=jet(Math.min(1,v+0.12));
+ var gr=g.createRadialGradient(X(0),Y(0.1),0.05*sc,X(0),Y(0.1),1.05*sc);gr.addColorStop(0,rgba(c2,alpha));gr.addColorStop(1,rgba(c,alpha));
+ g.save();g.fillStyle=gr;g.strokeStyle='rgba(31,41,55,'+(0.85*alpha)+')';g.lineWidth=Math.max(0.8,sc/110);sil(X,Y,sc);g.fill();
+ g.beginPath();g.ellipse(X(0),Y(-0.30),0.60*sc,0.72*sc,0,0,7);g.stroke();g.beginPath();g.arc(X(0),Y(0.52),0.40*sc,0,7);g.stroke();
+ g.beginPath();g.arc(X(-0.33),Y(0.90),0.17*sc,0,7);g.stroke();g.beginPath();g.arc(X(0.33),Y(0.90),0.17*sc,0,7);g.stroke();
+ g.lineWidth=Math.max(1,sc/60);g.beginPath();g.arc(X(0),Y(0.52),0.44*sc,Math.PI*1.08,Math.PI*1.92);g.stroke();
+ g.fillStyle='rgba(31,41,55,'+alpha+')';g.beginPath();g.ellipse(X(-0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();g.beginPath();g.ellipse(X(0.11),Y(0.46),0.035*sc,0.05*sc,0,0,7);g.fill();
+ g.lineWidth=Math.max(0.8,sc/140);g.beginPath();g.arc(X(0),Y(0.36),0.06*sc,0.15*Math.PI,0.85*Math.PI);g.stroke();
+ g.restore();}
+var t=0,play=true,last=null;
+function arrows(ph){g.save();g.strokeStyle='rgba(55,65,81,.55)';g.fillStyle='rgba(55,65,81,.55)';g.lineWidth=1.4;
+ for(var i=0;i<7;i++){var y0=40+i*60,amp=18,len=W*0.40;g.beginPath();for(var x=0;x<=len;x+=6){var y=y0+Math.sin(x/70+i+ph*6.283)*amp*(x/len)+(H/2-y0)*Math.pow(x/len,2)*0.55;x?g.lineTo(x+10,y):g.moveTo(x+10,y);}g.stroke();
+  var xe=len+10,ye=y0+Math.sin(len/70+i+ph*6.283)*amp+(H/2-y0)*0.55,a=Math.atan2((H/2-y0)*0.55*2/len+Math.cos(len/70+i+ph*6.283)*amp/70,1);
+  g.save();g.translate(xe,ye);g.rotate(a);g.beginPath();g.moveTo(0,0);g.lineTo(-10,-5);g.lineTo(-10,5);g.closePath();g.fill();g.restore();}
+ g.restore();}
+function draw(){g.clearRect(0,0,W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ var cx=W*0.62,cy=H*0.5+18,base=125;
+ for(var k=0;k<K;k++){var d=k-t,sc=base*Math.pow(R,d);if(sc<2)break;if(sc>base*1.7)continue;
+  var alpha=d<0?Math.max(0,1+d*1.2):1,v=Math.min(1,0.06+0.13*(k));layer(cx,cy,sc,v,alpha);}
+ arrows(t);
+ // 범례
+ var lx=W-30,ly=40,lh=H-80;for(var i=0;i<lh;i++){var c=jet(1-i/lh);g.fillStyle=rgba(c,1);g.fillRect(lx,ly+i,14,1);}
+ g.fillStyle='#374151';g.font='12px Pretendard, sans-serif';g.textAlign='right';g.fillText('앞쪽 숫자',lx-4,ly+10);g.fillText('(큰 뜻)',lx-4,ly+25);g.fillText('뒤쪽 숫자',lx-4,ly+lh-16);g.fillText('(세부)',lx-4,ly+lh-1);
+ var k0=Math.round(t)%4,n=NUM[Math.min(5,Math.floor(t+0.5))];
+ var tx=document.getElementById('mrlHeatTxt');if(tx){var lvl=Math.floor(t+0.5);var nn=1024/Math.pow(4,lvl);tx.innerHTML='지금 가장 바깥 하루: 숫자 <b>'+(nn>=1?nn:('1/'+(1/nn)))+'개</b><br>한 겹 벗길 때마다 ¼ · 안쪽일수록 빨강';}}
+function loop(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;if(play){t+=dt*0.28;if(t>=3.0)t=0;}draw();requestAnimationFrame(loop);}
+document.addEventListener('click',function(e){if(e.target.id==='mrlHeatBt'){play=!play;e.target.textContent=play?'❚❚ 멈추기':'▶ 계속 열기';}});
+window.__mrlHeat=function(v){t=v;play=false;draw();};
+requestAnimationFrame(loop);
+})();
 </script></body></html>
