@@ -463,7 +463,8 @@ body::before{background:#fff}
 .kgitem p{color:var(--muted)}
 .lvtag,.pathchips span.l,.qitem .fb.no{color:var(--eye)}
 header.hero .hero-bg.img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.88) 40%,rgba(255,255,255,.45) 100%),linear-gradient(0deg,#fff,transparent 30%)}
-</style><link rel="alternate" hreflang="ko" href="02_models.html"><link rel="alternate" hreflang="en" href="02_models.en.html"><link rel="alternate" hreflang="zh-CN" href="02_models.zh.html"><link rel="alternate" hreflang="ja" href="02_models.ja.html"><link rel="alternate" hreflang="uz" href="02_models.uz.html"><link rel="alternate" hreflang="ru" href="02_models.ru.html"><link rel="alternate" hreflang="vi" href="02_models.vi.html"><link rel="alternate" hreflang="x-default" href="02_models.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</style>
+<link rel="alternate" hreflang="ko" href="02_models.html"><link rel="alternate" hreflang="en" href="02_models.en.html"><link rel="alternate" hreflang="zh-CN" href="02_models.zh.html"><link rel="alternate" hreflang="ja" href="02_models.ja.html"><link rel="alternate" hreflang="uz" href="02_models.uz.html"><link rel="alternate" hreflang="ru" href="02_models.ru.html"><link rel="alternate" hreflang="vi" href="02_models.vi.html"><link rel="alternate" hreflang="x-default" href="02_models.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -1043,37 +1044,37 @@ async function initThree() {
   <div class="steps">
     <div><b class="n">理由 1</b><h4>又快又便宜，质量不变</h4><p style="margin:0">本书将推理工程定义为“在不牺牲质量的前提下，让模型更快、更便宜、更可靠”。要知道哪些可以减少，就必须了解模型内部在做什么<sup>[1]</sup>。</p></div>
     <div><b class="n">理由 2</b><h4>时间花在两个地方</h4><p style="margin:0">推理的大部分时间和资源用于预填充中生成 KV 缓存，以及解码中生成 logits。两者都要运行庞大的神经网络<sup>[1]</sup>。</p></div>
-    <div><b class="n">理由 3</b><h4>Architecture determines engine support</h4><p style="margin:0">只要架构相同，即使规模、变体或微调不同，也能原样使用经过良好优化的部署。因此从读懂 <code>config.json</code> 里的名字那一行开始学起<sup>[1]</sup>。</p></div>
+    <div><b class="n">理由 3</b><h4>架构决定引擎支持什么</h4><p style="margin:0">只要架构相同，即使规模、变体或微调不同，也能原样使用经过良好优化的部署。因此从读懂 <code>config.json</code> 里的名字那一行开始学起<sup>[1]</sup>。</p></div>
   </div>
-  <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" data-img="doc_board" alt="" aria-hidden="true"><div><b class="name">博士</b><p>The Doctor's line: to speed things up, you first have to know where the time leaks.</p></div></div>
+  <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="board" data-img="doc_board" alt="" aria-hidden="true"><div><b class="name">博士</b><p>博士的一句话：想买速度，得先知道时间从哪里漏掉。</p></div></div>
 </div>
 </section>
 
 <section class="level" id="big">
 <div class="wrap">
-  <h2>Big picture — from prompt to next token</h2>
-  <p>Transformer-based generative models come in two flavors. <b>Autoregressive token generation</b> predicts the next token from a sequence of tokens (LLMs), while <b>iterative noise removal</b> starts from random noise and refines the result through diffusion (image generation)<sup>[1]</sup>. This page covers the first one, LLMs; image generation continues in Section 2.3 of the book.</p>
-  <div class="cwrap"><svg viewBox="0 0 1000 300" style="min-width:760px;display:block" role="img" aria-label="Flowchart: text goes through tokenizer, embedding layer, transformer blocks, LM head, and sampling to become the next token, which is fed back as input">
+  <h2>大图景——从订单到下一个词元</h2>
+  <p>基于 Transformer 的生成模型分两类。<b>自回归词元生成</b>在词元序列中预测下一个词元（LLM）；<b>迭代去噪</b>从随机噪声出发，通过扩散逐步细化结果（图像生成）<sup>[1]</sup>。本页讲前一类，即 LLM。图像生成在教材 2.3 节继续。</p>
+  <div class="cwrap"><svg viewBox="0 0 1000 300" style="min-width:760px;display:block" role="img" aria-label="文本依次经过分词器、嵌入层、Transformer 块、LM 头和采样，得到下一个词元，再回到输入的流程图">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9d9bb8"/></marker></defs>
     <g font-family="IBM Plex Sans KR,system-ui,sans-serif" font-size="14" fill="#eceaf3">
-      <rect x="10" y="80" width="120" height="70" rx="10" fill="#2a1f27" stroke="#f0604d"/><text x="70" y="110" text-anchor="middle">Text</text><text x="70" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">Apply chat template</text>
-      <rect x="160" y="80" width="120" height="70" rx="10" fill="#25283a" stroke="#9ab8ff"/><text x="220" y="110" text-anchor="middle">分词器</text><text x="220" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">Text ↔ number table</text>
+      <rect x="10" y="80" width="120" height="70" rx="10" fill="#2a1f27" stroke="#f0604d"/><text x="70" y="110" text-anchor="middle">Text</text><text x="70" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">应用聊天模板</text>
+      <rect x="160" y="80" width="120" height="70" rx="10" fill="#25283a" stroke="#9ab8ff"/><text x="220" y="110" text-anchor="middle">分词器</text><text x="220" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">文字 ↔ 数字表</text>
       <rect x="310" y="80" width="110" height="70" rx="10" fill="#25283a" stroke="#d672d6"/><text x="365" y="110" text-anchor="middle">嵌入层</text><text x="365" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">Input layer</text>
       <rect x="450" y="40" width="200" height="150" rx="12" fill="#2b2238" stroke="#d672d6"/><text x="550" y="64" text-anchor="middle">Transformer block × N</text>
       <rect x="468" y="76" width="164" height="30" rx="6" fill="#25283a" stroke="#82b8ff"/><text x="550" y="96" text-anchor="middle" font-size="13">注意力</text>
       <rect x="468" y="112" width="164" height="30" rx="6" fill="#25283a" stroke="#d672d6"/><text x="550" y="132" text-anchor="middle" font-size="13">Feedforward (MLP)</text>
       <rect x="468" y="148" width="164" height="30" rx="6" fill="#25283a" stroke="#9d9bb8"/><text x="550" y="168" text-anchor="middle" font-size="13">Normalization</text>
-      <rect x="680" y="80" width="110" height="70" rx="10" fill="#25283a" stroke="#d672d6"/><text x="735" y="110" text-anchor="middle">LM 头</text><text x="735" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">Output layer → logits</text>
-      <rect x="820" y="80" width="160" height="70" rx="10" fill="#1d2b25" stroke="#5ee39c"/><text x="900" y="110" text-anchor="middle">采样</text><text x="900" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">Temperature·top-k·top-p</text>
+      <rect x="680" y="80" width="110" height="70" rx="10" fill="#25283a" stroke="#d672d6"/><text x="735" y="110" text-anchor="middle">LM 头</text><text x="735" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">输出层 → 对数几率（logits）</text>
+      <rect x="820" y="80" width="160" height="70" rx="10" fill="#1d2b25" stroke="#5ee39c"/><text x="900" y="110" text-anchor="middle">采样</text><text x="900" y="132" text-anchor="middle" font-size="12" fill="#9d9bb8">温度·top-k·top-p</text>
       <g stroke="#9d9bb8" stroke-width="1.6" fill="none" marker-end="url(#ah)"><path d="M130 115 H158"/><path d="M280 115 H308"/><path d="M420 115 H448"/><path d="M650 115 H678"/><path d="M790 115 H818"/><path d="M900 152 V240 H220 V154"/></g>
-      <text x="560" y="260" text-anchor="middle" font-size="13" fill="#5ee39c">Append the chosen token to the input and repeat → until a stop token or max_tokens (decode)</text>
-      <text x="365" y="30" text-anchor="middle" font-size="12" fill="#f1b646">Prefill: process the whole input at once to build the KV cache</text>
+      <text x="560" y="260" text-anchor="middle" font-size="13" fill="#5ee39c">把选中的词元接到输入末尾再次运行 → 重复直到遇到停止词元或达到 max_tokens（解码）</text>
+      <text x="365" y="30" text-anchor="middle" font-size="12" fill="#f1b646">预填充：一次处理整段输入，生成 KV 缓存</text>
     </g>
   </svg></div>
-  <div class="flow" aria-label="推理阶段"><span class="s done">0 Tokenization (chat template)</span><span class="s on">1 Prefill → KV cache</span><span class="s">2 Decode: one forward pass = one token</span><span class="s">3 Logits → probabilities → draw</span><span class="s">4 Stop token · context window · max_tokens</span></div>
+  <div class="flow" aria-label="推理阶段"><span class="s done">0 分词（聊天模板）</span><span class="s on">1 预填充 → KV 缓存</span><span class="s">2 解码：一次前向 = 一个词元</span><span class="s">3 logits → 概率 → 抽样</span><span class="s">4 停止词元 · 上下文窗口 · max_tokens</span></div>
   <div class="grid2">
-    <div class="card"><h4>编码器与解码器</h4><p style="margin:0">The encoder turns input into meaningful internal representations, and the decoder produces output from them. Modern LLMs are <b>decoder-only</b>; encoder-only models like BERT-style embedding models are rarer. The speech transcription model Whisper is encoder-decoder<sup>[1]</sup>.</p></div>
-    <div class="card"><h4>A short history</h4><p style="margin:0">1950s hardware perceptrons → multilayer perceptrons via backpropagation → deep neural networks in the 2000s → 2012 AlexNet showed the power of GPUs → 2017 "Attention Is All You Need" introduced the transformer<sup>[1][2]</sup>.</p></div>
+    <div class="card"><h4>编码器与解码器</h4><p style="margin:0">编码器把输入变成有意义的内部表示，解码器用这个表示生成输出。如今的 LLM 是<b>纯解码器</b>，纯编码器的（如 BERT 系列嵌入模型）则较少见。语音转写模型 Whisper 是编码器-解码器结构<sup>[1]</sup>。</p></div>
+    <div class="card"><h4>A short history</h4><p style="margin:0">1950 年代的硬件感知机 → 反向传播训练多层感知机 → 2000 年代的深层网络 → 2012 年 AlexNet 展示了 GPU 的威力 → 2017 年《Attention Is All You Need》提出 Transformer<sup>[1][2]</sup>。</p></div>
   </div>
 </div>
 </section>
@@ -1081,34 +1082,34 @@ async function initThree() {
 <!-- ① 선형층과 행렬곱 -->
 <section class="level" id="lv1">
 <div class="wrap">
-  <div class="lvhead"><div class="hexno">1<small>Basics</small></div><div><h2>Linear layers and matrix multiplication — the basic operation of neural networks</h2>
-    <p class="sub"><span class="lvtag g">Model: y = xW + b</span><span class="lvtag">Everyday: sauce mixing chart</span></p></div></div>
+  <div class="lvhead"><div class="hexno">1<small>Basics</small></div><div><h2>线性层与矩阵乘法——神经网络的基本动作</h2>
+    <p class="sub"><span class="lvtag g">模型：y = xW + b</span><span class="lvtag">日常：酱料配比表</span></p></div></div>
   <div class="pair">
-    <div><div class="tag fly">用日常来比喻</div><p>Multiply the input (amount of ingredient) by the mixing ratios (weights), add them up, and add the base seasoning (bias) to get the sauce taste score (output). Even if you go through the mixing chart twice, you can get the same result with <b>one chart</b> made by multiplying the two charts in advance.</p></div>
-    <div><div class="tag nn">In neural networks</div><p>A node is a small program that multiplies its input by weights and adds a bias to return a result, and when nodes gather they form a layer. A linear layer multiplies the input vector by a weight matrix and adds a bias vector. Two linear layers are equivalent to <b>one layer</b> obtained by multiplying their matrices<sup>[1]</sup>.</p></div>
+    <div><div class="tag fly">用日常来比喻</div><p>用配料量（输入）乘以配比表（权重）的比例再相加，再加上基础调味（偏置），就得到酱汁的口味评分（输出）。即使经过两张配比表，也可以把两张表先乘起来变成<b>一张表</b>，得到同样的结果。</p></div>
+    <div><div class="tag nn">在神经网络中</div><p>节点是把输入乘以权重、加上偏置后输出的一个小程序，节点聚在一起就成了层。线性层把输入向量乘以权重矩阵，再加上偏置向量。两个线性层等价于把它们的矩阵相乘后合成的<b>一层</b><sup>[1]</sup>。</p></div>
   </div>
-  <section class="panel" aria-label="Matrix multiplication experiment">
-    <h3>Experiment ① — grid through two layers vs grid through one combined layer</h3>
-    <div class="cwrap"><canvas id="c1" aria-label="A two-dimensional grid drawn overlapping the shape after passing through two linear layers and the shape after passing through the combined single layer"></canvas></div>
+  <section class="panel" aria-label="矩阵乘法实验">
+    <h3>实验 ① — 经过两层的网格 vs 经过合并后一层的网格</h3>
+    <div class="cwrap"><canvas id="c1" aria-label="二维网格经过两个线性层和经过合并后的一层的图像叠放对比"></canvas></div>
     <div class="ctrl">
-      <div class="group"><span class="glabel">Draw</span><button class="bt" id="b1sep" aria-pressed="true">Two layers separately</button><button class="bt" id="b1mrg" aria-pressed="true">Combined single layer</button></div>
-      <div class="group"><span class="glabel">Between the two layers</span><button class="bt" id="b1lin" aria-pressed="true">Nothing</button><button class="bt" id="b1relu" aria-pressed="false">Add ReLU</button></div>
+      <div class="group"><span class="glabel">Draw</span><button class="bt" id="b1sep" aria-pressed="true">两层分开</button><button class="bt" id="b1mrg" aria-pressed="true">合并成一层</button></div>
+      <div class="group"><span class="glabel">两层之间</span><button class="bt" id="b1lin" aria-pressed="true">Nothing</button><button class="bt" id="b1relu" aria-pressed="false">Add ReLU</button></div>
       <div class="group"><label class="glabel" for="r1">Layer 2 rotation</label><input type="range" id="r1" min="-90" max="90" step="5" value="35"><span class="val" id="v1">35°</span></div>
     </div>
-    <h3>Watch it in action — one point takes two paths</h3>
-    <div class="cwrap"><canvas id="c1b" class="wide" aria-label="Animation where the same input point travels along the two-layer path and the combined-layer path and arrives at the destination"></canvas></div>
+    <h3>动手看一看——一个点走两条路</h3>
+    <div class="cwrap"><canvas id="c1b" class="wide" aria-label="同一个输入点沿着两层路径和合并一层路径移动并到达终点的动画"></canvas></div>
     <section class="kpis" id="k1"></section>
     <div class="eq" id="eq1"></div>
     <div class="insight" id="ins1" aria-live="polite"></div>
   </section>
-  <div class="explain"><h4>Explanation — why they combine</h4><ol>
-    <li>Layer 1: y = xW₁ + b₁. Layer 2: z = yW₂ + b₂.</li>
-    <li>Substituting layer 1 into layer 2 gives z = x(W₁W₂) + (b₁W₂ + b₂).</li>
-    <li>Setting W₃ = W₁W₂ and b₃ = b₁W₂ + b₂ gives z = xW₃ + b₃. Two layers have collapsed into one. This is why the two grids in the experiment above never shift by a hair.</li>
-    <li>Most of an LLM's weights are in such linear layers, and the values in the matrices are set during training<sup>[1]</sup>.</li></ol>
+  <div class="explain"><h4>推导——为什么可以合并</h4><ol>
+    <li>层 1：y = xW₁ + b₁。层 2：z = yW₂ + b₂。</li>
+    <li>把层 1 代入层 2，得 z = x(W₁W₂) + (b₁W₂ + b₂)。</li>
+    <li>令 W₃ = W₁W₂，b₃ = b₁W₂ + b₂，则 z = xW₃ + b₃。两层被折叠成了一层。这就是上面的实验中两个网格分毫不差的原因。</li>
+    <li>LLM 的大部分权重都在这样的线性层中，矩阵的数值在训练时确定<sup>[1]</sup>。</li></ol>
     <p class="lim">这一台阶的局限：只堆叠线性层，无论多深也等同于一层，堆叠就失去了意义。→ 下一台阶会介绍让它“不被压平”的机制。</p></div>
-  <details class="math"><summary>用公式看</summary><p>If x ∈ ℝ<sup>1×d</sup>, W₁ ∈ ℝ<sup>d×h</sup>, W₂ ∈ ℝ<sup>h×k</sup>, then W₃ = W₁W₂ ∈ ℝ<sup>d×k</sup>. This is because of the associativity of matrix multiplication, (xW₁)W₂ = x(W₁W₂). The book's Figure 2.3 shows exactly this calculation<sup>[1]</sup>.</p></details>
-  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_firm" alt="" aria-hidden="true"><div><b class="name">助手</b><p>I measured the difference between the two paths' endpoints. With the same numbers as above and nothing in between, it's 0.</p></div></div>
+  <details class="math"><summary>用公式看</summary><p>若 x ∈ ℝ<sup>1×d</sup>，W₁ ∈ ℝ<sup>d×h</sup>，W₂ ∈ ℝ<sup>h×k</sup>，则 W₃ = W₁W₂ ∈ ℝ<sup>d×k</sup>。这源于矩阵乘法的结合律 (xW₁)W₂ = x(W₁W₂)。教材图 2.3 正是直接展示了这一计算<sup>[1]</sup>。</p></details>
+  <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="firm" data-img="asst_firm" alt="" aria-hidden="true"><div><b class="name">助手</b><p>这里测量的是两条路终点的差。与上面的数字一致；如果中间什么都没有，差为 0。</p></div></div>
   <div class="quiz" data-quiz="lv1"></div>
 </div>
 </section>
@@ -1116,33 +1117,33 @@ async function initThree() {
 <!-- ② 활성화 함수 -->
 <section class="level" id="lv2">
 <div class="wrap">
-  <div class="lvhead"><div class="hexno">2<small>Basics</small></div><div><h2>Activation functions — bending layers so they don't collapse</h2>
-    <p class="sub"><span class="lvtag g">Model: ReLU(x) = max(0, x)</span><span class="lvtag">Fruit fly: firing threshold (supplementary analogy)</span></p></div></div>
+  <div class="lvhead"><div class="hexno">2<small>Basics</small></div><div><h2>激活函数——弯折层，防止它被压平</h2>
+    <p class="sub"><span class="lvtag g">模型：ReLU(x) = max(0, x)</span><span class="lvtag">果蝇：放电阈值（辅助类比）</span></p></div></div>
   <div class="pair">
-    <div><div class="tag fly">In fruit flies</div><p>A fruit fly neuron fires only when its input crosses a threshold. Input below the threshold simply disappears. It resembles ReLU in that it doesn't just "add up whatever it receives."</p><p class="muted" style="margin-top:6px;font-size:14px">Limit: real neurons emit electrical signals (spikes) and don't output values that are directly proportional to the input, as ReLU does.</p></div>
-    <div><div class="tag nn">In neural networks</div><p>Activation functions are nonlinear, which prevents matrix multiplications from collapsing into one layer, and they are (nearly) differentiable, which supports learning via backpropagation. ReLU returns x if x is greater than 0, otherwise 0. ReLU, SiLU, Swish, and SwiGLU are fast and easy to train<sup>[1]</sup>.</p></div>
+    <div><div class="tag fly">在果蝇中</div><p>果蝇的神经元只有输入超过阈值才会放电。阈值以下的输入直接消失。它与 ReLU 相似之处在于：并不是把收到的信号"原样相加"。</p><p class="muted" style="margin-top:6px;font-size:14px">局限：真实神经元发出的是电信号（脉冲），不像 ReLU 那样输出与输入成正比的值。</p></div>
+    <div><div class="tag nn">在神经网络中</div><p>激活函数是非线性的，因此能阻止矩阵乘法被折叠成一层，且（几乎）可微，有助于反向传播学习。ReLU 在 x 大于 0 时返回 x，否则返回 0。ReLU、SiLU、Swish、SwiGLU 运算快、易于学习<sup>[1]</sup>。</p></div>
   </div>
-  <section class="panel" aria-label="Activation function experiment">
-    <h3>Experiment ② — separating a disk and a ring (8 hidden nodes)</h3>
-    <div class="cwrap"><canvas id="c2" aria-label="Decision regions separating disk-shaped data from outer-ring data. Filled points are training, hollow points are validation"></canvas></div>
+  <section class="panel" aria-label="激活函数实验">
+    <h3>实验 ② — 切开圆盘和圆环（隐藏节点 8 个）</h3>
+    <div class="cwrap"><canvas id="c2" aria-label="区分圆盘形数据和外圈环形数据的决策区域。实心点为训练集，空心点为验证集"></canvas></div>
     <div class="ctrl">
       <div class="group"><span class="glabel">Activation</span><button class="bt" data-act="none" aria-pressed="false">None (linear)</button><button class="bt" data-act="relu" aria-pressed="true">ReLU</button><button class="bt" data-act="silu" aria-pressed="false">SiLU</button></div>
       <div class="group"><button class="bt primary" id="p2Play">▶ 开始训练</button><button class="bt" id="p2Reset">Reset</button></div>
     </div>
-    <h3>Watch it in action — judging validation plates one by one</h3>
-    <div class="cwrap"><canvas id="c2b" class="wide" aria-label="Animation where validation data points pass along a conveyor belt and receive a correct or incorrect stamp"></canvas></div>
+    <h3>动手看一看——逐个判定验证盘子</h3>
+    <div class="cwrap"><canvas id="c2b" class="wide" aria-label="验证数据点沿传送带经过，被盖上正确或错误印章的动画"></canvas></div>
     <section class="kpis" id="k2"></section>
     <div class="eq" id="eq2"></div>
     <div class="insight" id="ins2" aria-live="polite"></div>
   </section>
-  <div class="explain"><h4>Explanation — gathering bent lines forms a curve</h4><ol>
-    <li>Without activation, even with hidden layers the whole model equals a single linear layer, so the boundary is one straight line. A disk and a ring cannot be separated by a straight line.</li>
-    <li>ReLU bends negatives to 0. When several bent faces overlap, they can imitate a curved boundary.</li>
-    <li>Functions like SiLU that gently pull the negative side toward near 0 do the same job. The book explains that most activation functions follow the same pattern: "negatives toward near 0, positives unchanged"<sup>[1]</sup>.</li>
-    <li>The score is computed on validation points that were not used for training.</li></ol>
+  <div class="explain"><h4>推导——折线累积成曲线</h4><ol>
+    <li>没有激活函数时，即使有隐藏层，整个模型也等价于一个线性层，边界只是一条直线。圆盘和圆环无法用直线分开。</li>
+    <li>ReLU 把负数折到 0。多个折面叠加后，就能模仿圆形边界。</li>
+    <li>像 SiLU 那样把负数区域平滑地拉向 0 附近的函数也做同样的事。教材指出，大多数激活函数都遵循"负数趋近 0，正数保留"这一相同框架<sup>[1]</sup>。</li>
+    <li>分数由未参与训练的验证点计算得出。</li></ol>
     <p class="lim">这一台阶的局限：神经网络只接收数字向量，也只输出数字向量。它既不能直接接收文字，也不能用文字回答。→ 下一台阶：词元。</p></div>
-  <details class="math"><summary>用公式看</summary><p>Hidden h = φ(xW₁ + b₁), output p = σ(hW₂ + b₂). If φ is the identity function, p = σ(x(W₁W₂) + …), so the boundary xW₃ + b₃ = 0 is a straight line. ReLU(z) = max(0, z), SiLU(z) = z·σ(z). Training: cross-entropy, full-batch gradient descent, learning rate 0.8, seeds 3 (weights), 5 (training), 77 (validation).</p></details>
-  <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" data-img="fly_magnify" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>Don't look at the training score; start with the validation score shown by the hollow points. That's the real one.</p></div></div>
+  <details class="math"><summary>用公式看</summary><p>隐藏 h = φ(xW₁ + b₁)，输出 p = σ(hW₂ + b₂)。若 φ 为恒等函数，则 p = σ(x(W₁W₂) + …)，边界 xW₃ + b₃ = 0 是直线。ReLU(z) = max(0, z)，SiLU(z) = z·σ(z)。训练：交叉熵、全批量梯度下降，学习率 0.8，随机种子 3（权重）、5（训练）、77（验证）。</p></details>
+  <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="magnify" data-img="fly_magnify" alt="" aria-hidden="true"><div><b class="name">果蝇研究员</b><p>别看训练分数，先看空心点（验证）的分数。那才是真的。</p></div></div>
   <div class="quiz" data-quiz="lv2"></div>
 </div>
 </section>
@@ -1151,40 +1152,40 @@ async function initThree() {
 <section class="level" id="lv3">
 <div class="wrap">
   <div class="lvhead"><div class="hexno">3<small>Intermediate</small></div><div><h2>词元与选择下一个词元</h2>
-    <p class="sub"><span class="lvtag g">Model: logits → probabilities → draw</span><span class="lvtag">Everyday: writing an order as menu numbers</span></p></div></div>
+    <p class="sub"><span class="lvtag g">模型：logits → 概率 → 抽样</span><span class="lvtag">日常：把订单写成菜单编号</span></p></div></div>
   <div class="pair">
-    <div><div class="tag fly">In the kitchen</div><p>The waiter doesn't pass the customer's words as-is; they write them down as menu numbers and send them to the kitchen. The conversion of numbers is done by a <b>single table</b>, not the chef. Frequently ordered items get one number; rare orders get several numbers combined.</p><p class="muted" style="margin-top:6px;font-size:14px">Limit: the menu numbers are set by people, but the tokenizer's vocabulary is built from data and differs by model.</p></div>
-    <div><div class="tag nn">In neural networks</div><p>A token is a number representing a piece of text. Modern LLMs use subword tokenization, so a token is either a whole word or part of a word. The tokenizer is a table that maps strings to numbers without any neural network, and the output layer of the model produces a <b>logit</b> vector as long as the vocabulary<sup>[1]</sup>.</p></div>
+    <div><div class="tag fly">在厨房里</div><p>不把客人的话原样传给厨房，而是写成菜单编号再送去。编号转换靠的是<b>一张表</b>，而不是厨师。常点的菜用一个编号，少见的订单则拆成几个编号。</p><p class="muted" style="margin-top:6px;font-size:14px">局限：菜单编号由人定，而分词器的词表是从数据中生成的，且因模型而异。</p></div>
+    <div><div class="tag nn">在神经网络中</div><p>词元是表示文字片段的数字。如今的 LLM 使用子词分词，一个词元可能是一个单词，也可能是单词的一部分。分词器是不靠神经网络、把字符串与数字一一对应的表；模型的输出层则输出一个长度等于词表大小的<b>对数几率（logits）</b>向量<sup>[1]</sup>。</p></div>
   </div>
-  <section class="panel" aria-label="Token and sampling experiment">
-    <h3>Example from the book — 41 characters in 6 words become 8 tokens</h3>
-    <div class="tokchips" id="tok1" aria-label="Token chips and token numbers"></div>
-    <p class="muted" style="font-size:13.5px;margin:0">The token numbers are exactly as in Figure 2.5 of the book<sup>[1]</sup>. The uncommon word "Inference" was split into two tokens. The fewer the tokens, the faster the same output finishes.</p>
-    <h3>Experiment ③ — next token after "Inference engineering makes AI apps"</h3>
-    <div class="cwrap"><canvas id="c3" aria-label="Bar chart of probabilities for each next-token candidate and the results of 200 draws"></canvas></div>
+  <section class="panel" aria-label="词元与采样实验">
+    <h3>教材示例——6 个单词 41 个字符变成 8 个词元</h3>
+    <div class="tokchips" id="tok1" aria-label="词元标签与词元编号"></div>
+    <p class="muted" style="font-size:13.5px;margin:0">词元编号与教材图 2.5 完全一致<sup>[1]</sup>。不常见的单词 "Inference" 被切成了两个词元。词元越少，同样的输出就能更快完成。</p>
+    <h3>实验 ③ — "Inference engineering makes AI apps" 之后的下一个词元</h3>
+    <div class="cwrap"><canvas id="c3" aria-label="每个候选下一词元的概率条形图，以及抽取 200 次的结果"></canvas></div>
     <div class="ctrl">
       <div class="group"><label class="glabel" for="r3t">温度</label><input type="range" id="r3t" min="0" max="2" step="0.1" value="1"><span class="val" id="v3t">1.0</span></div>
       <div class="group"><label class="glabel" for="r3k">top-k</label><input type="range" id="r3k" min="1" max="8" step="1" value="8"><span class="val" id="v3k">8</span></div>
       <div class="group"><label class="glabel" for="r3p">top-p</label><input type="range" id="r3p" min="0.1" max="1" step="0.05" value="1"><span class="val" id="v3p">1.00</span></div>
       <div class="group"><button class="bt primary" id="b3draw">Draw 200 times</button></div>
     </div>
-    <h3>Watch it in action — writing one token at a time (same temperature·top-k·top-p)</h3>
+    <h3>动手看一看——逐个词元接续（同样的温度·top-k·top-p）</h3>
     <div class="gentxt" id="gen3" aria-live="polite"></div>
-    <div class="ctrl"><div class="group"><button class="bt primary" id="b3step">One more token</button><button class="bt" id="b3run">Up to stop token</button><button class="bt" id="b3clr">Reset</button><span class="glabel">Seed <span class="val" id="v3s">1</span></span></div></div>
+    <div class="ctrl"><div class="group"><button class="bt primary" id="b3step">再来一个词元</button><button class="bt" id="b3run">直到停止词元</button><button class="bt" id="b3clr">Reset</button><span class="glabel">Seed <span class="val" id="v3s">1</span></span></div></div>
     <section class="kpis" id="k3"></section>
     <div class="eq" id="eq3"></div>
     <div class="insight" id="ins3" aria-live="polite"></div>
   </section>
-  <div class="explain"><h4>Explanation — five steps for one token to appear</h4><ol>
-    <li>Wrap the input (prompt, conversation, tool descriptions) in the chat template to make one line, then tokenize it. This is step 0 of inference.</li>
-    <li>The model outputs a logit for every token in the vocabulary.</li>
-    <li>Normalizing the logits turns them into probabilities. <b>Temperature</b> adjusts the logits themselves before normalization.</li>
-    <li><b>top-k</b> keeps only the top k by probability; <b>top-p</b> keeps the smallest group whose probabilities add up to at least p, then renormalizes.</li>
-    <li>Draw one at random according to the remaining probabilities. At temperature 0 or top-k 1, it always picks the highest token. It ends when a stop token appears or the context window or max_tokens is reached<sup>[1]</sup>.</li></ol>
+  <div class="explain"><h4>推导——产生一个词元的五个步骤</h4><ol>
+    <li>把输入（提示词、对话、工具说明）套上聊天模板，连成一行后分词。这就是推理的第 0 步。</li>
+    <li>模型对词表中的每个词元输出一个 logit。</li>
+    <li>对 logits 归一化后就得到概率。<b>温度</b>在归一化之前调整 logits 本身。</li>
+    <li><b>top-k</b>只保留概率最高的 k 个；<b>top-p</b>保留累计概率达到 p 的最小集合，然后重新归一化。</li>
+    <li>按剩余概率随机抽取一个。温度为 0 或 top-k 为 1 时总是选概率最高的词元。遇到停止词元，或者碰到上下文窗口或 max_tokens 上限，就结束<sup>[1]</sup>。</li></ol>
     <p class="lim">本格的局限：要选出下一个词元，必须参考前面的<b>所有</b>词元。句子越长，就越需要一种机制来决定参考哪些、参考多少。→ 下一格：注意力。</p></div>
-  <details class="math"><summary>用公式看</summary><p>pᵢ = exp(zᵢ/T) / Σⱼ exp(zⱼ/T). As T → 0 it becomes argmax. top-k: pᵢ/Σ<sub>S</sub>p within the top-k set S. top-p: the set where the cumulative sum in descending order first reaches p. For structured output (such as JSON), extra tools like logit bias are applied after the forward pass<sup>[1]</sup>.</p></details>
-  <div class="bridge gen"><h4>用生成式 AI 来比喻</h4><p>The reason the answers become similar when you lower the "temperature" in chatbot settings and become varied but erratic when you raise it is this bar chart. Reasoning models produce an extra thinking output stream before the answer, and input, thinking, and output must all fit within the context window together<sup>[1]</sup>.</p><span class="lim">Limit of the analogy: real vocabularies exceed 100,000 entries; the 8-candidate bar chart is just a slice of the top few.</span></div>
-  <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" data-img="robo_calc" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>Fewer tokens means a smaller bill. Tokenizer efficiency is your return.</p></div></div>
+  <details class="math"><summary>用公式看</summary><p>pᵢ = exp(zᵢ/T) / Σⱼ exp(zⱼ/T)。T → 0 时即 argmax。top-k：在前 k 个集合 S 内取 pᵢ/Σ<sub>S</sub>p。top-p：取降序累计和首次达到 p 以上的集合。对结构化输出（如 JSON），在前向计算之后还会使用 logit bias 等工具<sup>[1]</sup>。</p></details>
+  <div class="bridge gen"><h4>用生成式 AI 来比喻</h4><p>聊天机器人设置里的 "temperature" 调低时，答案总是差不多；调高时答案多样却可能离谱，原因就在这个条形图上。推理模型会在答案前多生成一段思考输出，输入、思考、输出都必须合起来装进上下文窗口<sup>[1]</sup>。</p><span class="lim">类比的局限：实际词表超过 10 万个，8 个候选的条形图只是其中排在最前面的一小段示例。</span></div>
+  <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="calc" data-img="robo_calc" alt="" aria-hidden="true"><div><b class="name">算盘宝</b><p>词元少了，账单也就少了。分词器效率就是你的收益率。</p></div></div>
   <div class="quiz" data-quiz="lv3"></div>
 </div>
 </section>
@@ -1192,31 +1193,31 @@ async function initThree() {
 <!-- ④ 어텐션과 KV 캐시 -->
 <section class="level" id="lv4">
 <div class="wrap">
-  <div class="lvhead"><div class="hexno">4<small>Intermediate</small></div><div><h2>Attention and the KV cache — how earlier tokens are referenced</h2>
-    <p class="sub"><span class="lvtag g">Model: softmax(QKᵀ/√dₖ)V</span><span class="lvtag">Everyday: a pantry of pre-prepped ingredients</span></p></div></div>
+  <div class="lvhead"><div class="hexno">4<small>Intermediate</small></div><div><h2>注意力与 KV 缓存——如何参考前面的词元</h2>
+    <p class="sub"><span class="lvtag g">模型：softmax(QKᵀ/√dₖ)V</span><span class="lvtag">日常：提前备好的食材柜</span></p></div></div>
   <div class="pair">
-    <div><div class="tag fly">In the kitchen</div><p>When you receive an order, first prep all the ingredients and put them in containers (prefill). Then each time you serve a plate, take the prepped containers and add one more container for the new plate (decode). You don't re-prep from scratch with every plate.</p><p class="muted" style="margin-top:6px;font-size:14px">Limit: ingredients are used up as you go, but the KV cache keeps growing with each token and each layer and occupies GPU memory.</p></div>
-    <div><div class="tag nn">In neural networks</div><p>Attention compares the current token (Q) with the representations of previous tokens (K) to set weights, then mixes the values (V) of previous tokens in those proportions. The K and V of earlier tokens are stored in the <b>KV cache</b> in GPU memory and not recomputed<sup>[1]</sup>.</p></div>
+    <div><div class="tag fly">在厨房里</div><p>收到订单后，先把所有食材处理好放进柜子（预填充）。之后每出一道菜，就从处理好的柜子里取用，并把新菜的食材再添进柜子（解码）。每道菜都不必从头再处理一遍。</p><p class="muted" style="margin-top:6px;font-size:14px">局限：食材用了会减少，但 KV 缓存会随着词元和层数不断增长，占据 GPU 内存。</p></div>
+    <div><div class="tag nn">在神经网络中</div><p>注意力把当前词元（Q）与前面各词元的表示（K）比对，决定权重，再按这些权重混合前面词元的值（V）。前面词元的 K 和 V 存在 GPU 内存的 <b>KV 缓存</b>中，无需重新计算<sup>[1]</sup>。</p></div>
   </div>
-  <section class="panel" aria-label="Attention and KV cache experiment">
-    <h3>Experiment ④-a — where "it" looks in the book's example (causal mask)</h3>
-    <div class="ctrl"><div class="group" id="q4" role="group" aria-label="Choose the query token"></div></div>
-    <div class="cwrap"><canvas id="c4" class="wide" aria-label="Bar chart of attention weights that the query token gives to preceding tokens. Later tokens are hidden"></canvas></div>
-    <h3>Experiment ④-b — K·V computation count with and without the KV cache</h3>
-    <div class="cwrap"><canvas id="c4c" aria-label="Cumulative K·V computation count curve by output token count. Without cache grows quadratically, with cache grows linearly"></canvas></div>
+  <section class="panel" aria-label="注意力与 KV 缓存实验">
+    <h3>实验 ④-甲 — 教材示例中 "it" 在看哪里（因果掩码）</h3>
+    <div class="ctrl"><div class="group" id="q4" role="group" aria-label="选择查询词元"></div></div>
+    <div class="cwrap"><canvas id="c4" class="wide" aria-label="查询词元对前面各词元的注意力权重条形图。后面的词元被遮住"></canvas></div>
+    <h3>实验 ④-乙 — 有无 KV 缓存时 K·V 的计算次数</h3>
+    <div class="cwrap"><canvas id="c4c" aria-label="随输出词元数增加的累计 K·V 计算次数曲线。无缓存时按平方增长，有缓存时按直线增长"></canvas></div>
     <div class="ctrl">
       <div class="group"><label class="glabel" for="r4p">Prompt tokens</label><input type="range" id="r4p" min="0" max="2000" step="100" value="500"><span class="val" id="v4p">500</span></div>
       <div class="group"><label class="glabel" for="r4n">输出 token</label><input type="range" id="r4n" min="10" max="2000" step="10" value="500"><span class="val" id="v4n">500</span></div>
     </div>
-    <h3>Watch it in action — prefill and decode in the kitchen</h3>
-    <div class="cwrap"><canvas id="c4b" class="wide" aria-label="Animation where order tokens are prepped at once during prefill, building up containers, and during decode one container is added each time a plate comes out"></canvas></div>
+    <h3>动手看一看——厨房里的预填充与解码</h3>
+    <div class="cwrap"><canvas id="c4b" class="wide" aria-label="预填充时订单词元一次性处理并堆满食材柜，解码时每出一道菜，柜子就多一层的动画"></canvas></div>
     <div class="ctrl"><div class="group"><button class="bt primary" id="b4play">▶ 播放</button><button class="bt" id="b4cache" aria-pressed="true">KV 缓存开</button></div></div>
     <section class="kpis" id="k4"></section>
     <div class="eq" id="eq4"></div>
     <div class="insight" id="ins4" aria-live="polite"></div>
   </section>
-  <div class="explain"><h4>Explanation — Q, K, V and the two stages</h4><ol>
-    <li><b>Q (query)</b>: the representation of the token being created or revised now. <b>K (key)</b>: the representations of the preceding tokens. <b>V (value)</b>: the computed values of the preceding tokens<sup>[1]</sup>.</li>
+  <div class="explain"><h4>推导——Q、K、V 与两个阶段</h4><ol>
+    <li><b>Q（查询）</b>：当前要生成或修改的词元的表示。<b>K（键）</b>：前面各词元的表示。<b>V（值）</b>：前面各词元计算出的值<sup>[1]</sup>。</li>
     <li>LLM 使用自注意力（Q、K、V 来自同一序列），并加上<b>因果掩码</b>，使每个词元看不到其后的词元。图像和多模态模型还会使用交叉注意力<sup>[1]</sup>。</li>
     <li>注意力层中多个头（head）并行运行。每个头可以负责不同的关系，比如主谓一致、指代关系等<sup>[1]</sup>。</li>
     <li>注意力要看当前词元与之前所有词元的关系，因此耗时与文本长度呈平方关系。本书解释说，由于 KV 缓存，实际上接近线性：生成一个词元时，之前词元的 K、V 直接从缓存取出，无需重新计算<sup>[1]</sup>。</li>
@@ -1244,8 +1245,8 @@ async function initThree() {
   </div>
   <p class="muted" style="font-size:14px;margin-top:0">与书中的讲解一致<sup>[1]</sup>。因果语言模型不同于用左右文填空的掩码语言模型，今天的生成式 LLM 都是因果语言模型。同一架构内还有多种尺寸（如 Llama 8B·70B）、base·instruct 变体，以及 LoRA 这类微调，但架构本身不变。</p>
   <div class="pair">
-    <div><div class="tag fly">In the kitchen</div><p>不让一个厨师做所有菜，而是准备 128 位专业厨师，主厨（路由器）每盘菜只叫 8 人。一位客人时只有 8 人忙；但晚市客人一多，每盘都会叫不同的厨师，结果几乎全员都忙起来。</p><p class="muted" style="margin-top:6px;font-size:14px">局限：实际路由器不是每盘菜一次，而是每 94 层重新选择。而且闲着的专家也必须驻留在显存中。</p></div>
-    <div><div class="tag nn">In neural networks</div><p>MoE 为线性层加入稀疏性。把一个大矩阵换成数百个小矩阵（专家），每个输入只激活其中几个。Qwen3-235B-A22B 每个请求从 2350 亿参数中用 220 亿，并在 94 个层中每层从 128 个专家里选 8 个。批量推理时，不同请求激活不同专家，因此应视作几乎所有参数都处于活跃状态<sup>[1]</sup>。</p></div>
+    <div><div class="tag fly">在厨房里</div><p>不让一个厨师做所有菜，而是准备 128 位专业厨师，主厨（路由器）每盘菜只叫 8 人。一位客人时只有 8 人忙；但晚市客人一多，每盘都会叫不同的厨师，结果几乎全员都忙起来。</p><p class="muted" style="margin-top:6px;font-size:14px">局限：实际路由器不是每盘菜一次，而是每 94 层重新选择。而且闲着的专家也必须驻留在显存中。</p></div>
+    <div><div class="tag nn">在神经网络中</div><p>MoE 为线性层加入稀疏性。把一个大矩阵换成数百个小矩阵（专家），每个输入只激活其中几个。Qwen3-235B-A22B 每个请求从 2350 亿参数中用 220 亿，并在 94 个层中每层从 128 个专家里选 8 个。批量推理时，不同请求激活不同专家，因此应视作几乎所有参数都处于活跃状态<sup>[1]</sup>。</p></div>
   </div>
   <section class="panel" aria-label="MoE 路由实验">
     <h3>实验⑤ —— 一层、128 个专家，改变批量大小</h3>
@@ -1276,7 +1277,7 @@ async function initThree() {
 <!-- 대결 -->
 <section class="level" id="duel">
 <div class="wrap">
-  <h2>对决 —— 在服务器上，MoE 真的只工作1/16吗？</h2>
+  <h2>对决——在服务器上，MoE 真的只有 1/16 在工作吗？</h2>
   <p>条件：Qwen3 式 MoE 层（128 个专家，每个词元 8 个），服务器解码的一步中同时进入 64 个词元（批量 64）。测量 94 个层中“本步被激活的专家比例”，并与各自的预测比较。判定标准是<b>预测误差</b>（越小越好）。</p>
   <div class="duel" id="duelbox">
     <div class="vs">

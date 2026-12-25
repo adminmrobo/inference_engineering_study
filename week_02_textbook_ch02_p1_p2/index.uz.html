@@ -545,6 +545,7 @@ header.hero .hero-bg.img::after{content:"";position:absolute;inset:0;background:
 
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -1358,7 +1359,7 @@ async function initThree() {
 <!-- 대결 -->
 <section class="level" id="duel">
 <div class="wrap">
-  <h2>Bellashuv — serverda MoE haqiqatan ham faqat 16 dan 1 qismini ishlaydimi?</h2>
+  <h2>Bellashuv — serverda MoE haqiqatan ham faqat 16 dan bir qismi bilan ishlaydimi?</h2>
   <p>Shartlar: Qwen3 uslubidagi MoE qatlami (128 ekspert, har tokenda 8 ta), xizmat serverining decode bir qadamida 64 ta token birga keladi (batch 64). 94 ta qatlamda "bu qadamda yoqilgan ekspertlar ulushi"ni oʻlchab, har bir bashorat bilan solishtiramiz. Baholash mezoni — <b>bashorat xatosi</b> (kichik boʻlsa yaxshi).</p>
   <div class="duel" id="duelbox">
     <div class="vs">
@@ -1368,7 +1369,7 @@ async function initThree() {
     </div>
     <div class="choices">
       <div class="choice f"><b class="who">Meva pashshasi tadqiqotchisining bashorati: 100%</b><p style="margin:0">"64 mehmon boʻlsa, oshpazlarning deyarli hammasi chaqiriladi. Hammasi ishlaydi deb xotira rejasini tuzing."</p></div>
-      <div class="choice r"><b class="who">AbaBot bashorati: 6,25%</b><p style="margin:0">"8 bo‘lingan 128. Nomida yozilganidek, faqat 16 dan 1 qismi ishlaydi. Qolgani ta’tilda."</p></div>
+      <div class="choice r"><b class="who">AbaBot bashorati: 6,25%</b><p style="margin:0">«8 ni 128 ga boʻlamiz. Nomida yozilganidek, faqat 16 dan biri ishlaydi. Qolganlari taʼtilda.»</p></div>
     </div>
     <div class="guess"><span class="glabel">Avval taxmin qiling:</span><button class="bt" data-guess="F" aria-pressed="false">Meva pashshasi yaqinroq</button><button class="bt" data-guess="R" aria-pressed="false">Robot yaqinroq</button><span class="muted" id="guessmsg" style="font-size:13px"></span></div>
     <button class="bt primary reveal">Natijani koʻrish</button>
@@ -1412,7 +1413,7 @@ async function initThree() {
     <li>Oshxona tashbehidagi "oshpaz maoshi" MoE hisobiga oʻxshaydi, lekin dam olayotgan ekspert ham GPU xotirasida joy egallashi bilan farq qiladi.</li>
   </ul>
   <div class="quiz" data-quiz="sum"></div>
-<!-- lab-crew --><div class="notebook"><h4>Moyaning daftari</h4><ul><li>Ikki chiziqli qatlam matritsa koʻpaytmasi bilan bitta qatlamga yigʻiladi → faollashtirish funksiyasi buklanishni toʻxtatadi</li><li>Koʻpchilik modellarda lugʻat hajmi 100 000 dan katta</li><li>Qwen3: jami 235B dan har bir soʻrovda 22B faol, 128 ekspertdan 8 tasi, 94 qatlam</li><li>Inferensiya vaqtining koʻp qismi prefill (KV keshni yaratish) va decode (logitlarni yaratish)da</li></ul></div><div class="say" data-who="moa"><img data-lx="moa" data-lxm="ok" alt="" aria-hidden="true" class="who"><div><b class="name">Stajyor Moa</b><p>2-hafta darsligi tugadi! Shu haftaning maqolasi Transformer (Attention Is All You Need).</p></div></div><!-- /lab-crew --></div>
+<!-- lab-crew --><div class="notebook"><h4>Moyaning daftari</h4><ul><li>Ikki chiziqli qatlam matritsa koʻpaytmasi bilan bitta qatlamga yigʻiladi → faollashtirish funksiyasi buklanishni toʻxtatadi</li><li>Koʻpchilik modellarda lugʻat hajmi 100 000 dan katta</li><li>Qwen3: jami 235B dan har bir soʻrovda 22B faol, 128 ekspertdan 8 tasi, 94 qatlam</li><li>Inferensiya vaqtining koʻp qismi prefill (KV keshni yaratish) va decode (logitlarni yaratish)da</li></ul></div><div class="say" data-who="moa"><img data-lx="moa" data-lxm="ok" alt="" aria-hidden="true" class="who"><div><b class="name">Stajyor Moa</b><p>2주차 교재 끝! 같은 주의 논문은 트랜스포머(Attention Is All You Need)예요.</p></div></div><!-- /lab-crew --></div>
 </section>
 
 <!-- 아웃트로 -->
