@@ -224,6 +224,7 @@ p.easy2{margin:-4px 0 14px;padding:10px 14px;border-radius:10px;background:#FFF7
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="跳舞吧 GPU 模拟器">
 <meta name="dc.title" content="跳舞吧 GPU 模拟器">
@@ -953,7 +954,7 @@ var TUT=[
  {w:'fly',f:'fly_e13',t:'#danceCard',a:'实验2 · 触发死锁',d:function(){preset({k:2,sch:'share',off:false});runNow()},s:'<b>实验2 · 死锁</b>：以<b>同时分开抓取</b>运行两个请求，并关闭卸载。两个请求各抢一半仓库空间，互相等对方腾出，GPU 利用率变为0%而停住。处方是把任务分配改为<b>按顺序排队（队列）</b>。'},
  {w:'doc',f:'doc_e10',t:'#gpuCard',a:'实验3 · 5090 + FlashAttention',d:function(){preset({g:'n90',fa:true});runNow()},s:'<b>实验3 · 处方</b>：在 RTX 5090（32GB）上开启<b>FlashAttention</b>运行同样的任务。N×N 分数表不再往返仓库（教材2.5），货物基本都能装进仓库，瓶颈变成<b>计算</b>。如果还是慢，元凶就是计算量，即词元数和步数。'},
  {w:'robo',f:'robo_e13',t:'#cCmp',a:'④ 打开 GPU 10 款对比',d:function(){tabGo(3)},s:'<b>④ GPU 10 款对比</b>会用当前设置在10款显卡上各跑一次，并并排显示时间 · 电费 · 最高温度。柱子是对数刻度，刻度之间差10倍（1分钟 → 10分钟）。表中的<b>有效计算</b>列是规格表数字乘以实际比例的结果，点击某行可切换到该显卡。'},
- {w:'asst',f:'asst_e13',t:'#game',a:'开始挑战模式',d:function(){preset({g:'n90',m:'w13',fa:true});tabGo(0);if(!GAME.on)$('#gOn').click()},s:'마지막은 <b>도전 모드</b>! 360p에서 성공하면 사용자가 <b>"어쭈!"</b> 하며 해상도를 올려요. 4K까지 가 보세요. 별 3개 조건은 <b>완성 · 오프로딩 없음(창고 하나로 끝!) · 열 제한 없음</b>. 힌트: 1.3B 모델, FlashAttention, 강한 냉각. 깬 기록은 <b>⑤ 명예의 전당</b>에 올려 순위를 겨뤄요.'},
+ {w:'asst',f:'asst_e13',t:'#game',a:'开始挑战模式',d:function(){preset({g:'n90',m:'w13',fa:true});tabGo(0);if(!GAME.on)$('#gOn').click()},s:'最后是<b>挑战模式</b>！在 360p 成功后，用户会说<b>“哟！”</b>然后把分辨率调高。试着一路冲到 4K 吧。三星条件是<b>完成 · 无卸载（一个仓库搞定！）· 无热限制</b>。提示：1.3B 模型、FlashAttention、强力散热。通关记录会登上<b>⑤ 名人堂</b>，比拼排名。'},
  {w:'doc',f:'doc_e08',t:null,s:'总结一下。<b>工作台忙 = 计算瓶颈</b>（一种食材要切很多刀）；<b>材料通道堵 = 内存瓶颈</b>（不断去取食材）；<b>卡车堵 = PCIe 瓶颈</b>（放不进仓库，只能从外面运来）。处方因瓶颈而异：计算就减少步数和分辨率、换更快的卡；通道就用 FlashAttention；卡车就减少负载、用更大的仓库。该改什么，见 ④ 的<b>当前 GPU 诊断</b>给出的处方。随时可以点顶部<b>教程</b>按钮重新打开本说明。'}];
 var tI=0,RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tSpot(sel){$$('.tspot').forEach(function(e){e.classList.remove('tspot')});if(!sel)return;var e=$(sel);if(!e)return;

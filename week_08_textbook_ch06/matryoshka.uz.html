@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "matryoshka.html", "en": "matryoshka.en.html", "zh": "matryoshka.zh.html", "ja": "matryoshka.ja.html", "uz": "matryoshka.uz.html", "ru": "matryoshka.ru.html", "vi": "matryoshka.vi.html"}, "cur": "uz", "auto": true, "key": "inference_engineering_study_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Qo‘shimcha · Haru matryoshka (матрёшка) bilan embedding qisqartirish</title><meta name="description" content="Inference study book 8-hafta qo‘shimchasi: Haru rasmini 1,024 → 256 → 64 → 16 nuqtaga qisqartirib ko‘rish matryoshka embeddingi — nega to‘satdan matryoshka? · qo‘g‘irchoqni ochish · issiqlik xaritasi · koordinata tekisligi · haqiqiy so‘z vektori · rasm so‘rovi"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta name="author" content="Ahn Sangsun"><meta property="og:type" content="article"><meta property="og:title" content="Qo‘shimcha · Haru matryoshka"><meta property="og:url" content="https://adminmrobo.github.io/inference_engineering_study/week_08_textbook_ch06/matryoshka.uz.html"><meta property="og:image" content="https://adminmrobo.github.io/inference_engineering_study/week_08_textbook_ch06/thumb_matryoshka.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet"><style>
+:root{--bg:#EEF1F5;--stage:#FFFFFF;--panel:#F4F6F9;--panel2:#E7EBF1;--rule:#D5DAE2;--text:#1F2533;--muted:#5B6474;--stain:#A23FB0;--gfp:#178A50;--eye:#D33F2A;--amber:#B86E0A;--info:#2F6FEB;
+ --c-doc:#7B4FD6;--c-asst:#D24A86;--c-fly:#C93A3A;--c-robo:#1C8C99;--c-sia:#5a5a6e;--c-moa:#93651a;--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 20px/1.55 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;background:var(--stage);border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgba(20,30,50,.14)}
+.slide{position:absolute;inset:0;padding:36px 64px 70px;display:none;flex-direction:column}.slide.on{display:flex}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--gfp);display:flex;gap:10px;align-items:center}.kicker .sec{color:var(--muted);font-weight:500}
+h1{font-size:64px;line-height:1.15;margin:.2em 0 .25em}h2{font-size:34px;line-height:1.22;margin:.2em 0 .45em}
+.lead{font-size:22px;color:var(--muted)}.muted{color:var(--muted)}.small{font-size:16.5px}.tiny{font-size:13.5px;color:var(--muted)}
+b.g,.g{color:var(--gfp)}.m{color:var(--stain)}.r{color:var(--eye)}.a{color:var(--amber)}.i{color:var(--info)}
+.row{display:flex;gap:22px;min-height:0;flex:1}.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}.col.w2{flex:1.6}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}.card h4{margin:0 0 6px;font-size:18px}.card p{margin:.2em 0}
+.fig{background:#FAFBFC;border:1px solid var(--rule);border-radius:12px;padding:8px}
+canvas{display:block;cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}.ctrl label{font-size:14.5px;color:var(--muted)}
+.val{font-variant-numeric:tabular-nums;color:var(--amber);font-size:15px;min-width:3.4em;display:inline-block}
+input[type=range]{accent-color:var(--gfp);width:150px}
+.bt{font:500 15px var(--font);color:var(--text);background:#fff;border:1px solid var(--rule);border-radius:9px;padding:6px 12px;cursor:pointer}.bt:hover{border-color:var(--muted)}
+.bt[aria-pressed="true"]{background:rgba(23,138,80,.1);border-color:var(--gfp);color:var(--gfp)}.bt.primary{background:var(--gfp);border-color:var(--gfp);color:#fff;font-weight:700}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:8px 14px}
+.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}.kpi span{font-size:13.5px;color:var(--muted)}
+table.tb{border-collapse:collapse;width:100%;font-size:17px}.tb th,.tb td{border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}.tb th{color:var(--muted);font-weight:500;background:var(--panel)}
+.tb.small{font-size:14px}.tb a{color:var(--info);word-break:break-all}
+.chip{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}.chip.book{border-color:rgba(184,110,10,.55);color:var(--amber)}.chip.real{border-color:rgba(47,111,235,.55);color:var(--info)}
+.strip{display:flex;gap:6px;align-items:flex-end}.strip figure{margin:0;text-align:center}.strip img{display:block;border:1px solid var(--rule);border-radius:6px;background:#fff}.strip figcaption{font-size:12.5px;color:var(--muted)}.strip figure.on img{outline:3px solid var(--gfp)}.strip figure.on figcaption{color:var(--gfp);font-weight:700}
+.wipe{position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:10px;background:#fff}.wipe img{display:block}.wipe .top{position:absolute;left:0;top:0;overflow:hidden;border-right:3px solid var(--gfp)}.wipe .lab{position:absolute;top:6px;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);border-radius:6px;padding:1px 7px}
+.say{display:flex;gap:10px;align-items:flex-start}.say img{width:58px;height:58px;border-radius:12px;background:var(--panel2);border:2px solid var(--rule);object-fit:contain;flex:none}
+.say div{background:var(--panel);border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:7px 12px;font-size:16px}
+.say[data-w=doc] img,.say[data-w=doc] div{border-color:var(--c-doc)}.say[data-w=asst] img,.say[data-w=asst] div{border-color:var(--c-asst)}.say[data-w=fly] img,.say[data-w=fly] div{border-color:var(--c-fly)}
+.say[data-w=robo] img,.say[data-w=robo] div{border-color:var(--c-robo)}.say[data-w=sia] img,.say[data-w=sia] div{border-color:var(--c-sia)}.say[data-w=moa] img,.say[data-w=moa] div{border-color:var(--c-moa)}
+img.flip{transform:scaleX(-1)}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}.side h4{margin:0 0 6px;font-size:16px}.side.fac h4{color:var(--amber)}.side.inf h4{color:var(--info)}
+.agenda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}.agenda a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.agenda a b{display:block;color:var(--gfp);font-size:15px}.agenda a span{font-size:16.5px}.agenda a:hover{border-color:var(--gfp)}
+.applink{position:absolute;right:64px;top:16px;font-size:13.5px;color:var(--info);text-decoration:none;background:rgba(47,111,235,.07);border:1px solid rgba(47,111,235,.35);border-radius:999px;padding:3px 12px;z-index:3}.applink:hover{background:rgba(47,111,235,.15)}
+.src{position:absolute;left:64px;right:64px;bottom:34px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.src a{color:var(--info);text-decoration:none}.src a:hover{text-decoration:underline}
+.slide.hasterms .src{bottom:64px}.slide.hasterms{padding-bottom:96px}
+.terms{position:absolute;left:64px;right:64px;bottom:30px;display:flex;flex-wrap:nowrap;overflow:hidden;gap:6px 10px;align-items:center;border-top:1px dashed var(--rule);padding-top:6px}
+.terms::before{content:"Atamalar";font-size:12px;font-weight:700;color:var(--c-asst);margin-right:2px}
+.term{font-size:12.5px;color:var(--muted);background:rgba(210,74,134,.05);border:1px solid rgba(210,74,134,.25);border-radius:8px;padding:1px 8px;white-space:nowrap}.term b{color:var(--text)}.term i{font-style:normal;color:var(--c-asst)}
+.foot{position:absolute;left:64px;right:64px;bottom:8px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);pointer-events:none}
+#bar{position:absolute;left:0;bottom:0;height:4px;background:var(--gfp);transition:width .3s}
+#nav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:10;align-items:center}#nav .bt{background:rgba(255,255,255,.96);font-size:14px;padding:6px 10px}
+#num{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);padding:0 6px}
+#notes{position:fixed;left:12px;right:12px;bottom:calc(56px + env(safe-area-inset-bottom,0px));max-width:880px;margin:0 auto;background:#FFFBF2;border:1px solid var(--amber);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6;z-index:9}#notes b{color:var(--amber)}
+#toc,#gloss{position:fixed;inset:0;z-index:20;background:#F7F8FA;overflow:auto;padding:24px 16px 40px}#toc .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+#toc button{font:15px var(--font);text-align:left;background:#fff;color:var(--text);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;cursor:pointer}#toc button span{color:var(--muted);margin-right:6px}
+#toc h2,#gloss h2{max-width:1100px;margin:0 auto 12px;font-size:24px}#gloss .gl{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+#gloss .gl div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font-size:14.5px}#gloss .gl i{font-style:normal;color:var(--c-asst);margin-left:6px}#gloss .gl span{display:block;color:var(--muted);font-size:13.5px}
+.mtab tr.dim{opacity:.32}.mtab tr.hl td{background:rgba(23,138,80,.08)}.mtab td,.mtab th{padding:4px 10px}
+#hT tr.bad td{background:#fdecea}#hT tr.fixd td{background:#e7f5ec}#hT .tb td{padding:4px 8px}
+.bt:disabled{opacity:.4;cursor:default}
+
+/* ===== 레퍼런스 형식 (흰 바탕 · 남색 · 주황 · 명조 제목) ===== */
+:root{--bg:#ECEDEF;--stage:#FFFFFF;--panel:#F9F7F2;--panel2:#EEEBE5;--rule:#E5E1D8;--text:#1F2937;--muted:#5F6673;--navy:#1E3A8A;--org2:#C2501C;--amber:#C2501C;--info:#1E3A8A;--serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif}
+body{font-family:var(--font)}
+.slide{padding:34px 64px 70px}
+.kicker{font-size:12.5px;letter-spacing:.18em;color:var(--navy);font-weight:700;gap:8px}.kicker .sec{letter-spacing:.04em;color:var(--muted);font-weight:500}.kicker .pn{color:var(--navy)}
+h1,h2,.bignum,.dv-t{font-family:var(--serif);font-weight:900;color:#141B2D}
+h2{font-size:33px;margin:.18em 0 .55em;padding-bottom:12px;position:relative}h2::after{content:"";position:absolute;left:0;bottom:0;width:58%;height:2px;background:var(--navy)}
+.card{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--navy);border-radius:2px}
+.card h4{color:var(--navy)}
+.fig{background:#fff;border:1px solid var(--rule);border-radius:3px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:2px}
+.tb th{background:var(--navy);color:#fff;font-weight:700}.tb td{border-bottom:1px solid var(--rule)}.tb tr:nth-child(odd) td{background:#FBFAF7}
+.bt{border-radius:3px;border-color:#D8D4CA}.bt[aria-pressed="true"]{background:rgba(30,58,138,.08);border-color:var(--navy);color:var(--navy)}.bt.primary{background:var(--navy);border-color:var(--navy)}
+input[type=range]{accent-color:var(--navy)}
+.chip{border-radius:3px}.chip.book{border-color:rgba(194,80,28,.55);color:var(--org2)}
+.side{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--navy);border-radius:2px}.side.fac{border-top-color:var(--org2)}.side.fac h4{color:var(--org2)}.side.inf h4{color:var(--navy)}
+.agenda a{border-radius:2px;background:var(--panel)}.agenda a b{color:var(--navy)}.agenda a:hover{border-color:var(--navy)}
+.applink{color:var(--navy);background:#fff;border-color:rgba(30,58,138,.35);border-radius:3px}
+.say div{background:var(--panel);border-radius:2px 10px 10px 10px;font-size:15.5px}.say img{border-radius:6px}
+.strip figure.on img{outline-color:var(--navy)}.strip figure.on figcaption{color:var(--navy)}
+#bar{background:var(--navy)}
+.lab{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 8px}.lab.o{color:var(--org2);letter-spacing:.06em}
+/* 표지 */
+.cover{display:flex;gap:40px;align-items:center;flex:1}.cv-l{flex:1.35}.cv-r{flex:1;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cv-k{font-size:13px;letter-spacing:.2em;color:var(--navy);font-weight:700;padding-top:14px;border-top:3px solid var(--navy);display:inline-block}
+.cover h1{font-size:74px;margin:.28em 0 .2em;line-height:1.1}.cv-sub{font-size:21px;font-weight:700;margin:.2em 0}.cv-tags{font-size:15px;color:var(--muted);margin:.2em 0}
+.cv-rule{height:1px;background:var(--rule);margin:22px 0 14px}.cv-parts{font-size:14px;color:var(--muted);margin:0}.cv-by{font-size:13.5px;color:var(--muted);margin-top:16px}
+.cv-img{background:var(--panel);border:1px solid var(--rule);padding:12px}.cv-img img{display:block;width:420px;height:auto}
+.cv-cast{display:flex;gap:10px}.cv-cast span{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted)}.cv-cast img{width:46px;height:46px;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+/* 학습 목표 */
+.goal{display:flex;gap:14px;background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin-bottom:10px}.goal>b{flex:none;width:30px;height:30px;background:var(--navy);color:#fff;font-family:var(--serif);font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.goal h4{margin:0 0 4px;font-size:17px}.goal p{margin:0;font-size:14px;color:var(--muted)}
+.journey{border:1px solid var(--rule);padding:16px 18px}.journey>div{margin:10px 0}.journey>div b{display:block;font-size:14px}.journey>div span{font-size:13.5px;color:var(--muted)}
+/* 파트 표지 */
+.slide.divider .foot,.slide.divider .src{display:none}
+.dv{display:flex;gap:40px;flex:1;align-items:stretch}.dv-l{flex:1.6;display:flex;flex-direction:column;justify-content:center}.dv-k{font-size:13px;letter-spacing:.2em;color:var(--navy);font-weight:700;padding-top:14px;border-top:3px solid var(--navy);align-self:flex-start}
+.bignum{font-size:168px;line-height:1;color:var(--navy);margin:40px 0 30px}.dv-t{font-size:40px;margin:0 0 10px;padding:0}.dv-t::after{display:none}.dv-s{font-size:17px;color:var(--muted);margin:0}
+.dv-r{flex:.75;background:var(--panel);border:1px solid var(--rule);padding:22px 20px;margin:24px 0}.dv-r ul{margin:10px 0 0;padding-left:0;list-style:none}.dv-r li{font-size:15px;margin:9px 0}.dv-r li::before{content:"· ";color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--navy);padding:10px 14px}.note.o{border-left-color:var(--org2)}.note p{margin:0;font-size:15.5px}.note p.lab{font-size:12.5px;margin-bottom:4px}
+.say .nm{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+/* 3줄 요약 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.three>div{border:1px solid var(--rule);border-top:3px solid var(--navy);padding:14px 16px;min-height:120px}.three>div.o{border-top-color:var(--org2)}.three h4{font-family:var(--serif);font-size:19px;margin:6px 0 0;line-height:1.45}
+.msg{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--org2);padding:14px 18px;margin-top:18px}.msg .big{font-size:20px;font-weight:700;color:var(--navy);margin:0}
+.judge{border:1px solid var(--rule);padding:12px 18px;margin-top:12px}.judge p:last-child{margin:0;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 쉬운 말로 먼저 — 용어 풀이 슬라이드 (2026-12 추가) */
+.ez-lead{font-size:18px;color:var(--muted);margin:-6px 0 12px}
+.ez-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:none}
+.ez-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ez-card{background:var(--panel);border:1px solid var(--rule);border-top:4px solid #2F6FEB;border-radius:12px;padding:11px 15px 12px;font-size:16px;line-height:1.5;min-width:0}
+.ez-grid.c2 .ez-card{font-size:17.5px;padding:13px 18px 14px}
+.ez-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.ez-t b{font-size:19px;color:var(--text)}.ez-grid.c2 .ez-t b{font-size:22px}
+.ez-t span{font-size:12.5px;color:var(--muted)}
+.ez-card p{margin:6px 0;color:var(--text)}
+.ez-card i{font-style:normal;display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.ez-p i{background:rgba(47,111,235,.13);color:#1E4FB8}
+.ez-a i{background:rgba(194,65,12,.13);color:#A6390C}
+.ez-n i{background:rgba(23,138,80,.14);color:#136B40}
+.ez-take{margin-top:12px;flex:none;background:#FFF8EC;border:1px solid #F0D9B0;border-left:5px solid #C2410C;border-radius:8px;padding:9px 16px;font-size:18px;color:var(--text)}
+.ez-take b.l{display:inline-block;font-size:13px;color:#A6390C;margin-right:8px}
+
+/* 실제 제작 과정 — voice_x_ai · movie_x_ai (2026-12 추가) */
+.mx-lead{font-size:17.5px;color:var(--muted);margin:-4px 0 12px}
+.mx-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:none}
+.mx-step{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:9px 13px;font-size:15px;line-height:1.45;position:relative}
+.mx-step b.n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1E3A8A;color:#fff;font-size:13px;align-items:center;justify-content:center;margin-right:6px}
+.mx-step .h{font-weight:700;font-size:17px}.mx-step .e{font-size:12px;color:var(--muted);margin-left:4px}
+.mx-step p{margin:4px 0 0}.mx-step .k{color:#A6390C;font-weight:700}
+.mx-listen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;flex:none}
+.mx-listen .lab{font-size:13.5px;font-weight:700;color:var(--muted);margin-right:2px}
+.mx-play.on{background:#1E3A8A;color:#fff;border-color:#1E3A8A}
+.mx-take{margin-top:12px;flex:none;background:#FFF8EC;border:1px solid #F0D9B0;border-left:5px solid #C2410C;border-radius:8px;padding:8px 16px;font-size:16.5px}
+.mx-take b.l{font-size:13px;color:#A6390C;margin-right:8px}
+.mx-tb td,.mx-tb th{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;font-size:15.5px}
+.mx-tb td.v{font-weight:700;white-space:nowrap;text-align:center}
+.mx-tb .ex{font-size:13px;color:var(--muted)}
+.mx-vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:none}
+.mx-vgrid figure{margin:0}.mx-vgrid video{width:100%;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--rule);background:#111;display:block}
+.mx-vgrid figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:2px}
+.mx-obs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;flex:none}
+.mx-obs>div{background:var(--panel);border:1px solid var(--rule);border-left:4px solid #1E3A8A;border-radius:8px;padding:7px 11px;font-size:14px;line-height:1.45}
+.mx-obs b{display:block;font-size:15px}
+.mx-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:none}
+.mx-kpi>div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.mx-kpi .q{font-size:14px;color:var(--muted)}.mx-kpi .big{font-size:30px;font-weight:800;color:#1E3A8A;line-height:1.2}.mx-kpi .d{font-size:14px}
+.mx-calc{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:15px}
+.mx-calc .out{font-size:22px;font-weight:800;color:#1E3A8A}
+</style><link rel="alternate" hreflang="ko" href="matryoshka.html"><link rel="alternate" hreflang="en" href="matryoshka.en.html"><link rel="alternate" hreflang="zh-CN" href="matryoshka.zh.html"><link rel="alternate" hreflang="ja" href="matryoshka.ja.html"><link rel="alternate" hreflang="uz" href="matryoshka.uz.html"><link rel="alternate" hreflang="ru" href="matryoshka.ru.html"><link rel="alternate" hreflang="vi" href="matryoshka.vi.html"><link rel="alternate" hreflang="x-default" href="matryoshka.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body><div id="viewport"><div id="stage"><section class="slide on" id="m0" style="justify-content:center">
+<div style="display:flex;gap:26px;align-items:center"><div style="flex:1;min-width:0">
+<div class="kicker">Inference learning × 8-hafta · qo‘shimcha</div>
+<h1 style="font-size:50px;margin:.3em 0 .2em">Haru <span class="g">matryoshka</span><br><span style="font-size:24px;color:var(--muted)">матрёшка · Matryoshka — qisqartirilsa ham o‘xshash Haru</span></h1>
+<p class="lead">Embedding sonlari kesilsa ham ma’no nega saqlanadi — Haru rasmining nuqtalarini 1,024 → 256 → 64 → 16 ga kamaytirib ko‘ramiz.</p></div>
+<img src="assets/matryoshka/cover_matryoshka.webp" alt="Eng katta Haru matryoshka ustki qismi ko‘tarilgan, stolda kattadan kichikka tizilgan yettita Haru qo‘g‘irchog‘i, piksel rasm" style="width:47%;flex:none;border-radius:12px;border:1px solid #e3e6ef;display:block"></div>
+<div style="display:flex;gap:28px;align-items:flex-end;margin-top:14px"><canvas id="mrlCover" width="560" height="250"></canvas>
+<div class="tiny" style="line-height:1.85">① Hm? Nega birdan matryoshka?<br>② Haru qo‘g‘irchog‘ini oching<br>③ Tashqi Harudan boshlab yeching (o‘qish)<br>④ Koordinatalar tekisligida nuqtalarni kamaytirib ko‘ring<br>⑤ Haqiqiy so‘z vektorlari bilan sinab ko‘ring<br>⑥ Rasm so‘rovini bo‘lib chizib ko‘ring<br><br>← → varaqlash · Ushbu slayd: <a href="slides.html" target="_blank" rel="noopener">Modalities (ko‘p turli liniya)</a><br>Haru piksel rasmi: <a href="https://adminmrobo.github.io/deep_learning_class_lab/" target="_blank" rel="noopener">HaruBot 2 · Miya bo‘limi (deep_learning_class_lab)</a><br>Haru matryoshka rasmi: GPT tasvir orqali yaratilgan · <a href="assets/matryoshka/ref_haru_matryoshka_sheet.webp" target="_blank" rel="noopener">qo‘g‘irchoq sozlamalari varag‘i</a><br>Muallif — Ahn Sangsun (M-Robo kompaniyasi rahbari)</div></div>
+</section><section class="slide" id="sMrl1" data-title="③-3 어? 왜 갑자기 마트료시카(матрёшка)?" data-sec="6.2.1" data-note="앞 장 제목에 갑자기 마트료시카라는 러시아 말이 나왔습니다. 왜 여기서 나올까요? 문장 하나를 숫자 1,024개로 적는다고 해 봅시다. 문서가 100만 개면 숫자가 10억 2,400만 개, 숫자 하나에 4바이트면 약 4.1GB입니다. 앞 256개만 쓰면 약 1GB, 비교 계산도 4분의 1입니다. 그런데 보통 모델은 잘라 쓰면 뜻이 망가집니다. 그래서 중요한 뜻을 앞쪽 숫자에 몰아 담도록 학습시킵니다. 왼쪽 그림은 하루 그림을 점 1,024개, 256개, 64개로 줄인 것입니다. 점이 줄어도 하루로 보이지요. 큰 인형 안에 똑 닮은 작은 인형이 든 마트료시카와 같아서 이 이름이 붙었습니다.">
+<div class="kicker">Savol <span class="sec">Darslik 6.2.1 · slayd ③-2 sarlavhasidagi notanish so‘z</span></div><h2>Hm? Embedding haqida gapda nega to‘satdan <span class="g">matryoshka (матрёшка, Matryoshka)</span>?</h2>
+<div class="row"><div class="col" style="flex:.95"><div class="fig" style="padding:0;overflow:hidden"><img src="assets/matryoshka/m1_haru_matryoshka.webp" alt="Eng katta Haru matryoshka ochilganda ichidan ikkinchi Haru chiqadi, barmoq uchicha kichiklashib o‘n ikkita qo‘g‘irchoq tizilgan" style="width:100%;display:block"></div><div class="tiny" style="text-align:center">Katta Haru qo‘g‘irchog‘ini ochsangiz xuddi o‘shandek kichik Haru — kichiklashgani sari naqsh soddalashsa ham <b>pushti tugun · to‘q ko‘k old soch · binafsha old qism</b> oxirigacha qoladi</div></div>
+<div class="col" style="gap:7px">
+<div class="mx-step"><span class="h"><b class="n">1</b>1 gap = 1,024 ta son</span><p>Embedding ma’noni son qatori qilib yozish (bu slaydning ③ qismida ko‘rilgan)</p></div>
+<div class="mx-step"><span class="h"><b class="n">2</b>1 million hujjat bo‘lsa?</span><p>1,024 × 100만 = 숫자 10억 2,400만 개 × 4바이트 ≈ <span class="k">4.1GB</span>, 검색마다 전부 비교</p></div>
+<div class="mx-step"><span class="h"><b class="n">3</b>Faqat oldingi 256 tasi?</span><p>≈ <span class="k">1GB</span>, solishtirish hisobi ham <span class="k">¼</span>. Lekin odatdagi modelni kesib ishlatsa ma’no buziladi</p></div>
+<div class="mx-step"><span class="h"><b class="n">4</b>Shuning uchun o‘qitish o‘zgartiriladi</span><p>Muhim ma’no <b>oldingi sonlarga yig‘iladi</b> → faqat oldingi qismni ishlatsa ham asl ma’noga o‘xshaydi</p></div>
+<div class="mx-step"><span class="h"><b class="n">5</b>Shuning uchun bu nom</span><p>Uzun son qatori ichida qisqa son qatori = <b>qo‘g‘irchoq ichida xuddi o‘shandek qo‘g‘irchoq</b></p></div>
+</div></div>
+<div class="src">Manba · darslik 6.2.1 (Kiely, 2026) — o‘lcham saqlash · qidiruv · o‘xshashlik hisobi vaqtiga ta’sir qiladi · hisob misoli hujjatlar soni × o‘lcham × 4 bayt · Haru matryoshka rasmi: GPT rasm bilan yaratilgan · Haru piksel rasmi: <a href="https://adminmrobo.github.io/deep_learning_class_lab/" target="_blank" rel="noopener">Haru 2 · miya qismi (deep_learning_class_lab)</a></div></section><section class="slide" id="m2">
+<div class="kicker">O‘yin <span class="sec">har ochilganda nuqtalar (sonlar) ¼ ga</span></div><h2>Haru qo‘g‘irchog‘ini <span class="g">oching</span> — ichida ham Haru chiqadi</h2>
+<div class="row"><div class="col" style="flex:1.15"><div class="fig" style="padding:0;overflow:hidden"><canvas id="mrlOpen" width="620" height="420" style="width:100%"></canvas></div></div>
+<div class="col" style="gap:10px">
+<div class="mx-calc"><div style="display:flex;gap:8px"><button class="bt primary" id="mrlOpenBt">▶ Qo‘g‘irchoqni ochish</button><button class="bt" id="mrlResetBt">↺ Boshidan</button></div>
+<div id="mrlOpenTxt" style="margin-top:10px;line-height:1.7"></div></div>
+<div class="mx-step"><span class="h">Nuqtalar bilan ko‘rinishi</span><p>32×32 = 1,024 ta → 16×16 = 256 ta → 8×8 = 64 ta → 4×4 = 16 ta. Har ochilganda <span class="k">¼</span></p></div>
+<div class="mx-step"><span class="h">Kichiklasa ham Haru</span><p>Katta shakl (pushti soch · ikki tugun · yuz joyi) birinchi bo‘lib qoladi — matryoshka o‘qitishi shuni maqsad qiladi</p></div>
+<div class="mx-step"><span class="h">Juda kichik bo‘lsa?</span><p>4×4 (16 ta) bo‘lsa faqat rang bo‘laklari qoladi. Shuning uchun amalda saqlash · tezlik va aniqlik orasida uzunlik tanlanadi</p></div>
+</div></div>
+<div class="mx-take"><b class="l">Bir qatorda</b>Matryoshka embedding = ichidan olingan kichik Haru ham <b>tashqi Haru ga o‘xshash</b> qilib yaratilgan son qatori</div>
+</section><section class="slide" id="m3">
+<div class="kicker">O‘yin <span class="sec">issiqlik xaritasida qatlam-qatlam Haru</span></div><h2>Tashqi Haru dan ochish — <span class="g">rang muhimlik darajasini ko‘rsatadi</span></h2>
+<div class="row"><div class="col" style="flex:1.5"><div class="fig" style="padding:0;overflow:hidden"><canvas id="mrlHeat" width="760" height="440" style="width:100%"></canvas></div></div>
+<div class="col" style="gap:10px">
+<div class="mx-calc"><div style="display:flex;gap:8px"><button class="bt primary" id="mrlHeatBt">❚❚ to'xtatish</button></div>
+<div id="mrlHeatTxt" style="margin-top:10px;line-height:1.7"></div></div>
+<div class="mx-step"><span class="h">Rangni o‘qish</span><p><span style="color:#D7301F;font-weight:700">Qizil</span> = oldingi sonlar · katta ma’no (muhim) → <span style="color:#2B6CB0;font-weight:700">Ko‘k</span> = keyingi sonlar · tafsilot</p></div>
+<div class="mx-step"><span class="h">Strelka</span><p>Keyingi sonlardan kesib chiqarish yo‘nalishi. Tashqi (ko‘k) ni olsangiz ham ichki (qizil) Haru qoladi</p></div>
+<div class="mx-step"><span class="h">Har qatlamda</span><p>nuqtalar 1,024 → 256 → 64 → 16</p></div>
+</div></div>
+<div class="mx-take"><b class="l">Bir qatorda</b>Muhim ma’no <b>ichki qismda</b> (oldingi sonlar) — shuning uchun tashqini kesib tashlasangiz ham Haru qoladi.</div>
+</section><section class="slide" id="sMrl2" data-title="③-4 좌표평면에서 보기 — 하루 그림을 점으로 줄이기" data-sec="6.2.1" data-note="하루 그림을 가로 32, 세로 32, 점 1,024개로 적었습니다. 점 하나하나가 좌표평면 위 (x, y) 자리에 있는 숫자입니다. 슬라이더로 점을 256개, 64개, 16개로 줄여 보세요. 마트료시카 순서는 그림을 작게 줄여 큰 모양부터 남깁니다. 16×16, 256개만 남겨도 하루로 보입니다. 섞인 순서는 점을 아무렇게나 골라 같은 개수만 남깁니다. 같은 개수인데도 하루가 보이지 않습니다. 임베딩도 같습니다. 앞쪽 숫자에 큰 뜻을 모아 두면 잘라 써도 비슷한 문서를 찾습니다. 색 점 하나에는 사실 빨강 초록 파랑 숫자 세 개가 들어 있지만, 여기서는 점 하나를 한 묶음으로 셉니다.">
+<div class="kicker">Koordinata tekisligi <span class="sec">Haru rasmi = koordinata tekisligidagi 1,024 nuqta</span></div><h2>Haru rasmini <span class="g">1,024 nuqta (32×32)</span> deb yozing va nuqtalarni kamaytirib ko‘ring</h2>
+<div class="row"><div class="col" style="flex:1.1"><div class="fig"><canvas id="mrlPlane" width="600" height="400" style="width:100%"></canvas></div></div>
+<div class="col" style="gap:10px">
+<div class="mx-calc"><b>Nuqtalarni qoldirish usuli</b><div style="margin:6px 0 2px;display:flex;gap:8px"><button class="bt primary" id="mrlOrdM">matryoshka tartibi</button><button class="bt" id="mrlOrdS">aralash tartib (odatdagi model)</button></div>
+<div class="tiny">matryoshka tartibi = rasmni kichraytirib <b>katta shakllarni</b> qoldirish · aralash tartib = nuqtalarni tasodifiy tanlab qoldirish</div>
+<div class="ctrl"><label>Qoldiriladigan nuqtalar</label><input type="range" id="mrlK" min="0" max="3" value="1"><span class="val" id="mrlKV"></span></div></div>
+<table class="tb mx-tb" id="mrlTb"></table>
+<div class="tiny">O‘xshashlik = asl rasm (1,024 nuqta) bilan qanchalik bir xil (100% — aynan bir xil)</div>
+</div></div>
+<div class="mx-take"><b class="l">Embedding ham shunday</b>Oldingi qismga katta ma’noni yig‘sangiz, <b>kesib ishlatsangiz ham o‘xshash hujjatlarni</b> topadi. Aralash tartib bir xil sonda ham Haru (ma’no)ni yo‘qotadi. <span class="tiny">※ Rangli bitta nuqtada aslida 3 ta son bor (qizil · yashil · ko‘k), lekin bu yerda bitta nuqta bitta birlik sifatida sanaldi.</span></div>
+<div class="src">Manba · Haru piksel rasmi: <a href="https://adminmrobo.github.io/deep_learning_class_lab/" target="_blank" rel="noopener">Haru 2 · miya qismi (deep_learning_class_lab)</a></div></section><section class="slide" id="sWv" data-title="③-5 실제 워드벡터로 해 보기 — 원핫에서 앞 몇 개만" data-sec="6.2.1" data-note="하루 그림으로 본 것을 실제 워드벡터로 해 봅니다. 낱말 29개, 예문 400개로 직접 계산했습니다. 먼저 원핫 인코딩: 낱말마다 숫자 29개 중 하나만 1이고 나머지는 0입니다. 낱말이 5만 개면 숫자도 5만 개이고, 어떤 두 낱말도 서로 닮았다는 정보가 없습니다. 그래서 같은 문장에 함께 나온 횟수를 세고, 특잇값 분해로 중요한 방향부터 줄 세워 낱말마다 숫자 16개로 줄였습니다. 앞 4개 숫자가 전체 정보의 약 81%를 담습니다. 슬라이더로 앞 몇 개 숫자만 쓸지 고르면, 그 숫자만으로 가장 가까운 낱말 셋을 찾습니다. 숫자 1개로는 주제를 못 가르지만, 앞 2~4개면 같은 주제 낱말이 이웃으로 나옵니다. 16개를 다 쓰면 오히려 정말 같은 흔한 낱말이 끼어들기도 합니다. 실제 임베딩 모델은 신경망으로 학습하지만, 앞쪽 숫자에 큰 뜻을 모은다는 생각은 같습니다.">
+<div class="kicker">Haqiqatda <span class="sec">Haru rasmi → haqiqiy so‘z vektori hisobi</span></div><h2>Haqiqiy so‘z vektorida sinab ko‘ring — <span class="g">one-hot 29 ta → 16 ta son → oldingi bir necha tasi</span></h2>
+<div class="row"><div class="col" style="flex:.95;gap:7px">
+<div class="mx-step"><span class="h"><b class="n">1</b>One-hot kodlash</span><p>“mushuk” = [1, 0, 0, …, 0] — 29 ta raqamdan faqat bittasi 1. 50 ming so‘z bo‘lsa <span class="k">50 ming</span> ta raqam kerak bo‘ladi, ammo “mushuk ≈ it” degan ma’lumot <b>0</b></p></div>
+<div class="mx-step"><span class="h"><b class="n">2</b>Birga kelish sonini sanash</span><p>400 gapdagi bir gapda birga kelgan so‘zlarni sanash — "tasodifga qaraganda qanchalik tez-tez" birga keladi</p></div>
+<div class="mx-step"><span class="h"><b class="n">3</b>Muhim yo‘nalishdan boshlab 16 taga tartiblash</span><p>Singular value decomposition (SVD) = ma’lumoti katta yo‘nalishdan ketma-ket ajratish. Ustun = bitta sonning olib yurgan ma’lumoti ulushi</p><canvas id="wvBar" width="470" height="70" style="width:100%"></canvas></div>
+<div class="mx-step"><span class="h"><b class="n">4</b>Faqat oldingi bir necha tasi bilan qo‘shnilarni topish</span><p>O‘ng slayder — Haru rasmi nuqtalarini kamaytirib ko‘rishga o‘xshaydi</p></div>
+</div><div class="col" style="gap:8px">
+<div class="fig" style="padding:4px"><canvas id="wvScat" width="600" height="240" style="width:100%"></canvas><div class="tiny" style="padding:0 6px">Haqiqiy so'z vektorlari jadvali — qatorlar = so'zlar, ustunlar = 1–16 raqamlar · <span style="color:#D7301F">qizil +</span> / <span style="color:#2B6CB0">ko'k −</span>, qanchalik to'q bo'lsa qiymat shunchalik katta</div></div>
+<div class="mx-calc" style="padding:8px 12px"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="tiny">so'z</span><button class="bt primary wv-w">mushuk</button><button class="bt wv-w">lapsha</button><button class="bt wv-w">aksiya narxi</button><button class="bt wv-w">ga</button>
+<span class="ctrl" style="margin:0 0 0 8px"><label>old</label><input type="range" id="wvK" min="1" max="16" value="2"><span class="val" id="wvKV"></span></span></div>
+<div id="wvOut" style="margin-top:6px;font-size:15.5px;line-height:1.6"></div></div>
+</div></div>
+<div class="mx-take" style="font-size:15.5px"><b class="l">Haru rasmidagi kabi nuqtalar</b>oldingi raqamlar = katta ma'no (mavzu), keyingi raqamlar = tafsilot · shovqin. <span class="tiny">※ 400 ta kichik misol bilan hisoblangan so'z vektorlari. Haqiqiy embedding modeli (1,024 ta raqam va h.k.) neyron tarmoqda o'rganiladi, lekin oldingi qismga katta ma'noni yig'ish g'oyasi bir xil.</span></div>
+</section><style>#mTrim .tr-g{display:none}#mTrim.gpt .tr-g{display:block}#mTrim.gpt img.tr-g{display:inline}#mTrim.gpt .tr-l{display:none}.tr-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:none}
+.tr-card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tr-h{font-weight:700;font-size:14.5px}.tr-h b.n{display:inline-flex;width:21px;height:21px;border-radius:50%;color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:5px}
+.tr-img{height:192px;border-radius:8px;background:#fff;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tr-img img{height:100%;width:auto}
+.tr-wait{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#94A3B8;font-weight:700;font-size:14px;width:100%;height:100%;background:repeating-linear-gradient(45deg,#fff,#fff 10px,#F8FAFC 10px,#F8FAFC 20px)}
+.tr-ko{margin:0;font-weight:700;font-size:13px;line-height:1.4}.tr-en{margin:0;font-size:10px;line-height:1.3}.tr-obs{margin:0;font-size:11.5px;line-height:1.4;color:#1F2937;background:#FFF8EC;border-radius:6px;padding:3px 6px}</style><section class="slide" id="mTrim" data-title="그림 프롬프트로 해 보기 — 앞에서부터 잘라 그리기" data-sec="6.2.1" data-note="하루 그림 프롬프트를 네 단계로 만들었습니다. 뒤 단계는 앞 단계에 문장 하나를 더한 것이라, 긴 프롬프트 안에 짧은 프롬프트가 들어 있는 마트료시카 모양입니다. 1단계는 화풍과 성인 여성 한 명, 2단계는 머리, 3단계는 옷, 4단계는 남색 앞머리 줄과 표정입니다. 같은 시드, 곧 같은 잡음에서 출발해 그려 비교합니다. 앞부분만으로도 큰 그림이 정해지고 뒤로 갈수록 세부가 채워지는지 봅니다. 그런데 글을 다 써도 하루의 얼굴 생김까지는 글로 다 적을 수 없습니다. 그래서 다섯째 그림은 같은 글에 하루 참고 그림 한 장을 붙였습니다.">
+<div class="kicker">Rasm bilan <span class="sec">Haru promptini boshidan kesib chizib ko'rish</span></div><h2>Rasm prompti ham matryoshkami? — <span class="g">faqat boshini qoldirsak ham Haru bo'ladimi</span></h2>
+<div style="display:flex;gap:10px;align-items:center;margin:-2px 0 6px;flex:none"><span class="mx-lead" style="margin:0">Bir xil prompt bilan ikki model haqiqatda chizdi (2026-12-20) ·</span><button class="bt primary" id="trL">mahalliy Qwen-Image-2.1 · bir xil seed</button><button class="bt" id="trG">GPT tasviri · seed qat'iy emas</button></div>
+<div class="tr-grid"><div class="tr-card"><div class="tr-h"><b class="n" style="background:#1E3A8A">1</b>oldingi 1 gap <span class="tiny">· 39 ta so'z</span></div>
+<div class="tr-img"><img class="tr-g" src="assets/prompt_trim/m_trim_g1.webp" alt="GPT · 1-bosqich rasm — jigarrang to'lqinli dum, trikotaj · jins · sandal" loading="lazy"><img class="tr-l" src="assets/prompt_trim/m_trim_p1.webp" alt="1-bosqich (uslub · bitta kattalar ayol) bilan chizilgan rasm — jigarrang qisqa soch, oq ko'ylak · qizil lenta · to'q ko'k plisse yubka" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tr-wait">rasm kutilmoqda<br><span class="tiny">m_trim_p1</span></div></div>
+<p class="tr-ko" style="color:#1E3A8A">anime uslubidagi 16-bit piksel · bitta kattalar ayol · oq fon</p><p class="tr-obs tr-l">나온 것: 갈색 단발에 흰 셔츠 · 빨간 리본 · 남색 주름치마 — 옷을 안 적자 흔한 &lsquo;애니 여자&rsquo; 차림을 골랐어요</p><p class="tr-obs tr-g">chiqqani: jigarrang to'lqinli dum, trikotaj · jins · sandal — GPT tanlagan standart kiyim mahalliy modeldan farq qiladi</p><p class="tr-en"><span style="color:#1E3A8A;font-weight:700">Japanese anime-style 16-bit pixel art game sprite with small dense pixels and crisp outlines, a clean anime face with large expressive eyes, full body, one adult woman in her twenties standing and facing the viewer, plain pure white background.</span></p></div><div class="tr-card"><div class="tr-h"><b class="n" style="background:#C2410C">2</b>oldingi 2 gap <span class="tiny">· 61 ta so'z</span></div>
+<div class="tr-img"><img class="tr-g" src="assets/prompt_trim/m_trim_g2.webp" alt="GPT · 2-bosqich rasm — pushti uzun soch · ikki tugun" loading="lazy"><img class="tr-l" src="assets/prompt_trim/m_trim_p2.webp" alt="2-bosqich (+ soch) bilan chizilgan rasm — pushti uzun soch · ikki tugun, kiyim 1-bosqich bilan bir xil" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tr-wait">rasm kutilmoqda<br><span class="tiny">m_trim_p2</span></div></div>
+<p class="tr-ko" style="color:#C2410C">+ to'g'ri pushti uzun soch · ikki tugun</p><p class="tr-obs tr-l">chiqqani: pushti uzun soch · ikki tugun · ahmoqona tuklar paydo bo'ldi. Tana · turish · kiyim ①ga deyarli o'xshash (bir xil seed)</p><p class="tr-obs tr-g">chiqqani: pushti uzun soch · ikki tugun · ahmoqona tuklar. Turish · kiyim ①ga deyarli o'xshash</p><p class="tr-en"><span style="color:#C2410C;font-weight:700">She has long straight pink hair falling to her waist, two round buns on top of her head and one small cowlick.</span></p></div><div class="tr-card"><div class="tr-h"><b class="n" style="background:#178A50">3</b>oldingi 3 gap <span class="tiny">· 84 ta so'z</span></div>
+<div class="tr-img"><img class="tr-g" src="assets/prompt_trim/m_trim_g3.webp" alt="GPT · 3-bosqich rasm — oq xalat · lavanda kapyushonli futbolka · jins · lavanda krossovka" loading="lazy"><img class="tr-l" src="assets/prompt_trim/m_trim_p3.webp" alt="3-bosqich (+ kiyim) bilan chizilgan rasm — oq xalat · lavanda kapyushonli futbolka · jins · lavanda krossovka" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tr-wait">rasm kutilmoqda<br><span class="tiny">m_trim_p3</span></div></div>
+<p class="tr-ko" style="color:#178A50">+ oq xalat · lavanda kapyushonli futbolka · jins · lavanda krossovka</p><p class="tr-obs tr-l">chiqqani: oq xalat · lavanda futbolka · yig'ilgan jins · krossovka — kiyimgacha Haru. Ko'zlar hali jigarrang, to'q ko'k chiziq yo'q</p><p class="tr-obs tr-g">chiqqani: oq xalat · lavanda kapyushonli futbolka · yig'ilgan jins · lavanda krossovka. Ko'zlar pushti, to'q ko'k chiziq yo'q</p><p class="tr-en"><span style="color:#178A50;font-weight:700">She wears an open white lab coat over a lavender hoodie with a hood and white drawstrings, rolled-up blue jeans and lavender sneakers.</span></p></div><div class="tr-card"><div class="tr-h"><b class="n" style="background:#7C3AED">4</b>butun matn <span class="tiny">· 118 ta so'z</span></div>
+<div class="tr-img"><img class="tr-g" src="assets/prompt_trim/m_trim_g4.webp" alt="GPT · 4-bosqich rasm — old soch to'q ko'k chiziq · ko'k ko'zlar · qo'l silkitish" loading="lazy"><img class="tr-l" src="assets/prompt_trim/m_trim_p4.webp" alt="4-bosqich (butun matn) bilan chizilgan rasm — o'rtada to'q ko'k old soch chiziq · ko'k ko'zlar · qo'l silkitish" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tr-wait">rasm kutilmoqda<br><span class="tiny">m_trim_p4</span></div></div>
+<p class="tr-ko" style="color:#7C3AED">+ o'rtada to'q ko'k old soch chizig'i · ko'k ko'zlar · qo'l silkitish</p><p class="tr-obs tr-l">chiqqani: old sochning o'rtasida to'q ko'k chiziq · ko'k ko'zlar · qo'l silkitish. Haruga yaqin, lekin yuz tuzilishi boshqacha</p><p class="tr-obs tr-g">chiqqani: old soch to'q ko'k chizig'i · ko'k ko'zlar · qo'l silkitish. Harugа ancha yaqin</p><p class="tr-en"><span style="color:#7C3AED;font-weight:700">A thick dark navy streak runs down the center of her bangs with thin navy strands through her long hair, she has blue eyes and a gentle closed-mouth smile, and she waves one hand.</span></p></div><div class="tr-card"><div class="tr-h"><b class="n" style="background:#DB2777">5</b>matn + namuna rasm <span class="tiny">· 118 ta so'z</span></div>
+<div class="tr-img"><img class="tr-g" src="assets/prompt_trim/m_trim_g5.webp" alt="GPT · 5-bosqich rasm (namuna rasm) — Haru yuzi · to'q ko'k tutam" loading="lazy"><img class="tr-l" src="assets/prompt_trim/m_trim_p5.webp" alt="5-bosqich (matn + Haru namuna rasmi) bilan chizilgan rasm — Haru yuzi · to'q ko'k tutam ham o'xshash, to'rt holatdan chap yuqoridagi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tr-wait">rasm kutilmoqda<br><span class="tiny">m_trim_p5</span></div></div>
+<p class="tr-ko" style="color:#DB2777">+ Haru namuna rasmi (matn ④ bilan bir xil)</p><p class="tr-obs tr-l">chiqqani: yuz · to'q ko'k soch tutami ham Haru. Biroq namuna rasmdagidek <b>to'rt holatni bir varaqqa</b> chizdi va chap yuqoridagi bittasini kesib joyladik (<a href="assets/prompt_trim/m_trim_p5_sheet.webp" target="_blank" rel="noopener">asl nusxa</a>)</p><p class="tr-obs tr-g">chiqqani: namuna rasm qo'shilgach yuz · to'q ko'k tutam ham Haru. Faqat bitta odamni chizdi</p><p class="tr-en"><span style="color:#DB2777;font-weight:700">Picture 1 is the reference for Haru: follow her face, hair and outfit design only.</span></p></div></div>
+<div class="mx-take" style="font-size:15px"><b class="l">Haqiqatda chizib ko'rganda</b>har gap qo'shilganda <b>faqat o'sha qism</b> o'zgaradi (ikki model ham) — oldingi qism katta rasm, keyingi qism tafsilot. Shunda ham <b>Haru yuzi</b>ni matn bilan to'liq yozib bo'lmadi, shuning uchun ⑤dagidek namuna rasm kerak bo'ldi. Matnda yo'q qism (①dagi kiyim) <b>modelga qarab turlicha standart</b> bilan to'ldiriladi. <span class="tiny">※ Bu yerda raqam emas, gaplarni boshidan kesdik — g'oya bir xil.</span></div>
+<script>(function(){function set(g){var x=document.getElementById('mTrim');if(!x)return;x.classList.toggle('gpt',g);document.getElementById('trL').className='bt'+(g?'':' primary');document.getElementById('trG').className='bt'+(g?' primary':'');}
+document.addEventListener('click',function(e){if(e.target.id==='trL')set(false);if(e.target.id==='trG')set(true);});})();</script>
+</section>
+<div style="position:absolute;right:18px;bottom:10px;display:flex;gap:8px;align-items:center;z-index:5"><button class="bt" id="mPrev">←</button><span id="mPg" class="tiny" style="min-width:48px;text-align:center"></span><button class="bt" id="mNext">→</button></div>
+<div class="foot" style="left:64px;right:220px"><span>qo'shimcha · Haru matryoshkasi · “Inference Engineering” 6-bob 6.2.1 · inferensiya o'quvi 8-hafta</span></div></div></div><script>/* ③-5 실제 워드벡터 (예문 400개로 직접 계산 · PPMI + SVD) */
+(function(){var D={"V": ["it", "mushuk", "dum", "ozuqa", "sayr", "quyon", "sho'rva", "gimbap", "lapsha", "mashhur restoran", "yetkazib berish", "tayoqcha", "sotib olish", "aksiya narxi", "grafik", "KOSPI", "investitsiya", "qulash", "harorat", "ochiq", "ga", "soyabon", "yomg'ir mavsumi", "tayfun", "ko'p", "dan ko'ra", "bugun", "haqiqatan", "yaxshi"], "topic": {"강아지": "hayvon", "고양이": "hayvon", "꼬리": "hayvon", "사료": "hayvon", "산책": "hayvon", "토끼": "hayvon", "국물": "ovqat", "김밥": "ovqat", "라면": "ovqat", "맛집": "ovqat", "배달": "ovqat", "젓가락": "ovqat", "매수": "aksiya", "주가": "aksiya", "차트": "aksiya", "코스피": "aksiya", "투자": "aksiya", "폭락": "aksiya", "기온": "ob-havo", "맑음": "ob-havo", "비": "ob-havo", "우산": "ob-havo", "장마": "ob-havo", "태풍": "ob-havo", "많이": "umumiy", "보다": "umumiy", "오늘": "umumiy", "정말": "umumiy", "좋다": "umumiy"}, "E": [[-1.0953, -0.3091, -0.0179, 0.0204, 0.1495, -0.3481, 0.0954, 0.0502, -0.24, 0.0701, 0.4594, 0.0144, -0.4229, -0.6468, 0.3329, 0.2837], [-1.1377, -0.3366, -0.0265, 0.0241, 0.0608, -0.3033, 0.953, 0.174, -0.0481, -0.0602, 0.0036, -0.0062, 0.4962, 0.2773, 0.0101, -0.0379], [-1.063, -0.2948, -0.0213, 0.0252, -0.3927, 0.591, 0.0227, 0.0471, 0.3421, -0.0315, -0.0487, -0.0676, 0.0686, -0.2499, -0.0174, 0.1175], [-1.1202, -0.3192, -0.0215, 0.0277, 0.3951, -0.0417, -0.693, -0.2435, -0.0297, -0.0879, -0.4278, 0.0344, 0.3584, 0.2954, 0.37, 0.2547], [-1.0989, -0.3046, -0.0184, 0.0174, 0.0301, -0.2531, -0.5463, -0.0615, -0.231, 0.0599, 0.4396, -0.0499, 0.117, 0.0442, -0.6356, -0.3752], [-1.0986, -0.3094, -0.0165, 0.0214, -0.2857, 0.4032, 0.0827, 0.0541, 0.2617, 0.0488, -0.3559, 0.0493, -0.6426, 0.2286, -0.0485, -0.2726], [-0.2057, 0.7883, -0.7886, 0.068, -0.367, 0.1199, 0.0088, -0.1358, -0.4861, 0.7751, -0.1753, -0.4061, 0.1421, -0.0464, 0.0475, 0.0653], [-0.1951, 0.7287, -0.7434, 0.0598, 0.1437, -0.19, -0.015, 0.0872, 0.0471, 0.0307, 0.0216, -0.2215, -0.2185, 0.2979, 0.2862, -0.316], [-0.1862, 0.7263, -0.7173, 0.0669, -0.0804, -0.0257, 0.0301, -0.1912, -0.1291, 0.064, -0.0754, 0.7204, 0.1011, -0.0957, 0.0302, -0.04], [-0.1927, 0.7467, -0.7529, 0.0696, 0.3088, -0.1041, 0.046, -0.0212, 0.1562, -0.3782, -0.2317, -0.0628, -0.3463, -0.1587, -0.2336, 0.1846], [-0.2052, 0.7543, -0.7632, 0.0645, 0.1325, -0.0109, -0.0409, 0.1087, 0.3836, -0.3109, 0.0475, -0.5795, 0.2264, -0.2373, -0.1591, 0.0316], [-0.1974, 0.7238, -0.7329, 0.0595, -0.1683, 0.1981, -0.0866, 0.1314, 0.1221, -0.2336, 0.458, 0.6054, 0.1296, 0.179, 0.0568, 0.0097], [-0.1624, 0.506, 0.4834, -0.817, 0.5169, 0.3733, 0.2369, -0.5912, -0.091, 0.1316, 0.0624, 0.0703, -0.0776, -0.0944, -0.0444, -0.1622], [-0.1634, 0.4857, 0.4631, -0.8027, -0.2824, -0.1083, -0.1204, 0.3171, -0.0571, -0.0126, 0.1066, -0.0452, -0.1439, 0.3622, 0.0186, 0.5299], [-0.1751, 0.4944, 0.4579, -0.8005, 0.1097, 0.2062, -0.0222, -0.0828, 0.1071, 0.0352, 0.5202, -0.2234, -0.0712, 0.3047, 0.3694, -0.1599], [-0.1727, 0.5051, 0.4629, -0.8049, -0.1787, -0.1018, -0.1044, 0.149, 0.1038, -0.0891, -0.2196, 0.0516, 0.2814, -0.4758, 0.2569, -0.5595], [-0.1657, 0.5002, 0.4659, -0.8108, -0.3535, -0.4604, -0.1552, 0.3693, -0.0462, -0.0684, -0.3543, 0.1181, -0.0509, -0.1188, -0.004, 0.0098], [-0.1647, 0.4942, 0.4626, -0.8061, 0.1108, 0.07, 0.0927, -0.1537, 0.0096, 0.0114, -0.0634, 0.0237, 0.05, -0.0146, -0.5764, 0.3048], [-0.1411, 0.5006, 0.602, 0.6893, 0.3527, 0.2048, -0.0647, 0.3931, 0.1358, 0.333, 0.0206, 0.1157, 0.0984, -0.1465, 0.0662, 0.2137], [-0.1472, 0.5181, 0.5982, 0.6914, 0.1935, -0.2697, -0.0232, 0.0092, 0.6213, 0.5299, -0.027, 0.1429, -0.0152, -0.0013, -0.0614, -0.038], [-0.1472, 0.5111, 0.5867, 0.6738, -0.3637, 0.1807, -0.0246, -0.3425, -0.1538, -0.3845, 0.1141, -0.1295, 0.1925, -0.1582, 0.154, 0.1731], [-0.1478, 0.5257, 0.6243, 0.714, 0.1577, 0.287, -0.0438, 0.5084, -0.3002, 0.0258, 0.0116, 0.0228, 0.0298, -0.0057, -0.1667, -0.1854], [-0.1401, 0.5191, 0.6232, 0.7151, 0.0809, 0.0813, 0.0647, 0.0155, -0.559, -0.4501, -0.1905, -0.0791, -0.1853, 0.0948, 0.0351, -0.1781], [-0.1422, 0.5207, 0.6121, 0.6967, -0.4469, -0.4422, 0.0402, -0.6472, 0.2881, -0.038, 0.0763, -0.0478, -0.1009, 0.1231, -0.0007, 0.0112], [-0.2448, 0.2595, 0.0264, 0.0156, 0.3644, -0.399, 0.1318, -0.0438, -0.1281, 0.0174, -0.2064, 0.0574, -0.194, 0.1102, -0.0144, -0.0078], [-0.222, 0.177, 0.0863, -0.1531, 0.2541, 0.2049, 0.1501, -0.0875, 0.0681, -0.0775, -0.2019, 0.0147, 0.1912, -0.0678, 0.0109, 0.0948], [-0.1822, 0.1923, 0.1627, 0.0883, -0.3225, -0.143, 0.0957, 0.0513, 0.0558, -0.0264, 0.033, -0.0656, 0.1028, 0.1118, -0.0831, -0.0197], [-0.2619, 0.2392, -0.1194, -0.041, -0.1896, 0.1606, 0.0955, -0.0756, -0.2832, 0.1032, -0.0855, 0.1388, -0.0924, 0.036, -0.0953, 0.1401], [-0.1004, 0.3905, 0.0424, 0.0548, 0.1293, 0.1313, -0.0159, 0.2605, 0.0297, -0.0412, 0.2041, -0.1337, -0.024, 0.2079, 0.0367, 0.0667]], "share": [0.2455, 0.2049, 0.1834, 0.1801, 0.0172, 0.0153, 0.0137, 0.0132, 0.0123, 0.0112, 0.0106, 0.0101, 0.0092, 0.0089, 0.0079, 0.0078], "n": 29, "sents": 400, "ex": ["dum sayr it dan ko'ra", "yetkazib berish tayoqcha lapsha sho'rva", "sotib olish investitsiya KOSPI aksiya narxi dan ko'ra yaxshi"]};var V=D.V,E=D.E,ix={};V.forEach(function(w,i){ix[w]=i;});
+var COL={'동물':'#C2410C','음식':'#178A50','주식':'#1E3A8A','날씨':'#7C3AED','공통':'#94A3B8'},q='mushuk';
+function nb(w,k){var a=E[ix[w]].slice(0,k),na=Math.hypot.apply(null,a)||1e-9,o=[];V.forEach(function(v,j){if(v===w)return;var b=E[j].slice(0,k),nb=Math.hypot.apply(null,b)||1e-9,s=0;for(var i=0;i<k;i++)s+=a[i]*b[i];o.push([v,s/na/nb]);});o.sort(function(x,y){return y[1]-x[1];});return o.slice(0,3);}
+function bars(){var cv=document.getElementById('wvBar');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,k=+document.getElementById('wvK').value;g.clearRect(0,0,W,H);
+ var n=D.share.length,bw=(W-10)/n,mx=Math.max.apply(null,D.share);
+ D.share.forEach(function(v,i){var h=(H-20)*v/mx;g.fillStyle=i<k?'#C2410C':'#CBD5E1';g.fillRect(5+i*bw+2,H-14-h,bw-4,h);});
+ g.fillStyle='#64748B';g.font='11px sans-serif';g.textAlign='left';g.fillText('1-marta',5,H-2);g.textAlign='right';g.fillText('16-raqam',W-4,H-2);
+ var cum=0;for(var i=0;i<k;i++)cum+=D.share[i];g.textAlign='right';g.fillStyle='#A6390C';g.font='700 12px sans-serif';g.fillText('oldingi '+k+'ta = ma\'lumotning '+Math.round(cum*100)+'%',W-4,11);}
+function scat(){var cv=document.getElementById('wvScat');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,k=+document.getElementById('wvK').value;g.clearRect(0,0,W,H);
+ var rows=[];['hayvon','ovqat','aksiya','ob-havo'].forEach(function(t){V.filter(function(w){return D.topic[w]===t;}).slice(0,4).forEach(function(w){rows.push(w);});});
+ if(rows.indexOf(q)<0)rows.unshift(q);
+ var near=nb(q,k).map(function(x){return x[0];});near.forEach(function(w){if(rows.indexOf(w)<0)rows.push(w);});rows=rows.slice(0,19);
+ var L=64,T=18,cw=(W-L-8)/16,rh=(H-T-4)/rows.length,mx=0;E.forEach(function(e){e.forEach(function(v){mx=Math.max(mx,Math.abs(v));});});
+ g.font='11px sans-serif';g.fillStyle='#64748B';g.textAlign='center';for(var j=0;j<16;j++)g.fillText(j+1,L+j*cw+cw/2,12);
+ rows.forEach(function(w,r){var e=E[ix[w]],y=T+r*rh;
+  for(var j=0;j<16;j++){var v=e[j]/mx,a=Math.min(1,Math.abs(v)*1.6);g.fillStyle=v>=0?'rgba(215,48,31,'+a+')':'rgba(43,108,176,'+a+')';g.fillRect(L+j*cw+1,y+1,cw-2,rh-2);}
+  g.fillStyle=COL[D.topic[w]];g.font=(w===q?'700 ':'')+'12px Pretendard, sans-serif';g.textAlign='right';g.fillText(w,L-6,y+rh*0.72);
+  if(w===q||near.indexOf(w)>=0){g.strokeStyle=w===q?'#111':'#F59E0B';g.lineWidth=2;g.strokeRect(L,y+0.5,cw*k,rh-1);}});
+ g.fillStyle='rgba(241,245,249,.82)';g.fillRect(L+k*cw,T,W-L-k*cw,H-T);
+ if(k<16){g.fillStyle='#64748B';g.font='700 12px sans-serif';g.textAlign='center';g.fillText('kesib tashlandi (ishlatilmaydi)',L+k*cw+(W-L-k*cw)/2,T+(H-T)/2);}
+ g.strokeStyle='#C2410C';g.lineWidth=2;g.beginPath();g.moveTo(L+k*cw,T-4);g.lineTo(L+k*cw,H);g.stroke();}
+function out(){var k=+document.getElementById('wvK').value;document.getElementById('wvKV').textContent=k+'ta';
+ var a=nb(q,k),full=nb(q,16),t=D.topic[q],good=a.filter(function(x){return D.topic[x[0]]===t;}).length;
+ document.getElementById('wvOut').innerHTML='“<b>'+q+'</b>” ga yaqin so\'zlar (raqam oldidagi '+k+'ta): '+a.map(function(x){return '<b style="color:'+COL[D.topic[x[0]]]+'">'+x[0]+'</b> '+x[1].toFixed(2);}).join(' · ')+
+  '<br><span class="tiny">Bir mavzu '+good+'/3 · bir-issiq boʻlsa, ikki soʻz orasida 0 (oʻxshashlik maʼlumoti yoʻq) · 16 tasini toʻlganda: '+full.map(function(x){return x[0];}).join(' · ')+'</span>';
+ [].forEach.call(document.querySelectorAll('.wv-w'),function(b){b.className='bt wv-w'+(b.textContent===q?' primary':'');});bars();scat();}
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('wv-w')){q=e.target.textContent;out();}});
+document.addEventListener('input',function(e){if(e.target.id==='wvK')out();});
+if(document.readyState==='complete')out();else window.addEventListener('load',out);})();
+</script><script>/* 하루 그림 마트료시카 — 하루 픽셀 그림을 점(숫자) 1,024 → 256 → 64 → 16개로 줄이기
+   그림: 하루봇 2 · 두뇌 편(deep_learning_class_lab) 하루 픽셀 얼굴 */
+var HR=(function(){
+var src=new Image(),cbs=[],L={},BASE=null,BD=null,SCR={},PERM=null;
+function down(img,n){var cur=img,s=img.naturalWidth||img.width;
+ while(s/2>=n){var t=document.createElement('canvas');t.width=t.height=s/2;var tg=t.getContext('2d');tg.imageSmoothingEnabled=true;tg.imageSmoothingQuality='high';tg.drawImage(cur,0,0,s/2,s/2);cur=t;s=s/2;}
+ var c=document.createElement('canvas');c.width=c.height=n;var g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(cur,0,0,n,n);return c;}
+src.onload=function(){[32,16,8,4].forEach(function(n){L[n]=down(src,n);});BASE=L[32];BD=BASE.getContext('2d').getImageData(0,0,32,32).data;
+ PERM=[];for(var i=0;i<1024;i++)PERM.push(i);var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+ for(var i=1023;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=PERM[i];PERM[i]=PERM[j];PERM[j]=t;}
+ cbs.forEach(function(f){try{f();}catch(e){}});};
+src.src='data:image/webp;base64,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';
+function scrambled(m){if(SCR[m])return SCR[m];var c=document.createElement('canvas');c.width=c.height=32;var g=c.getContext('2d'),d=g.createImageData(32,32);
+ for(var i=0;i<1024;i++){d.data[i*4]=226;d.data[i*4+1]=232;d.data[i*4+2]=240;d.data[i*4+3]=255;}
+ for(var k=0;k<m;k++){var p=PERM[k];for(var c2=0;c2<4;c2++)d.data[p*4+c2]=BD[p*4+c2];}
+ g.putImageData(d,0,0);SCR[m]=c;return c;}
+function pic(n,ord){if(!BASE)return null;return ord==='s'?scrambled(n*n):L[n];}
+function sim(n,ord){if(!BASE)return 0;var c=pic(n,ord),t=document.createElement('canvas');t.width=t.height=32;var g=t.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,32,32);
+ var d=g.getImageData(0,0,32,32).data,e=0,b=0,mr=0,mg=0,mb=0;for(var i=0;i<1024;i++){mr+=BD[i*4];mg+=BD[i*4+1];mb+=BD[i*4+2];}mr/=1024;mg/=1024;mb/=1024;
+ for(var i=0;i<1024;i++){e+=Math.abs(d[i*4]-BD[i*4])+Math.abs(d[i*4+1]-BD[i*4+1])+Math.abs(d[i*4+2]-BD[i*4+2]);b+=Math.abs(BD[i*4]-mr)+Math.abs(BD[i*4+1]-mg)+Math.abs(BD[i*4+2]-mb);}
+ return Math.max(0,1-e/b)*100;}
+function draw(g,n,ord,x,y,s,frame){var c=pic(n,ord);if(!c)return;g.save();g.imageSmoothingEnabled=false;
+ if(frame){g.fillStyle=frame;g.fillRect(Math.round(x-6),Math.round(y-6),Math.round(s+12),Math.round(s+12));}
+ g.fillStyle='#2b2118';g.fillRect(Math.round(x-2),Math.round(y-2),Math.round(s+4),Math.round(s+4));
+ g.drawImage(c,Math.round(x),Math.round(y),Math.round(s),Math.round(s));g.restore();}
+function ready(f){cbs.push(f);if(BASE)f();}
+return {draw:draw,sim:sim,ready:ready,pic:pic};
+})();
+var HR_N=[32,16,8,4],HR_C=['#F472B6','#60A5FA','#FB923C','#4ADE80'];
+function hrRow(id,items,labelY){var cv=document.getElementById(id);if(!cv)return;var g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ items.forEach(function(d,i){HR.draw(g,d[3],'m',d[0],d[1],d[2],d[5]||HR_C[i]);if(d[4]){g.fillStyle='#1E3A8A';g.font='700 15px Pretendard, sans-serif';g.textAlign='center';g.fillText(d[4],d[0]+d[2]/2,labelY);if(d[6]){g.fillStyle='#64748B';g.font='12.5px Pretendard, sans-serif';g.fillText(d[6],d[0]+d[2]/2,labelY+18);}}});}
+
+(function(){
+var ord='m';
+function pl(){var r=document.getElementById('mrlK');if(!r)return;var li=+r.value,n=HR_N[li];document.getElementById('mrlKV').textContent=(n*n).toLocaleString()+'hozirgi Haru · nuqta'+n+'×'+n+')';
+ var cv=document.getElementById('mrlPlane'),g=cv.getContext('2d'),W=cv.width,Hh=cv.height;g.clearRect(0,0,W,Hh);g.fillStyle='#fff';g.fillRect(0,0,W,Hh);
+ var X0=56,Y0=24,S=340,u=S/32;
+ g.strokeStyle='#EEF2F7';g.lineWidth=1;for(var i=0;i<=32;i++){g.beginPath();g.moveTo(X0+i*u,Y0);g.lineTo(X0+i*u,Y0+S);g.stroke();g.beginPath();g.moveTo(X0,Y0+i*u);g.lineTo(X0+S,Y0+i*u);g.stroke();}
+ HR.draw(g,n,ord,X0,Y0,S);
+ if(n<32&&ord==='m'){g.strokeStyle='rgba(15,23,42,.35)';g.lineWidth=1;var v=S/n;for(var i=1;i<n;i++){g.beginPath();g.moveTo(X0+i*v,Y0);g.lineTo(X0+i*v,Y0+S);g.stroke();g.beginPath();g.moveTo(X0,Y0+i*v);g.lineTo(X0+S,Y0+i*v);g.stroke();}}
+ g.strokeStyle='#64748B';g.lineWidth=1.5;g.beginPath();g.moveTo(X0,Y0+S+8);g.lineTo(X0+S+10,Y0+S+8);g.moveTo(X0-8,Y0+S);g.lineTo(X0-8,Y0-6);g.stroke();
+ g.fillStyle='#64748B';g.font='12px sans-serif';g.textAlign='center';[0,8,16,24,32].forEach(function(t){g.fillText(t,X0+t*u,Y0+S+22);});g.textAlign='right';[0,8,16,24,32].forEach(function(t){g.fillText(t,X0-12,Y0+S-t*u+4);});
+ g.textAlign='left';g.fillText('y (vertikal nuqta raqami)',X0+S-80,Y0+S+36);g.save();g.translate(16,Y0+120);g.rotate(-Math.PI/2);g.fillText('x (gorizontal nuqta raqami)',0,0);g.restore();
+ HR.draw(g,32,'m',X0+S+60,Y0+20,130);g.fillStyle='#1E3A8A';g.font='700 13px Pretendard, sans-serif';g.textAlign='center';g.fillText('asl rasm',X0+S+125,Y0+172);g.fillStyle='#64748B';g.font='12px Pretendard, sans-serif';g.fillText('1 024 ta nuqta',X0+S+125,Y0+189);
+ g.fillStyle=ord==='m'?'#178A50':'#C2410C';g.font='700 14px Pretendard, sans-serif';g.fillText(ord==='m'?'istalgan nuqta qoldiriladi':'katta shakldan qoldiriladi',X0+S+125,Y0+230);
+ g.fillStyle='#1F2937';g.font='700 26px Pretendard, sans-serif';g.fillText(Math.round(HR.sim(n,ord))+'%',X0+S+125,Y0+266);g.fillStyle='#64748B';g.font='12px Pretendard, sans-serif';g.fillText('o\'xshashlik darajasi',X0+S+125,Y0+284);
+ var h='<tr><th>qoldirilgan nuqtalar</th><th>saqlanishi</th><th>o\'xshashlik darajasi</th></tr>';
+ HR_N.forEach(function(m,i){h+='<tr'+(i===li?' style="background:#FFF4E5"':'')+'><td>'+(m*m).toLocaleString()+'hozirgi Haru · nuqta'+m+'×'+m+')</td><td class="v">'+(100*m*m/1024).toFixed(m<8?1:0)+'%</td><td class="v">'+Math.round(HR.sim(m,ord))+'%</td></tr>';});
+ document.getElementById('mrlTb').innerHTML=h;
+ document.getElementById('mrlOrdM').className='bt'+(ord==='m'?' primary':'');document.getElementById('mrlOrdS').className='bt'+(ord==='s'?' primary':'');}
+document.addEventListener('click',function(e){if(e.target.id==='mrlOrdM'){ord='m';pl();}if(e.target.id==='mrlOrdS'){ord='s';pl();}});
+document.addEventListener('input',function(e){if(e.target.id==='mrlK')pl();});
+function dolls(){if(!document.getElementById('mrlDolls'))return;hrRow('mrlDolls',[[16,46,220,32,'1 024 ta nuqta',null,'32×32'],[276,116,150,16,'256 ta nuqta',null,'16×16'],[460,176,90,8,'64 ta nuqta',null,'8×8']],292);
+ var cv=document.getElementById('mrlDolls');if(!cv)return;var g=cv.getContext('2d');g.fillStyle='#64748B';g.font='700 26px sans-serif';g.textAlign='center';g.fillText('›',257,200);g.fillText('›',441,230);}
+
+function all(){dolls();pl();}
+HR.ready(all);})();
+
+(function(){
+function jet(v){v=Math.max(0,Math.min(1,v));var r=Math.max(0,Math.min(1,1.5-Math.abs(4*v-3))),g=Math.max(0,Math.min(1,1.5-Math.abs(4*v-2))),b=Math.max(0,Math.min(1,1.5-Math.abs(4*v-1)));return [Math.round(r*255),Math.round(g*235),Math.round(b*255)];}
+function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+function cover(){hrRow('mrlCover',[[10,40,190,32,''],[222,100,130,16,''],[372,142,88,8,''],[484,174,56,4,'']],0);}
+/* 인형 열기 */
+var lv=0,anim=0,busy=false,SZ=[300,230,170,120];
+function drawOpen(){var cv=document.getElementById('mrlOpen');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height;g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ var B=H-46,x=18;for(var i=0;i<lv;i++){var s=Math.round(SZ[i]*0.3);HR.draw(g,HR_N[i],'m',x,B-s,s,HR_C[i]);g.fillStyle='#64748B';g.font='12px sans-serif';g.textAlign='center';g.fillText((HR_N[i]*HR_N[i])+'ta',x+s/2,B+18);x+=s+18;}
+ var s=SZ[lv],cx=W/2+40,X=cx-s/2,Y=B-s,mid=Y+s*0.5;
+ g.save();g.beginPath();g.rect(0,mid,W,H);g.clip();HR.draw(g,HR_N[lv],'m',X,Y,s,HR_C[lv]);g.restore();
+ if(lv<3&&anim>0){var s2=SZ[lv+1],rise=Math.min(1,anim*1.3)*s*0.45;HR.draw(g,HR_N[lv+1],'m',cx-s2/2-anim*20,B-s2-rise,s2,HR_C[lv+1]);}
+ var up=anim*s*0.25,tilt=anim*0.45;g.save();g.translate(cx+anim*s*0.95,mid-up);g.rotate(tilt);g.translate(-cx,-mid);g.beginPath();g.rect(0,0,W,mid);g.clip();HR.draw(g,HR_N[lv],'m',X,Y,s,HR_C[lv]);g.restore();
+ g.fillStyle='#1E3A8A';g.font='700 16px Pretendard, sans-serif';g.textAlign='center';g.fillText('hozirgi Haru · nuqta '+(HR_N[lv]*HR_N[lv]).toLocaleString()+'hozirgi Haru · nuqta'+HR_N[lv]+'×'+HR_N[lv]+')',cx,B+26);
+ var t=document.getElementById('mrlOpenTxt');if(t)t.innerHTML=lv<3?('hozirgi Haru: nuqta <b>'+(HR_N[lv]*HR_N[lv]).toLocaleString()+'ta</b> · saqlanishi '+(100*HR_N[lv]*HR_N[lv]/1024).toFixed(lv>1?1:0)+'%<br>ochilsa → nuqta <b>'+(HR_N[lv+1]*HR_N[lv+1])+'ta</b>li Haru'):'eng kichik Haru: nuqta <b>16 ta</b> · saqlanishi 1.6%<br>endi ochib bo\'lmaydi — ↺ boshidan';
+ var b=document.getElementById('mrlOpenBt');if(b)b.disabled=lv>=3;}
+function go(){if(busy||lv>=3)return;busy=true;var t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);anim=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;drawOpen();if(p<1)requestAnimationFrame(st);else setTimeout(function(){lv++;anim=0;busy=false;drawOpen();},450);}requestAnimationFrame(st);}
+document.addEventListener('click',function(e){if(e.target.id==='mrlOpenBt')go();if(e.target.id==='mrlResetBt'){lv=0;anim=0;busy=false;drawOpen();}});
+/* 열지도 — 겹겹의 하루 */
+var TH=0,play=true,last=null,LS=[400,290,190,110];
+function arrows(g,W,H,ph,tx,ty){g.save();g.strokeStyle='rgba(55,65,81,.5)';g.fillStyle='rgba(55,65,81,.5)';g.lineWidth=1.4;
+ for(var i=0;i<7;i++){var y0=40+i*60,len=tx-60;g.beginPath();var lx,ly,px,py;for(var x=0;x<=len;x+=6){var u=x/len,y=y0+(ty-y0)*u*u*0.8+Math.sin(x/60+i+ph*1.57)*12*u;if(x)g.lineTo(x+8,y);else g.moveTo(x+8,y);px=lx;py=ly;lx=x+8;ly=y;}g.stroke();
+  var a=Math.atan2(ly-py,lx-px);g.save();g.translate(lx,ly);g.rotate(a);g.beginPath();g.moveTo(0,0);g.lineTo(-10,-5);g.lineTo(-10,5);g.closePath();g.fill();g.restore();}g.restore();}
+function drawHeat(){var cv=document.getElementById('mrlHeat');if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height;g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ var peel=Math.floor(TH),fr=TH-peel,S=[200,150,108,72],B=340,x=24,pos=[];
+ for(var i=0;i<4;i++){pos.push([x,B-S[i],S[i]]);x+=S[i]+34;}
+ // 흐르는 화살표 (바깥 → 안쪽)
+ g.save();g.strokeStyle='rgba(55,65,81,.45)';g.fillStyle='rgba(55,65,81,.45)';g.lineWidth=1.4;
+ for(var k=0;k<5;k++){var y0=60+k*14,len=x-60;g.beginPath();var lx,ly,px,py;for(var t=0;t<=len;t+=6){var y=y0+Math.sin(t/55+k+TH*1.6)*6+t*0.03;if(t)g.lineTo(20+t,y);else g.moveTo(20+t,y);px=lx;py=ly;lx=20+t;ly=y;}g.stroke();
+  var a=Math.atan2(ly-py,lx-px);g.save();g.translate(lx,ly);g.rotate(a);g.beginPath();g.moveTo(0,0);g.lineTo(-9,-4.5);g.lineTo(-9,4.5);g.closePath();g.fill();g.restore();}
+ g.fillStyle='#475569';g.font='13px Pretendard, sans-serif';g.textAlign='left';g.fillText('orqadagi raqamlar (tafsilot)dan kesish yo\'nalishi →',22,40);g.restore();
+ for(var i=0;i<4;i++){var p=pos[i],a=i<peel?0.12:(i===peel?Math.max(0.12,1-fr*0.9):1),col=jet(0.1+0.28*i);
+  g.save();g.globalAlpha=a;HR.draw(g,HR_N[i],'m',p[0],p[1],p[2],rgba(col,1));g.restore();
+  g.save();g.globalAlpha=Math.max(a,0.35);g.fillStyle=rgba(col,1);g.font='700 15px Pretendard, sans-serif';g.textAlign='center';g.fillText('nuqta '+(HR_N[i]*HR_N[i]).toLocaleString()+'ta',p[0]+p[2]/2,B+30);
+  g.fillStyle='#64748B';g.font='12px sans-serif';g.fillText(i===0?'tashqi · faqat tafsilot':(i===3?'eng ichki · faqat katta ma\'no':''),p[0]+p[2]/2,B+48);g.restore();}
+ var lx=W-26,ly=60,lh=H-120;for(var i=0;i<lh;i++){g.fillStyle=rgba(jet(1-i/lh),1);g.fillRect(lx,ly+i,12,1);}
+ g.fillStyle='#374151';g.font='12px Pretendard, sans-serif';g.textAlign='right';g.fillText('oldingi raqam',lx-6,ly+10);g.fillText('(katta ma\'no)',lx-6,ly+25);g.fillText('keyingi raqam',lx-6,ly+lh-16);g.fillText('(tafsilot)',lx-6,ly+lh-1);
+ var l=Math.min(3,peel),t=document.getElementById('mrlHeatTxt');if(t)t.innerHTML='hozir qolgan eng tashqi Haru: nuqta <b>'+(HR_N[l]*HR_N[l]).toLocaleString()+'ta</b><br>tashqi (ko\'k) qirqilsa ham ichki (qizil) Haru qoladi';}
+function loop(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;var on=document.querySelector('#m3.on');if(play&&on){TH+=dt*0.45;if(TH>=4.2)TH=0;}if(on)drawHeat();requestAnimationFrame(loop);}
+document.addEventListener('click',function(e){if(e.target.id==='mrlHeatBt'){play=!play;e.target.textContent=play?'❚❚ to\'xtatish':'▶ davom ettirish';}});
+window.__mrlHeat=function(v){TH=v;play=false;drawHeat();};window.__mrlOpen=function(l,a){lv=l;anim=a;drawOpen();};
+function all(){cover();drawOpen();drawHeat();}
+HR.ready(all);requestAnimationFrame(loop);
+})();
+/* 넘기기 */
+(function(){var SL=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+function fit(){var sc=Math.min(innerWidth/1280,innerHeight/720)*0.98;document.getElementById('stage').style.transform='scale('+sc+')';}
+function show(i){cur=Math.max(0,Math.min(SL.length-1,i));SL.forEach(function(x,j){x.classList.toggle('on',j===cur);});document.getElementById('mPg').textContent=(cur+1)+' / '+SL.length;}
+window.show=show;
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);});
+document.getElementById('mPrev').onclick=function(){show(cur-1);};document.getElementById('mNext').onclick=function(){show(cur+1);};
+addEventListener('resize',fit);fit();show(0);})();
+</script></body></html>
