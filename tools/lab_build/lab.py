@@ -174,6 +174,9 @@ def build(spec, out):
         page = factory.apply(page, os.path.dirname(os.path.dirname(ab)), os.path.basename(os.path.dirname(ab)))
     except ImportError:
         pass
+    if os.path.basename(os.path.dirname(os.path.abspath(out))).startswith('week_'):  # 등장인물 소개는 목차에만 펼치고 해설 편은 접는다
+        import cast_fold
+        page = cast_fold.fold(page)[0]
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     open(out, 'w', encoding='utf-8').write(page)
     return len(page.encode('utf-8'))
